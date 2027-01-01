@@ -179,6 +179,9 @@ nav>div:nth-child(2){order:-1;width:100%;justify-content:center}
 }
 
 /* Public web version */
+/* On a slow line a hint counts the pictures. The figure appears when all of them are there, never in parts. */
+#waiting{position:absolute;left:0;right:0;top:42%;text-align:center;font-size:15px;color:#6c5740;pointer-events:none;animation:waiting .4s .5s backwards}@keyframes waiting{from{opacity:0}}
+#play:disabled{opacity:.45}
 html{touch-action:manipulation}
 body{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 /* In 龙登 the hands reach down to the floor and forward over the whole height, so on a phone the close-up is smaller there and lies above. In the picture mode the heading keeps clear of the title. */
@@ -190,7 +193,7 @@ body{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;paddin
 <section data-vm="live">
 <canvas id="land"></canvas>
 <div id="vmodes" role="tablist" aria-label="画面模式"><button class="on" data-m="live">动态跟练</button><button data-m="split">图解对照</button><button data-m="plate">定势图解</button></div>
-<button id="stage" title="切换视角"><canvas></canvas><span id="angle"></span></button>
+<button id="stage" title="切换视角"><canvas></canvas><span id="angle"></span><span id="waiting" role="status">人物载入中</span></button>
 <aside><button><canvas></canvas><span></span></button><button><canvas></canvas><span></span></button></aside>
 <article class="serif"><strong id="name"></strong><span id="seal">导引</span><small id="number"></small></article>
 <button id="handCard" title="点击放大查看手型要领"><div id="handBox"><img id="handImg" alt="手型特写" hidden><canvas id="handCv" hidden></canvas></div><div id="handTag"></div><div id="handHint">手型特写 · 点放大</div></button>
@@ -209,7 +212,7 @@ body{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;paddin
 <div class="panel"><div class="cue"><span id="step"></span><span class="serif" id="words"></span><div id="tip"></div></div>
 <div class="row clock"><span id="now"></span><input type="range" min="0" step=".01" value="0" aria-label="动作进度"><span id="total"></span></div>
 <nav><div><select id="mode" aria-label="练习模式"><option>单式练习</option><option>单式循环</option><option>全套连练</option></select><select id="speed" aria-label="速度"><option value=".5">0.5 倍</option><option value=".75">0.75 倍</option><option value="1" selected>1.0 倍</option><option value="1.25">1.25 倍</option></select></div>
-<div><button id="prev" aria-label="上一式"><svg class="prev" viewBox="0 0 24 24"><path d="M4 4L16 12 4 20Z M17 4H20V20H17Z"/></svg></button><button id="play">开始跟练</button><button id="next" aria-label="下一式"><svg viewBox="0 0 24 24"><path d="M4 4L16 12 4 20Z M17 4H20V20H17Z"/></svg></button></div>
+<div><button id="prev" aria-label="上一式"><svg class="prev" viewBox="0 0 24 24"><path d="M4 4L16 12 4 20Z M17 4H20V20H17Z"/></svg></button><button id="play" disabled>开始跟练</button><button id="next" aria-label="下一式"><svg viewBox="0 0 24 24"><path d="M4 4L16 12 4 20Z M17 4H20V20H17Z"/></svg></button></div>
 <div><button id="reset">重练</button><button id="voice">语音关</button><button id="full">全屏</button></div></nav></div></main>
 <div id="more"><div id="status"></div><div class="row"><span id="mark"></span><div><button id="before">上一段</button><button id="after">下一段</button><button id="fold">展开分解</button></div></div><div hidden id="parts"></div><div id="note"></div></div>
 
@@ -229,7 +232,7 @@ body{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;paddin
 <p><a href="https://www.sport.gov.cn/qgzx/n5407/c851828/content.html" target="_blank">国家体育总局 · 十二式动作要领</a><br><a href="https://www.sport.gov.cn/qgzx/n5407/c775170/content.html" target="_blank">挽弓动作详解</a><br><a href="https://tyj.jl.gov.cn/tydt/qzty/202002/t20200201_6672452.html" target="_blank">吉林省体育局 · 凫浴</a><br><a href="https://www.bilibili.com/video/BV1Br4y1P7EG/" target="_blank">备用参考 · 曹瑾七分钟示范（不同节奏）</a></p></dialog>
 
 <dialog id="list"><div class="row"><h2>马王堆导引术</h2><button onclick="this.closest('dialog').close()">关闭</button></div><p>选一式单练，或从「挽弓」开始连练。</p><div id="grid"></div><button id="all"></button></dialog>
-<script>const ASSETS={"bg":"bg-scroll.jpg","hands":{"h01":"h01.jpg","h02":"h02.jpg","h03":"h03.jpg","h04":"h04.jpg","h05":"h05.jpg","h06":"h06.jpg","h07":"h07.jpg","h08":"h08.jpg","h09":"h09.jpg","h10":"h10.jpg","h11":"h11.jpg","h12":"h12.jpg","h13":"h13.jpg","h14":"h14.jpg","h18":"h18.jpg","h15":"h01.jpg","h16":"h04.jpg","h17":"h08.jpg"},"plates":{"m01":"m01.jpg","m02":"m02.jpg","m03":"m03.jpg","m05":"m05.jpg","m06":"m06.jpg","m07":"m07.jpg","m08a":"m08a.jpg","m08b":"m08b.jpg","m09":"m09.jpg","m09b":"m09b.jpg","m10":"m10.jpg","m11":"m11.jpg","m12":"m12.jpg"},"rig":{"head_3q":"head_3q.png","head_back":"head_back.png","head_back3q":"head_back3q.png","head_front":"head_front.png","head_side":"head_side.png","leg":"leg.png","sh_back_open":"sh_back_open.png","sh_cup_palm":"sh_cup_palm.png","sh_hook_back":"sh_hook_back.png","sh_hook_side":"sh_hook_side.png","sh_palm_open":"sh_palm_open.png","sh_seated_palm":"sh_seated_palm.png","sh_seated_side":"sh_seated_side.png","sh_side_edge":"sh_side_edge.png","shoe_front":"shoe_front.png","shoe_side":"shoe_side.png","sleeve":"sleeve.png","torso_back":"torso_back.png","torso_front":"torso_front.png","torso_side":"torso_side.png"}};
+<script>const ASSETS={"bg":"bg-scroll.jpg","hands":{"h01":"h01.jpg","h02":"h02.jpg","h03":"h03.jpg","h04":"h04.jpg","h05":"h05.jpg","h06":"h06.jpg","h07":"h07.jpg","h08":"h08.jpg","h09":"h09.jpg","h10":"h10.jpg","h11":"h11.jpg","h12":"h12.jpg","h13":"h13.jpg","h14":"h14.jpg","h18":"h18.jpg","h15":"h01.jpg","h16":"h04.jpg","h17":"h08.jpg"},"plates":{"m01":"m01.jpg","m02":"m02.jpg","m03":"m03.jpg","m05":"m05.jpg","m06":"m06.jpg","m07":"m07.jpg","m08a":"m08a.jpg","m08b":"m08b.jpg","m09":"m09.jpg","m09b":"m09b.jpg","m10":"m10.jpg","m11":"m11.jpg","m12":"m12.jpg"},"rig":{"head_3q":"head_3q.webp","head_back":"head_back.webp","head_back3q":"head_back3q.webp","head_front":"head_front.webp","head_side":"head_side.webp","leg":"leg.webp","sh_back_open":"sh_back_open.webp","sh_cup_palm":"sh_cup_palm.webp","sh_hook_back":"sh_hook_back.webp","sh_hook_side":"sh_hook_side.webp","sh_palm_open":"sh_palm_open.webp","sh_seated_palm":"sh_seated_palm.webp","sh_seated_side":"sh_seated_side.webp","sh_side_edge":"sh_side_edge.webp","shoe_front":"shoe_front.webp","shoe_side":"shoe_side.webp","sleeve":"sleeve.webp","torso_back":"torso_back.webp","torso_front":"torso_front.webp","torso_side":"torso_side.webp"}};
 const $=s=>document.querySelector(s);
 const rad=Math.PI/180,S=x=>Math.sin(x*rad),C=x=>Math.cos(x*rad),mix=(a,b,t)=>a+(b-a)*t,clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const names='挽弓 引背 凫浴 龙登 鸟伸 引腹 鸱视 引腰 雁飞 鹤舞 仰呼 折阴'.split(' '),sessions=[];
@@ -711,7 +714,6 @@ let bgImg=null;
 if(typeof Image!=='undefined'&&typeof ASSETS!=='undefined'&&ASSETS.bg){
  bgImg=new Image();
  bgImg.onload=()=>{if(typeof idx==='number')scenery()};
- bgImg.src=ASSETS.bg;
 }
 function scenery(){
  const land=$('#land');if(!land)return;
@@ -791,12 +793,13 @@ const RIG=(()=>{
      ent.tex=tx;
     }
     ent.ok=true;ready++;
-    if(onReady&&(ready===total||ready%4===0))onReady();
+    onReady(ready,total);
    };
+   let tries=0;img.onerror=()=>setTimeout(()=>{img.src=ASSETS.rig[k]},Math.min(15,1+2*tries++)*1000);
    img.src=ASSETS.rig[k];
   }
  }
- function hasGL(){return !!(gl&&prog&&ready>0)}
+ function hasGL(){return !!(gl&&prog&&isReady())}
  function begin(w,h){
   if(!initGL()||!gl)return false;
   if(glCanvas.width!==w||glCanvas.height!==h){glCanvas.width=w;glCanvas.height=h}
@@ -835,11 +838,17 @@ const RIG=(()=>{
   ctx2d.drawImage(glCanvas,0,0,w,h);
  }
  function size(key){const e=entries[key];return e?{w:e.w,h:e.h}:(meta[key]||{w:100,h:100})}
- function isReady(){return ready>0&&total>0}
+ function isReady(){return total>0&&ready===total}
  function isGL(){return !!gl}
  return {loadAll,hasGL,begin,mesh,sprite,end,size,isReady,isGL};
 })();
-RIG.loadAll(()=>{if(typeof idx==='number'&&typeof draw==='function')draw()});
+RIG.loadAll((here,all)=>{
+ if(here<all){$('#waiting').textContent='人物载入中　'+here+' / '+all;return}
+ // The figure is complete. Now she may begin, then comes the painted paper, and last of all the store for days without internet.
+ $('#waiting').remove();$('#play').disabled=false;bgImg.src=ASSETS.bg;draw();
+ const keep=()=>setTimeout(()=>{try{navigator.serviceWorker?.register('offline.js').catch(()=>{})}catch{}},1500);
+ document.readyState==='complete'?keep():addEventListener('load',keep);
+});
 
 // ---------- Live2D/Spine2D-Style Painted Gongbi Mesh-Skinned Figure Renderer ----------
 function figure(el,pose,view,opts={}){
@@ -1905,6 +1914,10 @@ document.onkeydown=e=>{if($('dialog[open]')||e.target.matches('select,input')||e
 document.onvisibilitychange=()=>{if(document.hidden&&run)pause()};
 new ResizeObserver(()=>{scenery();draw()}).observe($('section'));load(0);
 
-// Without this the page works too, only not without internet.
-try{navigator.serviceWorker?.register('offline.js').catch(()=>{})}catch{}
+// A picture that got lost on a bad line is fetched again.
+document.addEventListener('error',e=>{
+ const i=e.target,src=i.tagName==='IMG'&&i.getAttribute('src');if(!src)return;
+ const n=i.dataset.of===src?+i.dataset.tries+1:1;i.dataset.of=src;i.dataset.tries=n;
+ if(n<9)setTimeout(()=>{if(i.getAttribute('src')===src)i.src=src},1500*n);
+},true);
 </script></html>
