@@ -1,0 +1,1910 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>马王堆 · 导引图跟练</title>
+<meta name="robots" content="noindex"><meta name="theme-color" content="#f7f2e7">
+<link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="导引图">
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#2e2a23;background:#f7f2e7;font:16px system-ui,-apple-system,'PingFang SC','Noto Sans CJK SC',sans-serif;--red:#a33322;--ink:#2a2322;--line:#d6cbb6;--paper:#fffcf4}
+button,select{cursor:pointer;font:inherit;color:inherit;background:none;border:none;padding:8px 12px;border-radius:9px;touch-action:manipulation}
+button:hover,select:hover{background:#84653918}button:disabled{opacity:.35}
+header,nav,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header,main,footer{width:min(1180px,95%);margin:auto}
+header{height:72px}
+h1,h2,strong,.serif{font-family:STKaiti,KaiTi,'Songti SC','Noto Serif CJK SC',serif}
+h1{font-size:24px;letter-spacing:3px;margin:0}
+b{display:inline-block;vertical-align:middle;background:var(--red);color:#fffaf0;border-radius:4px;font:16px serif;padding:5px 4px;letter-spacing:1px;margin-right:4px}
+header button,footer,small{font-size:14px}
+main{background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 12px 42px #51402712}
+section{height:clamp(430px,59vh,700px);position:relative;background:#f2ead8;isolation:isolate;overflow:hidden}
+canvas{width:100%;height:100%;display:block}
+#land{position:absolute;inset:0;z-index:-1}
+
+/* Stage mode pill switcher */
+#vmodes{position:absolute;top:12px;right:24%;z-index:8;display:flex;gap:3px;padding:3px;background:#fffaf0d8;border:1px solid #8a785944;border-radius:999px;backdrop-filter:blur(6px)}
+#vmodes button{padding:5px 12px;font-size:13px;border-radius:999px;color:#544736;white-space:nowrap}
+#vmodes button.on{background:var(--red);color:#fffaf0;font-weight:600}
+section[data-vm="split"] #vmodes,section[data-vm="plate"] #vmodes{right:14px}
+
+/* Primary Live Mode */
+#stage{position:absolute;left:9%;width:66%;height:100%;padding:0}
+#stage:hover{background:none}
+aside{position:absolute;right:2%;top:4%;height:92%;width:23%;border-left:1px solid #76694d44}
+aside button{position:relative;height:50%;width:100%;padding:0}
+aside button+button{border-top:1px solid #76694d44;border-radius:0}
+aside span,#angle{position:absolute;bottom:5%;right:8%;font-size:13px;color:#564b39;background:#f7f1e3b8;padding:1px 6px;border-radius:6px;pointer-events:none}
+#angle{left:50%;right:auto;transform:translateX(-50%);bottom:2.5%}
+
+/* Title column */
+article{position:absolute;left:3.5%;top:6%;writing-mode:vertical-rl;letter-spacing:5px;pointer-events:none;z-index:6}
+strong{font-size:clamp(38px,4.8vw,68px);font-weight:600;color:#28221e}
+article small{margin:6px 8px;color:#74593d}
+#seal{margin-top:12px;align-self:center;color:var(--red);border:2px solid var(--red);border-radius:5px;font-size:14px;padding:4px 3px;letter-spacing:2px;display:inline-block;height:max-content;background:#fffaf099}
+
+/* Floating Hand-Gesture Inset Card (Live Mode) */
+#handCard{position:absolute;left:2.4%;bottom:3.2%;z-index:7;width:clamp(112px,13.5vw,166px);padding:6px 6px 5px;background:#faf4e7ea;border:1px solid #8a735166;border-radius:12px;box-shadow:0 5px 18px #3f2f191c;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;transition:transform .16s ease}
+#handCard:hover{background:#fffaf0;transform:translateY(-2px)}
+#handBox{width:100%;aspect-ratio:1/1;border-radius:8px;overflow:hidden;background:#f5efe1;border:1px solid #c9ba9f80;position:relative}
+#handBox img,#handBox canvas{width:100%;height:100%;object-fit:cover;display:block}
+#handBox .mirror{transform:scaleX(-1)}
+#handTag{font-size:12px;line-height:1.25;color:#4a392a;font-weight:600;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#handHint{font-size:10px;color:#8e432b;letter-spacing:.5px}
+
+/* Split & Plate Reference Panels */
+#refPane{position:absolute;inset:0;z-index:5;display:none;padding:46px 2.5% 2.5%}
+section[data-vm="split"] #stage{left:10%;width:41%;z-index:6}
+section[data-vm="split"] aside,section[data-vm="split"] #handCard{display:none}
+section[data-vm="split"] #refPane{display:flex;justify-content:flex-end;align-items:stretch}
+#refCard{width:46%;height:100%;background:#faf4e6ec;border:1px solid #96816155;border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;box-shadow:0 8px 26px #46331b12}
+#refHead{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:#6c5740}
+#refBadge{color:#fffaf0;background:var(--red);border-radius:999px;padding:2px 9px;font-size:12px;white-space:nowrap}
+#refBadge.alt{background:#5f5547}
+#refBody{flex:1;min-height:0;display:flex;gap:10px;align-items:center;justify-content:center}
+#plateWrap{flex:1;height:100%;min-width:0;display:flex;align-items:center;justify-content:center;border-radius:10px;overflow:hidden;background:#f2ead8;border:1px solid #d2c5ae}
+#plateWrap img,#plateWrap canvas{max-width:100%;max-height:100%;object-fit:contain;display:block}
+#plateWrap canvas{width:100%;height:100%}
+#plateWrap .mirror{transform:scaleX(-1)}
+#sideHand{width:clamp(108px,13vw,160px);flex-shrink:0;display:flex;flex-direction:column;gap:5px;padding:6px;background:#fffaf0;border:1px solid #cbbda3;border-radius:10px;align-items:center;text-align:center}
+#sideHand:hover{background:#f7efe0}
+#sideHandBox{width:100%;aspect-ratio:1/1;border-radius:7px;overflow:hidden;background:#f5efe1;border:1px solid #d8ccb6}
+#sideHandBox img,#sideHandBox canvas{width:100%;height:100%;object-fit:cover;display:block}
+#sideHandBox .mirror{transform:scaleX(-1)}
+#sideHandLabel{font-size:12px;font-weight:600;color:#3e3126;line-height:1.25}
+#refNote{font-size:12px;color:#6e5d48;line-height:1.45;text-align:center}
+
+/* Full Plate Mode */
+section[data-vm="plate"] #stage,section[data-vm="plate"] aside,section[data-vm="plate"] #handCard{display:none}
+section[data-vm="plate"] #refPane{display:flex;justify-content:center;padding-left:10%;padding-right:3%}
+section[data-vm="plate"] #refCard{width:100%;max-width:960px;padding:12px 16px}
+section[data-vm="plate"] #sideHand{width:clamp(165px,22vw,248px);padding:10px}
+section[data-vm="plate"] #sideHandLabel{font-size:15px}
+#plateMeta{font-size:13px;color:#665543;line-height:1.5;text-align:left;width:100%;padding-top:4px;border-top:1px dashed #d3c4aa}
+section[data-vm="split"] #plateMeta{display:none}
+
+/* Controls panel */
+.panel{padding:14px 4% 18px}
+.cue{text-align:center;min-height:66px}
+#words{font-size:clamp(21px,2.2vw,30px);font-weight:bold;letter-spacing:1px;line-height:1.45}
+#step{color:var(--red);font-size:14px;margin-right:14px;white-space:nowrap}
+#tip{color:#665a49;margin-top:5px;min-height:1.5em;line-height:1.5}
+input{flex:1;min-width:0;accent-color:var(--red);height:30px;cursor:pointer}
+.clock{font:14px ui-monospace,monospace;margin:7px 0}
+nav{display:grid;grid-template-columns:1fr auto 1fr}
+nav>div{display:flex;align-items:center;gap:6px}
+nav>div:last-child{justify-content:end}
+nav button,select{font-size:15px;white-space:nowrap}
+#play{color:white;background:var(--red);border-radius:32px;font-weight:bold;font-size:18px;padding:13px 34px;min-width:148px}
+svg{vertical-align:middle;width:22px;height:22px;fill:currentColor}
+.prev{transform:rotate(180deg)}
+
+#more{width:min(1180px,95%);margin:auto;padding:12px 0 30px}
+#more .row{flex-wrap:wrap}
+#mark{font-size:14px;color:#735539}
+#parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:5px;margin-top:12px}
+#parts button{display:flex;align-items:center;text-align:left;gap:10px;font-size:15px}
+#parts small{font:13px monospace;color:#875034}
+#parts .active,#more button:hover{color:var(--red);background:#eadfcb}
+#more button{font-size:14px}
+#note{font-size:14px;color:#705a42;line-height:1.7;margin-top:6px}
+#status{color:#89442e;font-size:15px;text-align:center}
+
+/* Museum Film (Movement 4) */
+#film{background:#24221e;color:#f7edd9}
+#crop{width:min(100%,96vh);aspect-ratio:16/9;overflow:hidden;margin:auto}
+video{width:100%;height:100%;transform-origin:0 0;display:block}
+#zoom{text-align:center;padding:4px}
+#zoom button{font-size:14px}
+#zoom .sel{background:#ffffff24}
+
+/* Dialogs */
+dialog{background:#fffdf6;border:1px solid var(--line);color:inherit;width:min(540px,94%);border-radius:18px;padding:22px;max-height:86dvh}
+dialog::backdrop{background:#25211677}
+h2{margin:0;font-size:24px}
+p{line-height:1.78}
+a{color:var(--red)}
+#source{display:block;margin:12px auto}
+#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}
+#grid button,#all{border:1px solid var(--line);padding:12px 2px}
+#grid .active,#all{background:var(--red);color:white}
+#all{width:100%}
+#grid button{display:flex;flex-direction:column;align-items:center}
+#grid button small{margin:4px 0 0;color:inherit;font:13px monospace}
+#voice.on{color:var(--red);background:#9d382714}
+#list p{font-size:15px}
+
+/* Hand Zoom Dialog */
+#handZoom{width:min(460px,94%)}
+#hzStage{width:100%;aspect-ratio:1/1;max-height:360px;background:#f5efe1;border:1px solid #d4c6ac;border-radius:14px;overflow:hidden;margin:14px 0 10px;display:flex;align-items:center;justify-content:center}
+#hzStage img,#hzStage canvas{width:100%;height:100%;object-fit:contain;display:block}
+#hzStage .mirror{transform:scaleX(-1)}
+#hzToggle{display:flex;gap:6px;justify-content:center;margin-bottom:8px}
+#hzToggle button{border:1px solid var(--line);padding:5px 14px;font-size:14px;border-radius:999px}
+#hzToggle button.on{background:var(--red);color:#fffaf0;border-color:var(--red)}
+#hzDesc{margin:6px 0 0;font-size:15px;color:#4f4134;text-align:center}
+
+footer{padding:16px 4px;color:#716752}
+.focus header,.focus footer{display:none}.focus main{width:100%;border:0}.focus section{height:calc(100dvh - 220px)}[hidden]{display:none!important}
+
+@media(max-width:800px){
+header{height:56px}h1{font-size:18px;letter-spacing:1px}header button{padding:6px;font-size:13px}
+section{height:clamp(340px,50svh,500px)}
+#vmodes{top:8px;right:8px;gap:2px}#vmodes button{padding:4px 9px;font-size:12px}
+#stage{left:0;width:78%}aside{width:22%;right:0}aside span{font-size:11px;padding:1px 4px}
+article{left:2.5%;top:5%;letter-spacing:2px}strong{font-size:30px}article small{display:none}#seal{font-size:11px;padding:2px;margin-top:6px}
+#handCard{left:8px;bottom:8px;width:90px;padding:4px}#handTag{font-size:11px}#handHint{display:none}
+section[data-vm="split"] #stage{left:0;width:48%;top:36px;height:calc(100% - 36px)}
+section[data-vm="split"] #refPane{padding:42px 6px 8px}
+section[data-vm="split"] #refCard{width:50%;padding:6px}
+section[data-vm="split"] #refBody{flex-direction:column;gap:6px}
+section[data-vm="split"] #sideHand{width:76px;padding:3px}
+section[data-vm="split"] #sideHandLabel,#refNote{display:none}
+section[data-vm="plate"] #refPane{padding:42px 8px 8px}
+section[data-vm="plate"] #refBody{flex-direction:column}
+section[data-vm="plate"] #sideHand{width:100%;flex-direction:row;padding:6px;text-align:left;gap:10px}
+section[data-vm="plate"] #sideHandBox{width:86px;flex-shrink:0}
+#words{font-size:20px}#tip{font-size:14px}#step{display:block;margin:0 0 2px}
+.panel{padding:10px 3% 12px}
+nav{grid-template-columns:1fr 1fr;gap:8px}
+nav>div:nth-child(2){grid-row:1;grid-column:span 2;justify-content:space-evenly}
+nav button,select{font-size:14px;padding:7px 5px}
+#play{padding:11px 22px;min-width:128px;font-size:16px}
+#parts{grid-template-columns:1fr 1fr}#parts button{display:block;padding:8px}#parts small{display:block;margin-bottom:4px}
+#mark{width:100%;text-align:center}#more .row{justify-content:center;gap:4px}
+.clock{margin:4px 0}#angle{font-size:12px}
+}
+@media(max-height:540px) and (orientation:landscape){
+header{height:42px}main{display:grid;grid-template-columns:56% 44%;align-items:center}
+section{height:86vh}#handCard{width:86px}nav{display:flex;flex-wrap:wrap;justify-content:center}
+nav>div:nth-child(2){order:-1;width:100%;justify-content:center}
+#words{font-size:17px}#play{min-width:100px;padding:8px 18px}nav button,select{font-size:13px;padding:6px}
+#step{display:block}#tip{font-size:13px}#stage{width:80%;left:0}article{left:2%}strong{font-size:26px}article small{display:none}#film{align-self:center}
+}
+
+/* Public web version */
+html{touch-action:manipulation}
+body{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+/* In 龙登 the hands reach down to the floor and forward over the whole height, so on a phone the close-up is smaller there and lies above. In the picture mode the heading keeps clear of the title. */
+@media(max-width:800px){section[data-move="3"] #handCard{bottom:auto;top:34%;left:5px;width:clamp(58px,16.5vw,90px);padding:3px;gap:2px}section[data-move="3"] #handTag{font-size:10px;white-space:normal;max-height:2.5em}section[data-vm="plate"] #refHead{padding-left:46px}}
+</style>
+<noscript><p style="padding:16px">这个页面需要 JavaScript。请用 Safari 或 Chrome 打开。</p></noscript>
+<header><h1><b>汉</b> 马王堆 · 导引图</h1><div><button id="book">十二式目录</button><button id="info">说明</button></div></header>
+<main>
+<section data-vm="live">
+<canvas id="land"></canvas>
+<div id="vmodes" role="tablist" aria-label="画面模式"><button class="on" data-m="live">动态跟练</button><button data-m="split">图解对照</button><button data-m="plate">定势图解</button></div>
+<button id="stage" title="切换视角"><canvas></canvas><span id="angle"></span></button>
+<aside><button><canvas></canvas><span></span></button><button><canvas></canvas><span></span></button></aside>
+<article class="serif"><strong id="name"></strong><span id="seal">导引</span><small id="number"></small></article>
+<button id="handCard" title="点击放大查看手型要领"><div id="handBox"><img id="handImg" alt="手型特写" hidden><canvas id="handCv" hidden></canvas></div><div id="handTag"></div><div id="handHint">手型特写 · 点放大</div></button>
+<div id="refPane">
+<div id="refCard">
+<div id="refHead"><span id="refTitle" class="serif"></span><span id="refBadge"></span></div>
+<div id="refBody">
+<div id="plateWrap"><img id="plateImg" alt="动作定势参考" hidden><canvas id="plateCv" hidden></canvas></div>
+<button id="sideHand" title="点击放大查看手型要领"><div id="sideHandBox"><img id="shImg" alt="手型特写" hidden><canvas id="shCv" hidden></canvas></div><div><div id="sideHandLabel"></div><div id="plateMeta"></div></div></button>
+</div>
+<div id="refNote"></div>
+</div>
+</div>
+</section>
+
+<div class="panel"><div class="cue"><span id="step"></span><span class="serif" id="words"></span><div id="tip"></div></div>
+<div class="row clock"><span id="now"></span><input type="range" min="0" step=".01" value="0" aria-label="动作进度"><span id="total"></span></div>
+<nav><div><select id="mode" aria-label="练习模式"><option>单式练习</option><option>单式循环</option><option>全套连练</option></select><select id="speed" aria-label="速度"><option value=".5">0.5 倍</option><option value=".75">0.75 倍</option><option value="1" selected>1.0 倍</option><option value="1.25">1.25 倍</option></select></div>
+<div><button id="prev" aria-label="上一式"><svg class="prev" viewBox="0 0 24 24"><path d="M4 4L16 12 4 20Z M17 4H20V20H17Z"/></svg></button><button id="play">开始跟练</button><button id="next" aria-label="下一式"><svg viewBox="0 0 24 24"><path d="M4 4L16 12 4 20Z M17 4H20V20H17Z"/></svg></button></div>
+<div><button id="reset">重练</button><button id="voice">语音关</button><button id="full">全屏</button></div></nav></div></main>
+<div id="more"><div id="status"></div><div class="row"><span id="mark"></span><div><button id="before">上一段</button><button id="after">下一段</button><button id="fold">展开分解</button></div></div><div hidden id="parts"></div><div id="note"></div></div>
+
+<dialog id="handZoom"><div class="row"><h2 id="hzTitle">手型特写</h2><button onclick="this.closest('dialog').close()">关闭</button></div>
+<div id="hzStage"><img id="hzImg" alt="放大手型" hidden><canvas id="hzCv" hidden></canvas></div>
+<div id="hzToggle"><button id="hzBtnArt">工笔图解</button><button id="hzBtnDraw">三维手型</button></div>
+<p id="hzDesc"></p></dialog>
+
+<dialog id="help"><div class="row"><h2>关于演示</h2><button onclick="this.closest('dialog').close()">关闭</button></div>
+<p>第四式「龙登」依湖南博物院展厅的导引图动画重新绘制，原片不在公开版里。姿势、全蹲、提踵、顺序、每段时长和两遍次数都照原片，斜前方、正面、侧面三个视角逐段量过、对照过。第 37 至 40 秒有观众挡住大图，这一段照原片的正面小图绘制。只有一处原片看不清：下插时掌心的朝向，这里按两掌斜相对绘制。真人示范见下方「湖南中医药大学示范」。</p>
+<p>其余十一式依据国家体育总局推广的现代健身气功《马王堆导引术》文字分解制作。动态人物采用工笔丹青手绘分件贴图（五角度头面、正侧背衣裙、广袖、裤腿、翘头履及八种手势）结合三维骨架与实时 WebGL 网格蒙皮驱动，按镜面方向演示（正面时你的左侧就是画面左侧）。点人物可切换或放大视角；俯身、踢腿建议对照侧面。</p>
+<p>左下角「手型特写」随动作实时切换并可点击放大，全套十二种常用手型均配工笔插画特写，弹窗内也可切换「三维手型」对照查看。右上角可切换「动态跟练 / 图解对照 / 定势图解」；全部十一式动态动作的关键定势均配工笔丹青定势图（共十三幅，含引腰后仰/提肩及雁飞直立/半蹲），过渡阶段自动显示双视角分解图。</p>
+<p>分段时长为跟练计时。手指、掌心、目光、脊柱分节和重心由动画、手型特写与文字共同提示。未查到的呼吸配合未配口令。全套为十二个单式顺次播放，不含单独的起势和收势。</p>
+<p>拖动进度条或点「展开分解」可定位动作。用空格播放或暂停，用方向键前后移动三秒。语音依赖设备的中文语音包。</p>
+<p>鸱视、引腰、雁飞的分解写作“一左一右各为一遍，共做两遍”。可选择左右各做的次数。变更后当前相关单式会回到开头。</p><label>这三式的次数 <select id="count"><option value="1">左右各一次</option><option value="2">左右各两次</option></select></label><p>挽弓按左右两组计时。龙登两遍含原片的站立间隔。其他各式的次数按分解安排。</p>
+<a id="source" target="_blank" rel="noopener">本式分解出处</a>
+<p><a href="https://www.sport.gov.cn/qgzx/n5407/c851828/content.html" target="_blank">国家体育总局 · 十二式动作要领</a><br><a href="https://www.sport.gov.cn/qgzx/n5407/c775170/content.html" target="_blank">挽弓动作详解</a><br><a href="https://tyj.jl.gov.cn/tydt/qzty/202002/t20200201_6672452.html" target="_blank">吉林省体育局 · 凫浴</a><br><a href="https://www.bilibili.com/video/BV1Br4y1P7EG/" target="_blank">备用参考 · 曹瑾七分钟示范（不同节奏）</a></p></dialog>
+
+<dialog id="list"><div class="row"><h2>马王堆导引术</h2><button onclick="this.closest('dialog').close()">关闭</button></div><p>选一式单练，或从「挽弓」开始连练。</p><div id="grid"></div><button id="all"></button></dialog>
+<script>const ASSETS={"bg":"bg-scroll.jpg","hands":{"h01":"h01.jpg","h02":"h02.jpg","h03":"h03.jpg","h04":"h04.jpg","h05":"h05.jpg","h06":"h06.jpg","h07":"h07.jpg","h08":"h08.jpg","h09":"h09.jpg","h10":"h10.jpg","h11":"h11.jpg","h12":"h12.jpg","h13":"h13.jpg","h14":"h14.jpg","h18":"h18.jpg","h15":"h01.jpg","h16":"h04.jpg","h17":"h08.jpg"},"plates":{"m01":"m01.jpg","m02":"m02.jpg","m03":"m03.jpg","m05":"m05.jpg","m06":"m06.jpg","m07":"m07.jpg","m08a":"m08a.jpg","m08b":"m08b.jpg","m09":"m09.jpg","m09b":"m09b.jpg","m10":"m10.jpg","m11":"m11.jpg","m12":"m12.jpg"},"rig":{"head_3q":"head_3q.png","head_back":"head_back.png","head_back3q":"head_back3q.png","head_front":"head_front.png","head_side":"head_side.png","leg":"leg.png","sh_back_open":"sh_back_open.png","sh_cup_palm":"sh_cup_palm.png","sh_hook_back":"sh_hook_back.png","sh_hook_side":"sh_hook_side.png","sh_palm_open":"sh_palm_open.png","sh_seated_palm":"sh_seated_palm.png","sh_seated_side":"sh_seated_side.png","sh_side_edge":"sh_side_edge.png","shoe_front":"shoe_front.png","shoe_side":"shoe_side.png","sleeve":"sleeve.png","torso_back":"torso_back.png","torso_front":"torso_front.png","torso_side":"torso_side.png"}};
+const $=s=>document.querySelector(s);
+const rad=Math.PI/180,S=x=>Math.sin(x*rad),C=x=>Math.cos(x*rad),mix=(a,b,t)=>a+(b-a)*t,clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const names='挽弓 引背 凫浴 龙登 鸟伸 引腹 鸱视 引腰 雁飞 鹤舞 仰呼 折阴'.split(' '),sessions=[];
+const cn='一 二 三 四 五 六 七 八 九 十 十一 十二'.split(' ');
+
+// ---------- 3D Vector & Basis Math ----------
+const vadd=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]];
+const vsub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]];
+const vmul=(a,k)=>[a[0]*k,a[1]*k,a[2]*k];
+const vdot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const vcross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const vlen=a=>Math.hypot(a[0],a[1],a[2])||1e-6;
+const vnorm=a=>{const l=vlen(a);return [a[0]/l,a[1]/l,a[2]/l]};
+const vnlerp=(a,b,t)=>vnorm([mix(a[0],b[0],t),mix(a[1],b[1],t),mix(a[2],b[2],t)]);
+function rotX(v,deg){const c=C(deg),s=S(deg);return [v[0],v[1]*c-v[2]*s,v[1]*s+v[2]*c]} // +deg pitches +Y forward toward +Z
+function rotY(v,deg){const c=C(deg),s=S(deg);return [v[0]*c+v[2]*s,v[1],-v[0]*s+v[2]*c]}
+function rotZ(v,deg){const c=C(deg),s=S(deg);return [v[0]*c+v[1]*s,-v[0]*s+v[1]*c,v[2]]} // +deg leans +Y right toward +X
+function mkBasis(pitch=0,yaw=0,lean=0){
+ let r=[1,0,0],u=[0,1,0],f=[0,0,1];
+ const apply=v=>rotY(rotZ(rotX(v,pitch),lean),yaw);
+ return {r:apply(r),u:apply(u),f:apply(f)};
+}
+const bApply=(b,v)=>[
+ b.r[0]*v[0]+b.u[0]*v[1]+b.f[0]*v[2],
+ b.r[1]*v[0]+b.u[1]*v[1]+b.f[1]*v[2],
+ b.r[2]*v[0]+b.u[2]*v[1]+b.f[2]*v[2]
+];
+function orthoPalm(fd,hint){
+ const d=vnorm(fd);
+ let p=vsub(hint,vmul(d,vdot(hint,d)));
+ if(vlen(p)<0.08){
+  const alt=Math.abs(d[1])<0.85?[0,1,0]:[0,0,1];
+  p=vsub(alt,vmul(d,vdot(alt,d)));
+ }
+ return vnorm(p);
+}
+
+// Arm local direction from spherical angles: elev=0 straight down, 90 horizontal, 180 straight up;
+// az=0 forward (+Z), +90 outward (side*X), -90 inward (-side*X), 180 backward (-Z)
+function sphDir(elev,az,side){return vnorm([side*S(elev)*S(az),-C(elev),S(elev)*C(az)])}
+function palmVec(hint,side){
+ if(Array.isArray(hint))return vnorm([side*hint[0],hint[1],hint[2]]);
+ const map={
+  up:[0,1,0],down:[0,-1,0],fwd:[0,0,1],back:[0,0,-1],
+  in:[-side,0,0],out:[side,0,0],
+  'up-in':[-side*.6,.8,0],'up-out':[side*.6,.8,0],'up-fwd':[0,.75,.65],'up-back':[0,.75,-.65],
+  'down-in':[-side*.6,-.8,0],'down-out':[side*.6,-.8,0],'down-fwd':[0,-.72,.68],'down-back':[0,-.72,-.68],
+  'fwd-in':[-side*.55,0,.84],'fwd-out':[side*.55,0,.84],'back-in':[-side*.55,0,-.84]
+ };
+ return vnorm(map[hint]||[-side,0,0]);
+}
+function mkArm(e1,a1,e2,a2,hs='nat',palm='in',side=-1,fd=null,space='body'){
+ const u=sphDir(e1,a1,side),f=sphDir(e2,a2,side);
+ const hd=fd?sphDir(fd[0],fd[1],side):f;
+ const hn=orthoPalm(hd,palmVec(palm,side));
+ return {u,f,hd,hn,hs,space};
+}
+function mirrorArm(a){
+ return {
+  u:[-a.u[0],a.u[1],a.u[2]],
+  f:[-a.f[0],a.f[1],a.f[2]],
+  hd:[-a.hd[0],a.hd[1],a.hd[2]],
+  hn:[-a.hn[0],a.hn[1],a.hn[2]],
+  hs:a.hs,space:a.space
+ };
+}
+
+// Reusable classic arm specs (authored for LEFT side=-1; auto-mirrored for right side=+1)
+const ARM={
+ rest:(s=-1)=>mkArm(8,95,12,20,'nat','in',s),
+ restFwd:(s=-1)=>mkArm(10,70,18,0,'nat','in',s),
+ fwdUp:(s=-1)=>mkArm(88,6,92,2,'flat','up',s),
+ fwdDown:(s=-1)=>mkArm(88,6,92,2,'flat','down',s),
+ fwdIn:(s=-1)=>mkArm(86,10,90,-6,'cup','in',s),
+ fwdDiag:(s=-1)=>mkArm(86,8,92,-4,'cup','up-in',s),
+ sideDown:(s=-1)=>mkArm(90,90,90,90,'flat','down',s),
+ sideUp:(s=-1)=>mkArm(90,90,90,90,'flat','up',s),
+ sideIn:(s=-1)=>mkArm(90,90,90,90,'flat','fwd',s),
+ sidePush:(s=-1)=>mkArm(90,90,90,90,'seated','out',s,[145,90]),
+ up:(s=-1)=>mkArm(172,58,176,18,'flat','in',s),
+ upFwd:(s=-1)=>mkArm(172,52,175,14,'flat','fwd',s),
+ upBack:(s=-1)=>mkArm(172,115,170,145,'flat','out',s,[168,160]),
+ upProp:(s=-1)=>mkArm(176,30,178,10,'seated','up',s,[90,-90]), // overhead seated palm UP pointing inward
+ bowPull:(s=-1)=>mkArm(84,128,88,24,'flat','down',s,[90,10]), // elbow pulled firmly back, forearm forward palm DOWN
+ chestPalm:(s=-1)=>mkArm(34,76,138,-22,'vert','in',s,[172,-6]), // vertical立掌 in front of 云门
+ chestOpen:(s=-1)=>mkArm(40,94,140,18,'vert','in',s,[168,4]),
+ chestClose:(s=-1)=>mkArm(36,78,136,-32,'vert','in',s,[170,-12]),
+ tuckRib:(s=-1)=>mkArm(26,118,52,15,'flat','down',s,[42,10]), // rubbing ribs backward
+ waistPress:(s=-1)=>mkArm(34,116,50,-52,'flat','in',s,[28,-48]), // hands flat on waist/lumbar pushing fwd
+ waistDown:(s=-1)=>mkArm(48,118,38,-68,'flat','in',s,[14,-24]), // 按腰 fingertips down
+ downInsert:(s=-1)=>mkArm(32,22,34,-18,'flat','out',s,[22,-16]), // 斜下插 backs facing
+ hook:(s=-1)=>mkArm(86,28,90,-18,'hook','out',s,[82,-16]), // 勾手与肩平 backs facing
+ backSit:(s=-1)=>mkArm(88,24,94,-16,'seated','out',s,[112,-14]), // 伸臂拱背 微屈腕掌心向外
+ embrace:(s=-1)=>mkArm(32,58,86,-42,'cup','in',s,[92,-48]), // 抱球
+ downPress:(s=-1)=>mkArm(18,32,32,12,'seated','down',s,[82,6]), // 前按 seated downward
+ craneLow:(s=-1)=>mkArm(46,90,52,90,'flat','fwd',s),
+ hipDown:(s=-1)=>mkArm(14,72,22,8,'seated','down',s,[90,0]), // 左按 seated palm down fingertips fwd
+ crossOut:(s=-1)=>mkArm(44,24,118,-72,'flat','back',s,[102,-68]), // 胸前交叉在外
+ crossIn:(s=-1)=>mkArm(36,24,112,-66,'flat','back',s,[98,-64]), // 胸前交叉在内
+ midlineUp:(s=-1)=>mkArm(34,64,122,-48,'flat','out',s,[16,0]), // 掌背相对沿中线上提
+ wingBack:(s=-1)=>mkArm(92,120,96,132,'flat','up-fwd',s),
+ hipSlide:(s=-1)=>mkArm(18,162,22,168,'flat','fwd',s,[16,170]),
+ hangToes:(s=-1)=>mkArm(26,18,18,6,'flat','back',s,[14,0],'world'),
+ gatherFwd:(s=-1)=>mkArm(88,10,90,0,'cup','in',s,[88,-8]),
+ gatherDown:(s=-1)=>mkArm(18,24,12,10,'cup','in',s,[6,0],'world'),
+ scoopUp:(s=-1)=>mkArm(34,26,76,12,'cup','up',s,[84,0],'world'),
+ frontPress:(s=-1)=>mkArm(82,16,92,6,'seated','down',s,[102,0],'world')
+};
+
+// ---------- Hand Gesture & Museum Plate Metadata ----------
+const HAND_META={
+ h01:{name:'自然垂掌',img:true,cue:'五指微屈稍开，掌心微含（劳宫），双腕松沉自然下垂。'},
+ h02:{name:'仰掌托掌',img:true,cue:'双掌掌心明确朝上，手指自然舒展微拢，手腕平松上托。'},
+ h03:{name:'俯掌下按',img:true,cue:'双掌掌心朝下，手腕微坐腕，指尖向前平稳下按。'},
+ h04:{name:'屈肘立掌',img:true,cue:'屈肘收于云门前，两掌竖立相对约与胸宽，指尖朝上。'},
+ h05:{name:'挽弓阴阳掌',img:true,cue:'左臂前伸掌心朝上（少商领劲），右肘后拉掌心朝下，阴阳对拉。'},
+ h06:{name:'内旋掌背相对',img:true,cue:'双臂内旋，掌背相对、掌心向外，指尖斜向下插引背。'},
+ h07:{name:'勾手',img:true,cue:'双腕向掌侧大幅屈折约八十五度，五指撮拢成鹤喙勾垂，掌背相对。'},
+ h08:{name:'微屈腕掌心向外',img:true,cue:'双臂伸展，微屈腕令掌心明显朝外，目光注视两腕之间。'},
+ h09:{name:'上撑下按',img:true,cue:'右上掌坐腕上撑（掌心向上、指尖朝左），左下掌坐腕下按（掌心向下、指尖朝前）。'},
+ h10:{name:'坐腕外推',img:true,cue:'双腕充分坐腕，掌根向前外侧按推，指尖自然向上领劲。'},
+ h11:{name:'抵腰按腰',img:true,cue:'双掌贴按腰部两侧，掌心贴实、指尖朝前或朝下随势导引。'},
+ h12:{name:'抱球拢气',img:true,cue:'双掌圆活相对微含，似抱球拢气，松而不懈。'}
+};
+const PLATE_META={
+ m01:{name:'挽弓 · 定势',note:'工笔丹青定势 · 前伸仰掌 · 后拉俯掌 · 顶髋转体'},
+ m02:{name:'引背 · 定势',note:'工笔丹青定势 · 后坐拱背 · 伸臂微屈腕 · 目视两腕'},
+ m03:{name:'凫浴 · 定势',note:'工笔丹青定势 · 并步半蹲 · 以腰带臂 · 双掌相对'},
+ m05:{name:'鸟伸 · 前俯',note:'工笔丹青定势 · 俯身平行地面 · 双掌前按 · 抬头前视'},
+ m06:{name:'引腹 · 撑按',note:'工笔丹青定势 · 右撑掌心上指左 · 左按掌心下（顶髋屈膝见左侧三维演示）'},
+ m07:{name:'鸱视 · 踢勾',note:'工笔丹青定势 · 上伸后拉 · 探头前视 · 勾脚尖'},
+ m08a:{name:'引腰 · 后仰',note:'工笔丹青定势 · 抵腰前推 · 向后仰身'},
+ m08b:{name:'引腰 · 提肩',note:'工笔丹青定势 · 俯身下探 · 转腰提肩 · 侧头看掌'},
+ m09:{name:'雁飞 · 斜举',note:'工笔丹青定势（直立斜展阶段）· 双臂一线 · 上仰下俯'},
+ m09b:{name:'雁飞 · 半蹲',note:'工笔丹青定势 · 并步半蹲 · 双臂斜线 · 目视上掌'},
+ m10:{name:'鹤舞 · 外推',note:'工笔丹青定势 · 屈膝转身 · 双掌坐腕外推 · 目视后方'},
+ m11:{name:'仰呼 · 提踵',note:'工笔丹青定势 · 翻掌按腰 · 提踵立稳'},
+ m12:{name:'折阴 · 托气',note:'工笔丹青定势 · 屈膝下蹲 · 翻掌上托 · 目光随掌'}
+};
+
+const startWidths=[21,21,12,12,16,21,12,21,21,12,21,21];
+
+// ---------- Build Clean Structured Pose Sequences ----------
+function buildPose(o,lArm,rArm,side){
+ const mirror=side<0;
+ const {
+  bend=0,curve=0,lean=0,yaw=0,twist=0,roll=0,
+  hipX=0,hipZ=0,hipY=92,
+  headYaw=0,headPitch=0,neckPush=0,
+  lLift=0,rLift=0,
+  w=18,
+  lf=[-w,0,0,0,0,0],rf=[w,0,0,0,0,0]
+ }=o;
+ const flipFoot=f=>[-f[0],f[1],f[2],-f[3],f[4],f[5]||0];
+ return {
+  bend,curve,lean:lean*side,yaw:yaw*side,twist:twist*side,roll:roll*side,
+  hipX:hipX*side,hipZ,hipY,
+  headYaw:headYaw*side,headPitch,neckPush,
+  lLift:mirror?rLift:lLift,
+  rLift:mirror?lLift:rLift,
+  lf:mirror?flipFoot(rf):lf.slice(),
+  rf:mirror?flipFoot(lf):rf.slice(),
+  la:mirror?mirrorArm(rArm):lArm,
+  ra:mirror?mirrorArm(lArm):rArm
+ };
+}
+
+function make(id,fn){
+ let frames=[],time=0,side=1,rep=1,group='',width=startWidths[id];
+ function f(d,msg,l=ARM.rest(-1),r=null,o={}){
+  const mirror=side<0;
+  const rArm=r===null?(l===ARM.rest(-1)?ARM.rest(1):mirrorArm(l)):r;
+  const lArm=l;
+  const pose=buildPose({w:width,...o},lArm,rArm,side);
+  let hand=o.hand||'h01',handMirror=!!o.hm;
+  let handLabel=o.hl||HAND_META[hand].name;
+  let plate=o.plate||null,plateMirror=!!o.pm;
+  if(mirror){
+   msg=msg.replace(/[左右]/g,a=>a==='左'?'右':'左');
+   handLabel=handLabel.replace(/[左右]/g,a=>a==='左'?'右':'左');
+   if(['h05','h09'].includes(hand))handMirror=!handMirror;
+   if(plate)plateMirror=!plateMirror;
+  }
+  frames.push({time:time+=d,msg,p:pose,rep,group,hand,handMirror,handLabel,plate,plateMirror});
+ }
+ function pair(cb,n=2){for(rep=1;rep<=n;rep++){side=1;cb(false,rep===n);side=-1;cb(true,rep===n)}side=1;rep=n}
+ function twice(cb){for(rep=1;rep<=2;rep++)cb(rep);rep=2}
+ function section(s){group=s}
+ const prepFoot=id===4?{lf:[-15,0,0,-26,0,0],rf:[15,0,0,26,0,0]}:{};
+ f(0,'预备',ARM.rest(-1),ARM.rest(1),{hand:'h01'});
+ f(3,width===21?'开步站稳，目视前方':id===4?'八字步站立，目视前方':'并步站立，目视前方',ARM.rest(-1),ARM.rest(1),{...prepFoot,hand:'h01'});
+ fn(f,pair,twice,section);
+ sessions.push({frames,time});
+}
+
+// 01 挽弓 (Bow Pull)
+make(0,(f,pair)=>{
+ pair(()=>{
+  f(3,'掌心朝上，双手前举至肩高',ARM.fwdUp(-1),ARM.fwdUp(1),{hand:'h02',hl:'双掌前举 · 掌心朝上'});
+  f(2.6,'两掌斜相对，指尖向前',ARM.fwdDiag(-1),ARM.fwdDiag(1),{hand:'h12',hl:'两掌斜相对 · 指尖向前'});
+  f(3,'屈肘立掌，收至云门前',ARM.chestPalm(-1),ARM.chestPalm(1),{hand:'h04',hl:'屈肘立掌 · 收至云门'});
+  f(2.6,'展肩扩胸，开掌至肩宽',ARM.chestOpen(-1),ARM.chestOpen(1),{hand:'h04',hl:'展肩扩胸 · 立掌相对'});
+  f(2.5,'两掌合拢，肘部放松',ARM.chestClose(-1),ARM.chestClose(1),{hand:'h04',hl:'两掌合拢 · 肘部放松'});
+  f(4.8,'左跟右掌碾地，左转九十度|左臂前伸掌心向上，右肘后拉，右掌心向下',
+    ARM.fwdUp(-1),ARM.bowPull(1),
+    {yaw:-90,lf:[-18,4,0,-90,0,0],rf:[22,8,0,-90,0,0],hipX:-2,hand:'h05',hl:'左仰掌前伸 · 右俯掌后拉',plate:'m01'});
+  f(3,'髋向右顶，右肩下沉|头稍后仰，看前上方',
+    ARM.fwdUp(-1),ARM.bowPull(1),
+    {yaw:-90,hipX:9,lean:-4,headPitch:-18,rLift:-5,lf:[-18,4,0,-90,0,0],rf:[22,8,0,-90,0,0],hand:'h05',hl:'左仰掌前伸 · 右俯掌后拉',plate:'m01'});
+  f(4,'转正还原，两臂放松下落',ARM.rest(-1),ARM.rest(1),{hand:'h01'});
+ });
+});
+
+// 02 引背 (Arching the Back)
+make(1,(f,pair)=>pair((rev,end)=>{
+ const step=[-38,28,0,-42,0,0],post=[18,0,8,-20,0,0];
+ const go={yaw:-42,lf:step,rf:post,hipX:-20,hipZ:16,hipY:85};
+ f(3.5,'内旋斜下插，拱背提踵|两臂与身约三十度，目光看食指',
+   ARM.downInsert(-1),ARM.downInsert(1),
+   {bend:20,curve:16,hipY:99,lf:[-21,0,9,0,0,0],rf:[21,0,9,0,0,0],headPitch:22,hand:'h06',hl:'内旋斜下插 · 掌背相对'});
+ f(4,'落踵，右腿承重，左转四十五度|左脚向左前迈，掌背沿肋上提',
+   ARM.tuckRib(-1),ARM.tuckRib(1),
+   {yaw:-42,lf:step,rf:[20,0,0,-20,0,0],hipX:6,hipY:84,hand:'h06',hl:'掌背沿肋上提'});
+ f(2,'前移提右跟，两臂向外划弧',
+   ARM.sideDown(-1),ARM.sideDown(1),
+   {...go,hand:'h01',hl:'两臂向外划弧'});
+ f(2,'勾手与肩平，掌背相对|目视双手',
+   ARM.hook(-1),ARM.hook(1),
+   {...go,hand:'h07',hl:'勾手与肩平 · 掌背相对'});
+ f(4,'后坐落右跟，伸臂拱背|掌心向外，微屈腕，看两腕之间',
+   ARM.backSit(-1),ARM.backSit(1),
+   {yaw:-42,lf:[-38,28,0,-42,-16,0],rf:[20,0,0,-20,0,0],hipX:10,hipZ:0,hipY:74,bend:16,curve:22,headPitch:12,hand:'h08',hl:'微屈腕 · 掌心向外',plate:'m02'});
+ f(4,'重心前移，提右跟，下按|头向上领，目视远方',
+   ARM.downPress(-1),ARM.downPress(1),
+   {...go,headPitch:-6,hand:'h03',hl:'重心前移 · 俯掌下按'});
+ f(3,'收左脚转正，双臂下垂',ARM.rest(-1),ARM.rest(1),{w:rev&&end?12:21,hand:'h01'});
+}));
+
+// 03 凫浴 (Duck Bathing)
+make(2,(f,pair)=>pair((rev)=>{
+ const a=rev?{lf:[-12,0,0,0,0,0],rf:[12,0,0,0,0,0],hipX:0}:{lf:[-30,0,0,0,0,0],rf:[-6,0,0,0,0,0],hipX:-18};
+ f(2.4,'左跨半步，双臂向右摆',
+   mkArm(48,-40,52,-42,'flat','in',-1),mkArm(48,88,54,88,'flat','down',1),
+   {lf:a.lf,rf:rev?[30,0,0,0,0,0]:[12,0,0,0,0,0],hipY:88,hipX:rev?12:-4,hand:'h01',hl:'双臂向右摆'});
+ f(3.6,'并右脚半蹲，双臂摆向左后|手臂与身约四十五度，髋向右顶，看右前方',
+   mkArm(46,122,48,125,'flat','down',-1),mkArm(42,-68,46,-84,'flat','in',1),
+   {...a,hipX:a.hipX+9,hipY:73,hipZ:-12,lean:-7,headYaw:34,hand:'h01',hl:'双臂摆向左后'});
+ f(2,'以腰带臂，双掌相对',
+   ARM.embrace(-1),ARM.embrace(1),
+   {...a,hipY:73,hipZ:-12,hand:'h12',hl:'双掌相对似抱球',plate:'m03'});
+ f(3,'向右转腰摆臂，看斜后方',
+   mkArm(66,-24,74,-44,'cup','in',-1),mkArm(68,54,76,42,'cup','in',1),
+   {...a,hipY:73,hipZ:-12,yaw:52,twist:18,headYaw:56,hand:'h12',hl:'以腰带臂 · 双掌相对',plate:'m03'});
+ f(4,'直身转正，举臂看前上方',ARM.up(-1),ARM.up(1),{...a,headPitch:-22,hand:'h02',hl:'两臂上举 · 掌心朝前'});
+ f(2,'掌心向下，双手经体前下落',ARM.fwdDown(-1),ARM.fwdDown(1),{...a,hand:'h03',hl:'掌心向下 · 经体前下落'});
+ f(2,'两手垂落，目视前方',ARM.rest(-1),ARM.rest(1),{...a,hand:'h01'});
+}));
+
+// 04 龙登 (Dragon Ascending): drawn after the film of the museum, see below
+make(3,()=>{});
+
+// 05 鸟伸 (Bird Stretching)
+make(4,(f,pair,twice)=>twice(()=>{
+ for(let j=0;j<2;j++){
+  f(2,j?'两臂内旋，再由腰带臂':'脚尖为轴，脚跟外展至肩宽|内旋手臂，以腰带臂',
+    mkArm(18,22,22,-16,'flat','out',-1),mkArm(18,22,22,-16,'flat','out',1),
+    {w:21,hand:'h06',hl:'两臂内旋'});
+  f(2,'内向外摆，摩肋展胸',
+    mkArm(48,136,52,118,'flat','fwd',-1),mkArm(48,136,52,118,'flat','fwd',1),
+    {bend:-12,curve:-10,w:21,hand:'h01',hl:'摩肋展胸'});
+  f(2,'外旋前伸，加大摆幅',ARM.fwdUp(-1),ARM.fwdUp(1),{w:21,hand:'h02',hl:'外旋前伸'});
+  f(2,'两臂外摆，后仰展胸',ARM.wingBack(-1),ARM.wingBack(1),{bend:-18,curve:-14,w:21,headPitch:-14,hand:'h02',hl:'展翅后仰'});
+  f(2,'轮臂上举',ARM.up(-1),ARM.up(1),{w:21,hand:'h02',hl:'轮臂上举'});
+  f(4,'俯身至上体平行地面|双掌前按，抬头看前方',
+    ARM.frontPress(-1),ARM.frontPress(1),
+    {bend:98,curve:-10,hipZ:-12,hipY:90,w:21,headPitch:-78,hand:'h03',hl:'双掌前按 · 抬头前视',plate:'m05'});
+  f(2,'吸气收腹，下颌回收',
+    mkArm(22,20,18,6,'flat','in',-1,null,'world'),mkArm(22,20,18,6,'flat','in',1,null,'world'),
+    {bend:86,curve:22,hipZ:-12,hipY:89,w:21,headPitch:14,hand:'h01',hl:'收腹拱背 · 下颌回收'});
+  f(2,'从腰到胸，依次伸展',
+    mkArm(34,20,38,-14,'flat','out',-1,null,'world'),mkArm(34,20,38,-14,'flat','out',1,null,'world'),
+    {bend:74,curve:-16,hipZ:-12,hipY:90,w:21,headPitch:-22,hand:'h06',hl:'腰胸节节伸展'});
+  f(2,'伸颈抬头，两掌前摆下按',
+    ARM.frontPress(-1),ARM.frontPress(1),
+    {bend:98,curve:-10,hipZ:-12,hipY:90,w:21,headPitch:-78,hand:'h03',hl:'双掌前按 · 抬头前视',plate:'m05'});
+  if(!j)f(2,'双臂下沉，随身上起',
+    ARM.restFwd(-1),ARM.restFwd(1),
+    {bend:32,w:21,hand:'h01'});
+ }
+ f(4,'起身直立，两臂垂落',ARM.rest(-1),ARM.rest(1),{w:21,hand:'h01'});
+}));
+
+// 06 引腹 (Pulling the Abdomen)
+make(5,(f,pair,twice,section)=>{
+ section('旋臂');
+ f(3,'吸气，收左脚并步，侧平举',ARM.sideDown(-1),ARM.sideDown(1),{w:12,hand:'h03',hl:'并步侧平举 · 掌心向下'});
+ pair(()=>{
+  f(3,'呼气，左顶髋，右膝微屈|左臂内旋，右臂外旋，保持上体中正',
+    ARM.sideDown(-1),ARM.sideUp(1),
+    {hipX:-10,hipY:86,roll:-6,w:12,hand:'h05',hl:'左内旋俯掌 · 右外旋仰掌'});
+  f(2,'吸气，直膝回正',ARM.sideDown(-1),ARM.sideDown(1),{w:12,hand:'h03',hl:'直膝回正'});
+ });
+ section('撑按');
+ pair(()=>{
+  f(2,'左掌从侧上举，右掌下落',ARM.up(-1),ARM.rest(1),{w:12,hand:'h02',hl:'左掌上举 · 右掌下落'});
+  f(2,'吸气，两手交于胸前|左手在外，右手在内',
+    ARM.crossOut(-1),ARM.crossIn(1),
+    {w:12,hand:'h12',hl:'胸前交掌 · 左外右内'});
+  f(4,'呼气，髋向左顶，右撑左按|右膝微屈，右掌指向左，左掌指向前，看左前方',
+    ARM.hipDown(-1),ARM.upProp(1),
+    {hipX:-10,hipY:86,roll:-6,w:12,headYaw:-28,hand:'h09',hl:'右上撑(指尖左) · 左下按(指尖前)',plate:'m06'});
+ });
+ f(3,'伸直左膝，左掌从侧划落',ARM.rest(-1),ARM.rest(1),{w:12,hand:'h01'});
+});
+
+// 07 鸱视 (Owl Gaze)
+make(6,(f,pair)=>pair((rev,end)=>{
+ const lf=[-32,26,0,-38,0,0];
+ const s={lf,hipX:-24,hipZ:16,hipY:86,yaw:-38};
+ f(4,'左转，屈右膝，左脚斜上步|双掌向内转动，擦过两肋',
+   ARM.tuckRib(-1),ARM.tuckRib(1),
+   {lf,rf:[14,0,0,-10,0,0],hipY:84,yaw:-38,hipX:2,hand:'h06',hl:'双掌内转擦过两肋'});
+ f(2,'重心移左，双臂从两侧划起',
+   ARM.sideDown(-1),ARM.sideDown(1),
+   {...s,rf:[6,6,8,-38,0,0],hand:'h03',hl:'双臂从两侧划起'});
+ f(4,'左腿微屈，右脚绷直前踢|两臂上举，目视前方',
+   ARM.upFwd(-1),ARM.upFwd(1),
+   {...s,rf:[-68,78,0,-38,44,44],hipY:85,hand:'h02',hl:'两臂上举 · 绷脚前踢'});
+ f(3,'上伸后拉，探头，勾右脚尖|目视前上方',
+   ARM.upBack(-1),ARM.upBack(1),
+   {...s,rf:[-68,78,0,-38,-38,44],hipY:85,neckPush:9,headPitch:-18,hand:'h02',hl:'上伸后拉 · 探头勾脚',plate:'m07'});
+ f(2.8,'右脚落下，双臂从两侧落下',
+   ARM.sideDown(-1),ARM.sideDown(1),
+   {...s,rf:[8,4,4,-16,0,0],hipX:-10,hipY:84,hand:'h03',hl:'落脚落臂'});
+ f(2.8,rev&&end?'收左脚，开步站稳':'收左脚，并步站稳',
+   ARM.rest(-1),ARM.rest(1),{w:rev&&end?21:12,hand:'h01'});
+}));
+
+// 08 引腰 (Pulling the Waist)
+make(7,(f,pair)=>pair((rev,end)=>{
+ f(2,'双掌提至腹前',ARM.embrace(-1),ARM.embrace(1),{hand:'h02',hl:'双掌提至腹前'});
+ f(2,'沿腰两侧向后摩运',ARM.tuckRib(-1),ARM.tuckRib(1),{hand:'h11',hl:'沿腰两侧向后摩运'});
+ f(3,'抵腰前推，向后仰身|四指向前推，眼看前方',
+   ARM.waistPress(-1),ARM.waistPress(1),
+   {bend:-24,curve:-16,headPitch:20,hand:'h11',hl:'抵腰前推 · 向后仰身',plate:'m08a'});
+ f(2,'两掌下移至臀部',ARM.hipSlide(-1),ARM.hipSlide(1),{bend:20,hand:'h11',hl:'两掌下移至臀部'});
+ f(5,'沿双腿后侧下摩至脚尖前|俯身，抬头看前下方',
+   ARM.hangToes(-1),ARM.hangToes(1),
+   {bend:118,curve:8,hipZ:-18,hipY:88,headPitch:-58,hand:'h03',hl:'俯身摩运至脚尖前'});
+ f(3,'转腰提左肩，左手随肩起|向左转头，看左侧',
+   mkArm(68,148,58,132,'flat','out',-1,null,'world'),ARM.hangToes(1),
+   {bend:114,curve:6,hipZ:-18,hipY:88,twist:-26,headYaw:-48,headPitch:-42,lLift:10,hand:'h01',hl:'转腰提左肩 · 左掌随起',plate:'m08b',pm:true});
+ f(3,'落肩落掌，转正看前下方',
+   ARM.hangToes(-1),ARM.hangToes(1),
+   {bend:118,curve:8,hipZ:-18,hipY:88,headPitch:-58,hand:'h03',hl:'落肩落掌 · 转正前视'});
+ f(3,'内旋双臂，掌背相对，收腹拱背',
+   ARM.downInsert(-1),ARM.downInsert(1),
+   {bend:62,curve:20,hipZ:-10,hipY:86,hand:'h06',hl:'掌背相对 · 收腹拱背'});
+ f(3,'直身，两手沿中线上提至胸前',
+   ARM.midlineUp(-1),ARM.midlineUp(1),
+   {hand:'h06',hl:'沿中线上提 · 掌背相对'});
+ if(rev&&end)f(3,'双手下落，开步站稳',ARM.rest(-1),ARM.rest(1),{hand:'h01'});
+}));
+
+// 09 雁飞 (Wild Goose Flying)
+make(8,(f,pair)=>pair((rev,end)=>{
+ const hi=mkArm(135,90,135,90,'flat','up',-1);
+ const lo=mkArm(45,90,45,90,'flat','down',1);
+ f(3,'并步侧平举，掌心朝下',ARM.sideDown(-1),ARM.sideDown(1),{w:12,hand:'h03',hl:'并步侧平举 · 掌心朝下'});
+ f(4,'左掌翻上斜举，右臂下降|左臂与体侧成四十五度，眼看左掌',
+   hi,lo,{w:12,headYaw:-64,headPitch:-24,hand:'h05',hl:'左臂上仰45° · 右臂下俯45°',plate:'m09'});
+ f(3,'屈膝半蹲，两臂保持一线|头转向左，仍看左掌',
+   hi,lo,{w:12,hipY:73,hipZ:-10,headYaw:-68,headPitch:-22,hand:'h05',hl:'半蹲一线 · 眼看左掌',plate:'m09b'});
+ f(3,'保持身形，只转头看右掌',
+   hi,lo,{w:12,hipY:73,hipZ:-10,headYaw:68,headPitch:22,hand:'h05',hl:'半蹲一线 · 转头看右掌'});
+ if(rev&&end)f(3,'直立并步，两臂放下',ARM.rest(-1),ARM.rest(1),{w:12,hand:'h01'});
+}));
+
+// 10 鹤舞 (Crane Dancing)
+make(9,(f,pair)=>pair((rev,end)=>{
+ const s={w:21,yaw:28,headYaw:-28};
+ const g={w:21,yaw:74,headYaw:64};
+ f(2,'开步微蹲，身体稍向右转',ARM.rest(-1),ARM.rest(1),{...s,hipY:85,hand:'h01'});
+ f(3,'直膝，双臂前后平举|掌心向下，与肩同高，目视前方',
+   mkArm(90,10,90,10,'flat','down',-1),mkArm(90,168,90,168,'flat','down',1),
+   {...s,hand:'h03',hl:'前后平举 · 掌心向下'});
+ f(3,'屈膝，两掌向下按推，看右方',
+   mkArm(34,12,26,12,'seated','down',-1,[74,10]),mkArm(34,168,26,168,'seated','down',1,[74,168]),
+   {...s,headYaw:52,hipY:74,hipZ:-10,hand:'h03',hl:'屈膝 · 双掌坐腕下按'});
+ f(2,'伸膝站起',ARM.craneLow(-1),ARM.craneLow(1),{...s,headYaw:52,hand:'h01'});
+ f(2,'继续右转，屈肘收掌',ARM.chestPalm(-1),ARM.chestPalm(1),{...g,hand:'h04',hl:'屈肘收掌'});
+ f(3,'屈膝，双掌外推，目视后方',ARM.sidePush(-1),ARM.sidePush(1),{...g,hipY:73,hipZ:-12,hand:'h10',hl:'屈膝 · 坐腕双掌外推',plate:'m10'});
+ f(2,'两腿直立',ARM.sidePush(-1),ARM.sidePush(1),{...g,hand:'h10',hl:'直立展臂'});
+ f(3,'转正下蹲，双臂垂落',ARM.rest(-1),ARM.rest(1),{w:21,hipY:74,hipZ:-10,hand:'h01'});
+ if(rev&&end)f(2,'开步直立',ARM.rest(-1),ARM.rest(1),{w:21,hand:'h01'});
+}));
+
+// 11 仰呼 (Exhaling Upward)
+make(10,(f,pair,twice)=>twice(()=>{
+ f(2,'两掌相对前伸',ARM.fwdIn(-1),ARM.fwdIn(1),{hand:'h12',hl:'两掌相对前伸'});
+ f(3,'缓缓上举，看前上方',ARM.up(-1),ARM.up(1),{headPitch:-22,hand:'h02',hl:'缓缓上举'});
+ f(3,'从两侧分落，微前倾|仰头挺胸，塌腰，看前上方',
+   mkArm(58,118,58,118,'flat','fwd',-1),mkArm(58,118,58,118,'flat','fwd',1),
+   {bend:12,curve:-16,headPitch:-38,hand:'h01',hl:'仰头挺胸塌腰 · 分落'});
+ f(3,'头回正，两臂外展',ARM.sideDown(-1),ARM.sideDown(1),{hand:'h03',hl:'两臂外展'});
+ f(4,'翻掌按腰，指尖朝下，提踵',
+   ARM.waistDown(-1),ARM.waistDown(1),
+   {lf:[-21,0,10,0,0,0],rf:[21,0,10,0,0,0],hipY:100,hand:'h11',hl:'翻掌按腰 · 指尖朝下提踵',plate:'m11'});
+ f(4,'沿体侧下摩，落跟屈膝|双手下推，目视前下方',
+   ARM.downPress(-1),ARM.downPress(1),
+   {hipY:72,hipZ:-12,headPitch:24,hand:'h03',hl:'落跟屈膝 · 双手下推'});
+ f(3,'直身站稳，两手下落',ARM.rest(-1),ARM.rest(1),{hand:'h01'});
+}));
+
+// 12 折阴 (Folding Yin)
+make(11,(f,pair)=>pair(()=>{
+ const lf=[-18,40,0,0,0,0];
+ f(4,'左脚前迈，右掌上举|重心前移，右脚跟提起',
+   ARM.rest(-1),ARM.up(1),
+   {lf,rf:[18,0,10,0,0,0],hipZ:28,hipY:89,hipX:-8,hand:'h02',hl:'右掌上举 · 提右踵'});
+ f(3,'右臂外旋落至肩高，重心后移|掌心向上，目视前方',
+   ARM.rest(-1),ARM.sideUp(1),
+   {lf,rf:[18,0,0,0,0,0],hipZ:6,hipY:84,hipX:6,hand:'h02',hl:'右臂外旋 · 掌心向上'});
+ f(3,'收回左脚，双臂平举，掌心向上',ARM.sideUp(-1),ARM.sideUp(1),{hand:'h02',hl:'双臂平举 · 掌心向上'});
+ f(3,'转掌向前合拢，与肩同宽|双掌斜相对，眼看两手',ARM.fwdDiag(-1),ARM.fwdDiag(1),{hand:'h12',hl:'双掌斜相对拢气'});
+ f(4,'俯身拢气，手指向下|目光随掌',
+   ARM.gatherDown(-1),ARM.gatherDown(1),
+   {bend:84,curve:10,hipZ:-12,hipY:89,headPitch:-22,hand:'h12',hl:'俯身拢气 · 手指向下'});
+ f(3,'屈膝下蹲，翻掌上托',
+   ARM.scoopUp(-1),ARM.scoopUp(1),
+   {hipY:66,hipZ:-16,bend:26,curve:6,hand:'h02',hl:'屈膝下蹲 · 翻掌上托',plate:'m12'});
+ f(4,'起身，两掌托到腹前',ARM.embrace(-1),ARM.embrace(1),{hand:'h02',hl:'起身 · 两掌托至腹前'});
+ f(3,'内旋翻掌下按，两臂垂落',ARM.rest(-1),ARM.rest(1),{hand:'h03',hl:'内旋翻掌下按'});
+}));
+
+// ---------- Pose Interpolation ----------
+function lerpArm(a,b,t){
+ return {
+  u:vnlerp(a.u,b.u,t),
+  f:vnlerp(a.f,b.f,t),
+  hd:vnlerp(a.hd,b.hd,t),
+  hn:orthoPalm(vnlerp(a.hd,b.hd,t),vnlerp(a.hn,b.hn,t)),
+  hs:t<0.5?a.hs:b.hs,
+  space:t<0.5?a.space:b.space
+ };
+}
+function lerpPose(a,b,t){
+ const lf=a.lf.map((v,i)=>mix(v,b.lf[i],t));
+ const rf=a.rf.map((v,i)=>mix(v,b.rf[i],t));
+ return {
+  bend:mix(a.bend,b.bend,t),
+  curve:mix(a.curve,b.curve,t),
+  lean:mix(a.lean,b.lean,t),
+  yaw:mix(a.yaw,b.yaw,t),
+  twist:mix(a.twist,b.twist,t),
+  roll:mix(a.roll,b.roll,t),
+  hipX:mix(a.hipX,b.hipX,t),
+  hipZ:mix(a.hipZ,b.hipZ,t),
+  hipY:mix(a.hipY,b.hipY,t),
+  headYaw:mix(a.headYaw,b.headYaw,t),
+  headPitch:mix(a.headPitch,b.headPitch,t),
+  neckPush:mix(a.neckPush,b.neckPush,t),
+  lLift:mix(a.lLift,b.lLift,t),
+  rLift:mix(a.rLift,b.rLift,t),
+  lf,rf,
+  la:lerpArm(a.la,b.la,t),
+  ra:lerpArm(a.ra,b.ra,t)
+ };
+}
+
+// ---------- Canvas Utility & Silk-Scroll Backdrop ----------
+function ctxOf(el){
+ let d=Math.min(typeof devicePixelRatio==='number'?devicePixelRatio:1,2);
+ let w=Math.max(1,Math.round(el.clientWidth*d)),h=Math.max(1,Math.round(el.clientHeight*d));
+ if(w!==el.width||h!==el.height){el.width=w;el.height=h}
+ let c=el.getContext('2d');c.resetTransform();c.clearRect(0,0,w,h);return [c,w,h];
+}
+let bgImg=null;
+if(typeof Image!=='undefined'&&typeof ASSETS!=='undefined'&&ASSETS.bg){
+ bgImg=new Image();
+ bgImg.onload=()=>{if(typeof idx==='number')scenery()};
+ bgImg.src=ASSETS.bg;
+}
+function scenery(){
+ const land=$('#land');if(!land)return;
+ let [c,w,h]=ctxOf(land);
+ const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#f4ecda');g.addColorStop(1,'#ebe1cd');
+ c.fillStyle=g;c.fillRect(0,0,w,h);
+ if(bgImg&&bgImg.complete&&bgImg.naturalWidth){
+  const iw=bgImg.naturalWidth,ih=bgImg.naturalHeight;
+  const sc=Math.max(w/iw,h/ih);
+  const dw=iw*sc,dh=ih*sc;
+  c.drawImage(bgImg,(w-dw)/2,h-dh,dw,dh);
+ }
+}
+
+// ---------- Museum Palette ----------
+const INK='#241d1e',RED='#b42c20',SKIN_LIT='#f5cfb1',SKIN_BACK='#dfa882',HAND_INK='#5a3930';
+const ROBE='#342626',ROBE_DARK='#251b1c',SASH='#221d1e',LINING='#e0d9ca',TROUSER='#f0eadc',TROUSER_SH='#dad2c0';
+
+// ---------- Real-Time WebGL Smooth Triangle-Mesh Skinning Renderer (Nano Banana Painted Sprites!) ----------
+const RIG=(()=>{
+ const entries={};
+ let glCanvas=null,gl=null,prog=null,vBuf=null,uBuf=null,iBuf=null,uRes=null,uAlpha=null,ready=0,total=0,onReady=null;
+ const meta={
+  head_front:{w:139,h:268},head_3q:{w:167,h:268},head_side:{w:184,h:268},head_back3q:{w:167,h:268},head_back:{w:143,h:268},
+  torso_front:{w:222,h:384},torso_side:{w:165,h:396},torso_back:{w:215,h:402},
+  sleeve:{w:93,h:255},leg:{w:85,h:263},shoe_side:{w:121,h:44},shoe_front:{w:58,h:58},
+  sh_palm_open:{w:94,h:204},sh_back_open:{w:89,h:204},sh_side_edge:{w:49,h:204},sh_cup_palm:{w:89,h:204},
+  sh_seated_side:{w:160,h:180},sh_seated_palm:{w:100,h:204},sh_hook_side:{w:160,h:201},sh_hook_back:{w:160,h:186}
+ };
+ function initGL(){
+  if(gl!==null||typeof document==='undefined')return !!gl;
+  try{
+   glCanvas=document.createElement('canvas');
+   gl=glCanvas.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:true,preserveDrawingBuffer:true})||false;
+   if(!gl)return false;
+   const vs=`attribute vec2 aPos;attribute vec2 aUv;uniform vec2 uRes;varying vec2 vUv;void main(){vUv=aUv;gl_Position=vec4((aPos.x/uRes.x)*2.0-1.0,1.0-(aPos.y/uRes.y)*2.0,0.0,1.0);}`;
+   const fs=`precision mediump float;uniform sampler2D uTex;uniform float uAlpha;varying vec2 vUv;void main(){gl_FragColor=texture2D(uTex,vUv)*uAlpha;}`;
+   const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o};
+   prog=gl.createProgram();
+   gl.attachShader(prog,sh(gl.VERTEX_SHADER,vs));
+   gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,fs));
+   gl.linkProgram(prog);
+   gl.useProgram(prog);
+   const aPos=gl.getAttribLocation(prog,'aPos'),aUv=gl.getAttribLocation(prog,'aUv');
+   vBuf=gl.createBuffer();uBuf=gl.createBuffer();iBuf=gl.createBuffer();
+   gl.bindBuffer(gl.ARRAY_BUFFER,vBuf);gl.enableVertexAttribArray(aPos);gl.vertexAttribPointer(aPos,2,gl.FLOAT,false,0,0);
+   gl.bindBuffer(gl.ARRAY_BUFFER,uBuf);gl.enableVertexAttribArray(aUv);gl.vertexAttribPointer(aUv,2,gl.FLOAT,false,0,0);
+   uRes=gl.getUniformLocation(prog,'uRes');
+   uAlpha=gl.getUniformLocation(prog,'uAlpha');
+   gl.enable(gl.BLEND);
+   gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+   return true;
+  }catch{gl=false;return false}
+ }
+ function loadAll(cb){
+  onReady=cb;
+  if(typeof Image==='undefined'||typeof ASSETS==='undefined'||!ASSETS.rig)return;
+  initGL();
+  const keys=Object.keys(ASSETS.rig);
+  total=keys.length;
+  for(const k of keys){
+   if(entries[k])continue;
+   const img=new Image();
+   const ent={img,tex:null,ok:false,w:meta[k]?.w||100,h:meta[k]?.h||100};
+   entries[k]=ent;
+   img.onload=()=>{
+    ent.w=img.naturalWidth||ent.w;ent.h=img.naturalHeight||ent.h;
+    if(gl){
+     const tx=gl.createTexture();
+     gl.bindTexture(gl.TEXTURE_2D,tx);
+     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
+     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);
+     ent.tex=tx;
+    }
+    ent.ok=true;ready++;
+    if(onReady&&(ready===total||ready%4===0))onReady();
+   };
+   img.src=ASSETS.rig[k];
+  }
+ }
+ function hasGL(){return !!(gl&&prog&&ready>0)}
+ function begin(w,h){
+  if(!initGL()||!gl)return false;
+  if(glCanvas.width!==w||glCanvas.height!==h){glCanvas.width=w;glCanvas.height=h}
+  gl.viewport(0,0,w,h);
+  gl.clearColor(0,0,0,0);
+  gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.useProgram(prog);
+  gl.uniform2f(uRes,w,h);
+  return true;
+ }
+ function mesh(key,verts,uvs,indices,alpha=1){
+  const e=entries[key];if(!e||!e.ok||!e.tex||alpha<=0.01)return;
+  gl.activeTexture(gl.TEXTURE0);
+  gl.bindTexture(gl.TEXTURE_2D,e.tex);
+  gl.uniform1f(uAlpha,clamp(alpha,0,1));
+  gl.bindBuffer(gl.ARRAY_BUFFER,vBuf);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(verts),gl.DYNAMIC_DRAW);
+  gl.bindBuffer(gl.ARRAY_BUFFER,uBuf);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(uvs),gl.DYNAMIC_DRAW);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,iBuf);
+  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(indices),gl.DYNAMIC_DRAW);
+  gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0);
+ }
+ function sprite(key,x,y,dw,dh,rot=0,flipX=false,px=0.5,py=0.5,alpha=1,vMax=1){
+  const e=entries[key];if(!e||!e.ok||!e.tex||alpha<=0.01)return;
+  const vc=clamp(vMax,0.05,1);
+  const x0=-px*dw,x1=(1-px)*dw,y0=-py*dh,y1=(vc-py)*dh;
+  const c=Math.cos(rot),s=Math.sin(rot);
+  const tr=(lx,ly)=>[x+lx*c-ly*s,y+lx*s+ly*c];
+  const p0=tr(x0,y0),p1=tr(x1,y0),p2=tr(x1,y1),p3=tr(x0,y1);
+  const u0=flipX?1:0,u1=flipX?0:1;
+  mesh(key,[p0[0],p0[1],p1[0],p1[1],p2[0],p2[1],p3[0],p3[1]],[u0,0,u1,0,u1,vc,u0,vc],[0,1,2,0,2,3],alpha);
+ }
+ function end(ctx2d,w,h){
+  if(!gl||!glCanvas)return;
+  ctx2d.drawImage(glCanvas,0,0,w,h);
+ }
+ function size(key){const e=entries[key];return e?{w:e.w,h:e.h}:(meta[key]||{w:100,h:100})}
+ function isReady(){return ready>0&&total>0}
+ function isGL(){return !!gl}
+ return {loadAll,hasGL,begin,mesh,sprite,end,size,isReady,isGL};
+})();
+RIG.loadAll(()=>{if(typeof idx==='number'&&typeof draw==='function')draw()});
+
+// ---------- Live2D/Spine2D-Style Painted Gongbi Mesh-Skinned Figure Renderer ----------
+function figure(el,pose,view,opts={}){
+ let [c,w,h]=ctxOf(el);
+ const unit=Math.min(h/232,w/200);
+ const cx=w*0.5,groundY=h*0.912;
+ c.lineJoin='round';c.lineCap='round';
+
+ // Camera projection (world X right, Y up, Z toward viewer)
+ function proj(p3){
+  const rx=p3[0]*C(view)+p3[2]*S(view);
+  const rz=-p3[0]*S(view)+p3[2]*C(view);
+  const persp=1600/(1600-rz);
+  return [cx+rx*unit*persp,groundY-p3[1]*unit*persp,rz,persp];
+ }
+ // Soft ink ground shadow (drawn beneath painted sprite!)
+ const sh0=proj([pose.hipX*0.25,0,pose.hipZ*0.1]);
+ c.fillStyle='rgba(70,56,40,0.14)';
+ c.beginPath();c.ellipse(sh0[0],sh0[1]+1.5*unit,37*unit,4.6*unit,0,0,Math.PI*2);c.fill();
+ c.fillStyle='rgba(55,44,32,0.13)';
+ c.beginPath();c.ellipse(sh0[0],sh0[1]+1*unit,21*unit,2.5*unit,0,0,Math.PI*2);c.fill();
+
+ // ---- 4-Segment Articulated Spine ----
+ const pelvis=[pose.hipX,pose.hipY,pose.hipZ];
+ const [sLow,sMid,sHigh]=pose.spine||[.18,.46,.76],b0=mkBasis(pose.bend*sLow,pose.yaw,pose.roll);
+ const b1=mkBasis(pose.bend*sMid+pose.curve*0.28,pose.yaw+pose.twist*0.3,pose.lean*0.3);
+ const b2=mkBasis(pose.bend*sHigh+pose.curve*0.62,pose.yaw+pose.twist*0.68,pose.lean*0.65);
+ const b3=mkBasis(pose.bend+pose.curve,pose.yaw+pose.twist,pose.lean);
+ const lumbar=vadd(pelvis,bApply(b0,[0,14,0]));
+ const midBack=vadd(lumbar,bApply(b1,[0,16,0]));
+ const chest=vadd(midBack,bApply(b2,[0,17,0]));
+ const neckBase=vadd(chest,bApply(b3,[0,12.5,0]));
+ const rim3=pose.squat?vadd(vadd(neckBase,bApply(b3,[0,1.4,0])),[0,pose.neck[1],pose.neck[0]]):null;
+ const headCenter=pose.squat?vadd(rim3,bApply(mkBasis(pose.headPitch),[0,18-5*clamp(pose.headPitch/40,0,1),0])):vadd(neckBase,bApply(mkBasis(pose.bend+pose.curve+pose.headPitch*0.52,pose.yaw+pose.twist+pose.headYaw*0.32,pose.lean*0.5),[0,17.5,pose.neckPush*0.48]));
+ const lHip=vadd(pelvis,bApply(b0,[-10.2,-1,0]));
+ const rHip=vadd(pelvis,bApply(b0,[10.2,-1,0]));
+ const lSh=vadd(chest,bApply(b3,[-14.6,4.8+pose.lLift,0]));
+ const rSh=vadd(chest,bApply(b3,[14.6,4.8+pose.rLift,0]));
+
+ // ---- Independent 2-Bone 3D Leg IK ----
+ const fold=pose.squat?mix(1,.78,clamp((78-pose.hipY)/44,0,1)):1,L_THIGH=44*fold,L_SHIN=43*fold;
+ function solveLeg(hip3,footSpec,side){
+  const [fx,fz,heelRaise,footYaw,toePitch,ankleLift=0]=footSpec;
+  const footDir=vnorm([S(footYaw),0,C(footYaw)]);
+  const ankle3=ankleLift>0?[fx,7+ankleLift,fz]:[fx,7+heelRaise,fz];
+  const u=vsub(ankle3,hip3);
+  const dist=clamp(vlen(u),24,L_THIGH+L_SHIN-0.6);
+  const uDir=vnorm(u);
+  const a=(L_THIGH*L_THIGH-L_SHIN*L_SHIN+dist*dist)/(2*dist);
+  const rKnee=Math.sqrt(Math.max(0,L_THIGH*L_THIGH-a*a));
+  const kneeYaw=pose.squat?footYaw*mix(.65,.38,clamp((84-pose.hipY)/40,0,1))+side*mix(8,5,clamp((84-pose.hipY)/40,0,1)):footYaw*0.65+pose.yaw*0.35+side*8;
+  const aim=[S(kneeYaw),0,C(kneeYaw)];
+  let perp=vsub(aim,vmul(uDir,vdot(aim,uDir)));
+  if(vlen(perp)<0.05)perp=[0,0,1];
+  perp=vnorm(perp);
+  const knee3=vadd(vadd(hip3,vmul(uDir,a)),vmul(perp,rKnee));
+  const tilt=ankleLift>0?toePitch:(heelRaise>0?(pose.squat?Math.asin(clamp(heelRaise*.146,0,.8))/rad:Math.min(48,heelRaise*3.8)):0);
+  const fwdTilt=vnorm([footDir[0]*C(tilt),-S(tilt),footDir[2]*C(tilt)]);
+  const heel3=vsub(ankle3,vadd(vmul(fwdTilt,5.2),[0,5.2,0]));
+  const ball3=vadd(ankle3,vsub(vmul(fwdTilt,9.8),[0,5.2,0]));
+  const toe3=vadd(ankle3,vsub(vmul(fwdTilt,16.5),[0,3.1,0]));
+  return {hip3,knee3,ankle3,heel3,ball3,toe3,side,footYaw,heelRaise,ankleLift};
+ }
+ function buildArm(sh3,spec,side){
+  const toWorld=v=>spec.space==='world'?bApply(mkBasis(0,pose.yaw,0),v):bApply(b3,v);
+  const uW=vnorm(toWorld(spec.u)),fW=vnorm(toWorld(spec.f));
+  const hdW=vnorm(toWorld(spec.hd)),hnW=orthoPalm(hdW,toWorld(spec.hn));
+  const el3=vadd(sh3,vmul(uW,29.5));
+  const wr3=vadd(el3,vmul(fW,27.5));
+  return {sh3,el3,wr3,uW,fW,hdW,hnW,hs:spec.hs,side};
+ }
+
+ // Project an elliptical ring in 3D and return screen [leftPt, rightPt]
+ function ringExtents(center,basis,rx,rz){
+  let lPt=null,rPt=null;
+  for(let k=0;k<12;k++){
+   const a=k*Math.PI/6;
+   const pt=proj(vadd(center,bApply(basis,[Math.cos(a)*rx,0,Math.sin(a)*rz])));
+   if(!lPt||pt[0]<lPt[0])lPt=pt;
+   if(!rPt||pt[0]>rPt[0])rPt=pt;
+  }
+  return [lPt,rPt];
+ }
+ // Build curved quadratic Bezier ribbon (N stations) along 3D joints (A -> B -> C)
+ // Where the painted sleeve begins and ends across its picture, from the shoulder to the cuff. The margins differ, so the cloth is laid on by these edges.
+ const sleeveEdges=[[0,.18,.84],[.2,.18,.845],[.31,.215,.87],[.38,.215,.89],[.44,.205,.925],[.5,.19,.925],[.63,.14,.925],[.69,.097,.925],[.75,.065,.925],[.82,.032,.925],[.94,.02,.915],[1,.02,.915]];
+ const sleeveEdge=s=>{let i=1;while(i<sleeveEdges.length-1&&sleeveEdges[i][0]<s)i++;const a=sleeveEdges[i-1],b=sleeveEdges[i],q=clamp((s-a[0])/(b[0]-a[0]),0,1);return [mix(a[1],b[1],q),mix(a[2],b[2],q)]};
+ function bentCloth(way,wide,at,flip,hang,sense=0,edges=()=>[0,1]){
+  const n=way.length-1,pts=way.map(proj);
+  const heads=pts.map((_,i)=>{const p=pts[Math.max(0,i-1)],r=pts[Math.min(n,i+1)];return Math.atan2(r[1]-p[1],r[0]-p[0])});
+  // In a hairpin bend the direction nearly reverses at once. Then sense says which way round.
+  for(let i=1;i<=n;i++){let d=Math.atan2(Math.sin(heads[i]-heads[i-1]),Math.cos(heads[i]-heads[i-1]));if(sense&&Math.abs(d)>1.2&&d*sense<0)d+=sense*2*Math.PI;heads[i]=heads[i-1]+d}
+  const line=[];
+  // A sharp turn gets extra points on the same spot.
+  for(let i=0;i<=n;i++){line.push([pts[i][0],pts[i][1],heads[i],at[i],wide[i]*unit]);if(i<n){const more=Math.floor(Math.abs(heads[i+1]-heads[i])/.2);for(let k=1;k<=more;k++){const q=k/(more+1);line.push([mix(pts[i][0],pts[i+1][0],q),mix(pts[i][1],pts[i+1][1],q),mix(heads[i],heads[i+1],q),mix(at[i],at[i+1],q),mix(wide[i],wide[i+1],q)*unit])}}}
+  const last=line.length-1,left=[],right=[],step=i=>Math.hypot(line[i][0]-line[i-1][0],line[i][1]-line[i-1][1])*1.15;
+  line.forEach((l,i)=>{const p=line[Math.max(0,i-2)],r=line[Math.min(last,i+2)],turn=r[2]-p[2],radius=Math.abs(turn)>1e-3?Math.hypot(r[0]-p[0],r[1]-p[1])/Math.abs(turn):1e6,inner=Math.min(l[4],radius);left.push(turn<0?inner:l[4]);right.push(turn>0?inner:l[4])});
+  for(const side of [left,right]){for(let i=1;i<=last;i++)side[i]=Math.min(side[i],side[i-1]+step(i)+Math.max(0,line[i][4]-line[i-1][4]));for(let i=last;i>0;i--)side[i-1]=Math.min(side[i-1],side[i]+step(i)+Math.max(0,line[i-1][4]-line[i][4]))}
+  const verts=[],uvs=[],idx=[],turnU=flip?-.5:.5;
+  line.forEach(([x,y,head,s,w],i)=>{const [u0,u1]=edges(s),nx=-Math.sin(head),ny=Math.cos(head),d=Math.sin(Math.PI*s)*hang*unit;for(let c=0;c<=8;c++){const e=mix(-left[i],right[i],c/8),share=c/8;verts.push(x+nx*e,y+ny*e+d*mix(ny>=0?.18:1,ny>=0?1:.18,share));uvs.push(mix(u0,u1,.5+turnU*e/w),s)}if(i<last){const row=[];for(let c=0;c<8;c++){const q=i*9+c;row.push(q,q+1,q+9,q+1,q+10,q+9)}idx.push(row)}});
+  return {verts,uvs,idx,at:line.map(l=>l[3])};
+ }
+ function buildLimbRibbon(pA,pB,pC,widths,flipU=false,gravDroop=0,N=10,v0=0,v1=1){
+  const A=proj(pA),B=proj(pB),C=proj(pC);
+  const verts=[],uvs=[],idx=[];
+  const pts=[];
+  for(let i=0;i<=N;i++){
+   const s=i/N;
+   const t=1-s;
+   pts.push([
+    t*t*A[0]+2*t*s*B[0]+s*s*C[0],
+    t*t*A[1]+2*t*s*B[1]+s*s*C[1]
+   ]);
+  }
+  for(let i=0;i<=N;i++){
+   const s=i/N;
+   const p0=pts[Math.max(0,i-1)],p1=pts[Math.min(N,i+1)];
+   let dx=p1[0]-p0[0],dy=p1[1]-p0[1],dl=Math.hypot(dx,dy)||1;
+   let nx=-dy/dl,ny=dx/dl;
+   const wd=(typeof widths==='function'?widths(s):widths)*unit;
+   let lx=pts[i][0]-nx*wd,ly=pts[i][1]-ny*wd;
+   let rx=pts[i][0]+nx*wd,ry=pts[i][1]+ny*wd;
+   // Droop strictly vanishes at shoulder (s=0) and cuff lip (s=1) so cuff stays dead-centered on wrist!
+   if(gravDroop>0){
+    const d=Math.sin(Math.PI*s)*gravDroop*unit;
+    if(ny>=0){ry+=d;ly+=d*0.18}else{ly+=d;ry+=d*0.18}
+   }
+   verts.push(lx,ly,rx,ry);
+   const u0=flipU?1:0,u1=flipU?0:1;
+   uvs.push(u0,mix(v0,v1,s),u1,mix(v0,v1,s));
+   if(i<N){
+    const b=i*2;
+    idx.push(b,b+1,b+2,b+1,b+3,b+2);
+   }
+  }
+  return {verts,uvs,idx};
+ }
+
+ // Fast path validation helper when WebGL textures aren't active yet (node test.js / initial frame)
+ const legL=solveLeg(lHip,pose.lf,-1);
+ const legR=solveLeg(rHip,pose.rf,1);
+ const armL=buildArm(lSh,pose.la,-1);
+ const armR=buildArm(rSh,pose.ra,1);
+ const depth=p3=>proj(p3)[2];
+ const low=pose.squat?clamp((91-pose.hipY)/10,0,1):0,deep=pose.squat?clamp((74-pose.hipY)/34,0,1):0,kneeIn=clamp((deep-.16)/.2,0,1),bent=pose.squat?clamp((pose.bend+pose.curve-16)/26,0,1):0,frontal=Math.abs(C(view))>.5,slim=frontal?bent:0;
+ const overSleeves=frontal&&pose.squat&&pose.headPitch>36;
+ const thighs=vnorm(vsub(vmul(vadd(legL.knee3,legR.knee3),.5),pelvis)),lap=vnorm([0,mix(-1,thighs[1],low),mix(0,thighs[2],low)]);
+ const hem=n=>low?vadd(vadd(pelvis,vmul(lap,n)),[0,deep*n*.17,0]):vadd(pelvis,bApply(skirtBasis,[0,-n,0]));
+ const torsoZ=(depth(pelvis)+depth(chest))/2;
+
+ if(!RIG.hasGL()||!RIG.begin(w,h)){
+  // Touch projected coordinates so node test.js validates zero NaN/Infinity across every frame & angle
+  const chk=[pelvis,lumbar,midBack,chest,neckBase,headCenter,legL.hip3,legL.knee3,legL.ankle3,legR.hip3,legR.knee3,legR.ankle3,armL.sh3,armL.el3,armL.wr3,armR.sh3,armR.el3,armR.wr3];
+  for(const pt of chk){const q=proj(pt);c.moveTo(q[0],q[1])}
+  return;
+ }
+
+ // Exact measured landmark anchors from extract_rig.swift
+ const HAND_PIVOT={
+  sh_palm_open:{u:0.5798,v:0.7255,oh:160,nh:204},
+  sh_back_open:{u:0.3876,v:0.7255,oh:160,nh:204},
+  sh_side_edge:{u:0.5918,v:0.7255,oh:160,nh:204},
+  sh_cup_palm:{u:0.5618,v:0.7255,oh:160,nh:204},
+  sh_seated_side:{u:0.8219,v:0.6889,oh:136,nh:180},
+  sh_seated_palm:{u:0.6000,v:0.7255,oh:160,nh:204},
+  sh_hook_side:{u:0.7781,v:0.7214,oh:157,nh:201},
+  sh_hook_back:{u:0.7656,v:0.6989,oh:142,nh:186}
+ };
+ const HEAD_NECK_U={head_front:0.5000,head_3q:0.5120,head_side:0.5435,head_back3q:0.5210,head_back:0.5000};
+
+ // ---- Painted Gongbi Leg & Shoe ----
+ function drawPaintedShoe(leg){
+  const A=proj(leg.ankle3),HE=proj(leg.heel3),TO=proj(leg.toe3);
+  const sideAmt=Math.abs(S(view+leg.footYaw)),turned=pose.squat?clamp((sideAmt*(Math.abs(S(view))<.3?1-clamp(leg.heelRaise/3.2,0,1):1)-.16)/.26,0,1):sideAmt>.3?1:0;
+  if(turned>0){
+   const dx=TO[0]-HE[0],dy=TO[1]-HE[1];
+   const faceRight=dx>=0;
+   const rot=Math.atan2(faceRight?dy:-dy,faceRight?dx:-dx);
+   const cxS=(HE[0]+TO[0])*0.5,cyS=(HE[1]+TO[1])*0.5-(leg.heelRaise>0?1.2*unit:0);
+   const sw=24.5*unit,sh=sw*(44/121);
+   RIG.sprite('shoe_side',cxS,cyS,sw,sh,rot,faceRight,0.48,0.55,clamp(turned*2,0,1));
+  }
+  if(turned<1){
+   const sw=11.5*unit,sh=sw*0.86;
+   if(pose.squat&&leg.heelRaise>0){const B=proj(vadd(vmul(vadd(leg.ankle3,leg.toe3),.5),[0,-2.5,0])),up=clamp(leg.heelRaise/5,0,1);RIG.sprite('shoe_front',mix(A[0],B[0],up),mix(A[1]+3.5*unit,B[1]-1.4*unit,up),sw,sh*mix(1,1.75,up),0,false,.5,.48,clamp(2-turned*2,0,1))}
+   else RIG.sprite('shoe_front',A[0],A[1]+3.5*unit,sw,sh,0,false,0.5,0.48,clamp(2-turned*2,0,1));
+  }
+ }
+ function drawPaintedLeg(leg){
+  drawPaintedShoe(leg);
+  const hipTop=vadd(leg.hip3,[0,5,0]);
+  const knee3=pose.squat?vadd(leg.knee3,vmul(vsub(leg.knee3,vmul(vadd(leg.hip3,leg.ankle3),.5)),.55*clamp((80-pose.hipY)/30,0,1))):leg.knee3,end3=pose.squat&&leg.heelRaise>0?vadd(leg.ankle3,[0,-.75*leg.heelRaise,0]):leg.ankle3;
+  const r=buildLimbRibbon(hipTop,knee3,end3,s=>mix(11.8,9.8,Math.pow(s,3)),leg.side>0,0,10);
+  RIG.mesh('leg',r.verts,r.uvs,r.idx,1);
+ }
+
+ // ---- Painted Gongbi Curved Hanfu Sleeve (splits cleanly on sharp elbow bends!) ----
+ function drawElbowCap(p3,radW){
+  const E=proj(p3),segs=10,verts=[E[0],E[1]],uvs=[0.50,0.34],idx=[];
+  for(let i=0;i<=segs;i++){
+   const a=(i/segs)*Math.PI*2;
+   verts.push(E[0]+Math.cos(a)*radW*unit,E[1]+Math.sin(a)*radW*unit);
+   uvs.push(0.50+Math.cos(a)*0.16,0.34+Math.sin(a)*0.10);
+   if(i<segs)idx.push(0,i+1,i+2);
+  }
+  RIG.mesh('sleeve',verts,uvs,idx,1);
+ }
+ function drawPaintedSleeve(arm){
+  const shIn=vadd(arm.sh3,vmul(arm.uW,mix(-5.5,.5,bent)));
+  const wrOut=vadd(arm.wr3,vmul(arm.fW,0.4));
+  const S0=proj(shIn),E0=proj(arm.el3),W0=proj(wrOut);
+  const flipU=(W0[0]-S0[0])<0;
+  const ux=E0[0]-S0[0],uy=E0[1]-S0[1],ul=Math.hypot(ux,uy)||1;
+  const fx=W0[0]-E0[0],fy=W0[1]-E0[1],fl=Math.hypot(fx,fy)||1;
+  const bendDot=(ux*fx+uy*fy)/(ul*fl);
+  if(pose.squat){
+   const a=vsub(shIn,arm.el3),b=vsub(wrOut,arm.el3),from=vadd(arm.el3,vmul(vnorm(a),Math.min(10,vlen(a)*.45))),to=vadd(arm.el3,vmul(vnorm(b),Math.min(10,vlen(b)*.45))),way=[];
+   for(let i=0;i<8;i++)way.push(vadd(shIn,vmul(vsub(from,shIn),i/8)));
+   for(let i=0;i<=20;i++){const q=i/20,p=1-q;way.push(vadd(vadd(vmul(from,p*p),vmul(arm.el3,2*p*q)),vmul(to,q*q)))}
+   // A forearm that points at the viewer: the cuff hangs down from the wrist, and the hand comes out above it.
+   const fall=clamp((vdot(arm.fW,[-S(view),0,C(view)])-.02)/.4,0,1)*clamp((.75-arm.fW[1])/.3,0,1),cuff=vadd(wrOut,vmul(arm.fW,-Math.min(13.6,vlen(b)*.5))),low=vadd(wrOut,[0,-12*fall,0]);
+   for(let i=1;i<=5;i++)way.push(vadd(to,vmul(vsub(cuff,to),i/5)));
+   for(let i=1;i<=10;i++){const q=i/10,p=1-q;way.push(vadd(vadd(vmul(cuff,p*p),vmul(vadd(vmul(cuff,.5*(1-fall)),vmul(wrOut,.5*(1+fall))),2*p*q)),vmul(low,q*q)))}
+   const far=[0];way.forEach((p,i)=>{if(i)far.push(far[i-1]+vlen(vsub(p,way[i-1])))});
+   const at=far.map(f=>f/far.at(-1)),r=bentCloth(way,at.map(s=>(6.6+4.2*Math.pow(s,1.5))*(1-.34*fall*clamp((s-.7)/.1,0,1))),at,Math.abs(S(view))>.8?S(view)<0:arm.side<0,2,Math.sign(ux*fy-uy*fx),sleeveEdge);
+   // The dark band lies over the wrist, unless the hand points back across it and would be hidden, as in the lotus.
+   const w0=proj(arm.wr3),h0=proj(vadd(arm.wr3,vmul(arm.hdW,10))),c0=proj(cuff),hx=h0[0]-w0[0],hy=h0[1]-w0[1],away=(hx*(c0[0]-w0[0])+hy*(c0[1]-w0[1]))/(Math.hypot(hx,hy)||1);
+   arm.band=away<-1.5*unit?[r.verts,r.uvs,r.idx.filter((_,i)=>r.at[i]>.64&&r.at[i+1]<.8).flat()]:null;
+   if(depth(arm.wr3)<depth(arm.sh3))r.idx.reverse();
+   RIG.mesh('sleeve',r.verts,r.uvs,r.idx.flat(),1);
+   return;
+  }
+  if(bendDot>0.25){
+   const midSW=vmul(vadd(shIn,wrOut),0.5);
+   const elMid=vadd(arm.el3,vmul(vsub(arm.el3,midSW),0.35));
+   const r=buildLimbRibbon(shIn,elMid,wrOut,s=>9.8+2.3*Math.pow(s,1.3),flipU,2.4,12,0,1);
+   RIG.mesh('sleeve',r.verts,r.uvs,r.idx,1);
+  }else{
+   const upperEnd=vadd(arm.el3,vmul(arm.uW,3.8));
+   const upperMid=vmul(vadd(shIn,upperEnd),0.5);
+   const foreStart=vadd(arm.el3,vmul(arm.fW,-4.5));
+   const foreMid=vmul(vadd(foreStart,wrOut),0.5);
+   const uSeg=buildLimbRibbon(shIn,upperMid,upperEnd,s=>mix(9.8,10.4,s),flipU,0,6,0,0.54);
+   const fSeg=buildLimbRibbon(foreStart,foreMid,wrOut,s=>mix(10.2,12.1,Math.pow(s,1.2)),flipU,1.5,6,0.44,1);
+   if(depth(arm.wr3)>=depth(arm.sh3)){
+    RIG.mesh('sleeve',uSeg.verts,uSeg.uvs,uSeg.idx,1);
+    drawElbowCap(arm.el3,9.6);
+    RIG.mesh('sleeve',fSeg.verts,fSeg.uvs,fSeg.idx,1);
+   }else{
+    RIG.mesh('sleeve',fSeg.verts,fSeg.uvs,fSeg.idx,1);
+    drawElbowCap(arm.el3,9.6);
+    RIG.mesh('sleeve',uSeg.verts,uSeg.uvs,uSeg.idx,1);
+   }
+  }
+ }
+
+ // ---- Painted Gongbi 3D-Oriented Hand Sprite (exact wrist crease anchor, emerges from inside cuff!) ----
+ function drawFlatHand(arm,clipWrist){
+  const A=arm.hdW,N=arm.hnW,F=arm.fW,T=arm.side>0?vcross(N,A):vcross(A,N),eye=[-S(view),0,C(view)],o=proj(arm.wr3),PX=.105;
+  const seen=d=>{const p=proj(vadd(arm.wr3,d));return [p[0]-o[0],p[1]-o[1]]},face=vdot(N,eye),flat=132*Math.abs(face),end=42*Math.abs(vdot(A,eye)),side=78*Math.abs(vdot(T,eye));
+  const card=(key,X,pinch,alpha)=>{
+   const size=RIG.size(key),pivot=HAND_PIVOT[key],over=vdot(X,F),X2=vnorm(vsub(X,vmul(F,over))),thick=seen(vmul(vnorm(N),2.6*clamp(2*(end-flat)/(end+flat)+.5,0,1)*Math.sign(X===N?0:face||1)));
+   const rows=[[0,pinch],[.24,mix(pinch,1,.35)],[.46,1],[pivot.v-.07,1],[pivot.v+.05,1]];if(!clipWrist)rows.push([1,1]);
+   const verts=[],uvs=[],idx=[];
+   rows.forEach(([v,wide],n)=>{
+    const along=(pivot.v-v)*size.h*PX,at=seen(vmul(along>0?A:F,along)),lift=along>0?along/(pivot.v*size.h*PX)*2-1:-1,mid=.5;
+    for(const u of [0,1]){const reach=((u-mid)*wide+(mid-pivot.u))*size.w*PX,w=seen(vmul(along>0?X:X2,reach));verts.push(o[0]+at[0]+w[0]+thick[0]*lift,o[1]+at[1]+w[1]+thick[1]*lift);uvs.push(u,v)}
+    if(n<rows.length-1){const q=n*2;idx.push(q,q+1,q+2,q+1,q+3,q+2)}
+   });
+   RIG.mesh(key,verts,uvs,idx,alpha);
+  };
+  const most=Math.max(flat,end),edge=clamp(3*(side-most)/(side+most)+.5,0,1),open=arm.hs==='cup'?1:.7;
+  if(edge<1){const palm=face>0,key=palm?(arm.hs==='cup'?'sh_cup_palm':'sh_palm_open'):'sh_back_open';card(key,palm?vmul(T,-1):T,open,clamp(2-edge*2,0,1))}
+  if(edge>0)card('sh_side_edge',vmul(N,-1),1,clamp(edge*2,0,1));
+ }
+ function drawPaintedHand(arm,clipWrist=false){
+  if(pose.squat)return drawFlatHand(arm,clipWrist);
+  const W0=proj(vadd(arm.wr3,vmul(arm.fW,0.2)));
+  const E0=proj(arm.el3);
+  const H1=proj(vadd(arm.wr3,vmul(arm.hdW,16)));
+  const hdX=H1[0]-W0[0],hdY=H1[1]-W0[1];
+  const faX=W0[0]-E0[0],faY=W0[1]-E0[1];
+  const palmFacing=-arm.hnW[0]*S(view)+arm.hnW[2]*C(view);
+  const absP=Math.abs(palmFacing);
+  const palmTip=proj(vadd(arm.wr3,vmul(arm.hnW,10)));
+  const pnX=palmTip[0]-W0[0],pnY=palmTip[1]-W0[1];
+  const cross2=(faX*pnY-faY*pnX);
+  const isPalm=palmFacing>0;
+
+  let key='sh_palm_open',flip=false,rot=0,dw=16*unit,dh=16*unit;
+  const hAng=Math.atan2(hdX,-hdY);
+  const fAng=Math.atan2(faX,-faY);
+
+  if(arm.hs==='hook'){
+   key=palmFacing<-0.3?'sh_hook_back':'sh_hook_side';
+   const sp=RIG.size(key),hm=HAND_PIVOT[key];
+   dh=17.5*unit*(hm.nh/hm.oh);dw=dh*(sp.w/sp.h);
+   flip=cross2>0;
+   rot=fAng;
+  }else if(arm.hs==='seated'){
+   if(absP<0.58){
+    key='sh_seated_side';
+    const sp=RIG.size(key);
+    dw=18.5*unit;dh=dw*(sp.h/sp.w);
+    const bendCross=faX*hdY-faY*hdX;
+    flip=bendCross>0;
+    rot=fAng;
+   }else{
+    key=isPalm?'sh_seated_palm':'sh_back_open';
+    const sp=RIG.size(key),hm=HAND_PIVOT[key];
+    dh=17.5*unit*(hm.nh/hm.oh);dw=dh*(sp.w/sp.h);
+    flip=arm.side<0;
+    rot=hAng;
+   }
+  }else if(arm.hs==='cup'){
+   key=palmFacing<-0.22?'sh_back_open':'sh_cup_palm';
+   const sp=RIG.size(key),hm=HAND_PIVOT[key];
+   dh=17.2*unit*(hm.nh/hm.oh);dw=dh*(sp.w/sp.h);
+   flip=arm.side<0;
+   rot=hAng;
+  }else if(arm.hs==='vert'){
+   if(absP<0.42){key='sh_side_edge';flip=pnX>0}
+   else{key=isPalm?'sh_palm_open':'sh_back_open';flip=arm.side<0}
+   const sp=RIG.size(key),hm=HAND_PIVOT[key];
+   dh=17.2*unit*(hm.nh/hm.oh);dw=dh*(sp.w/sp.h);
+   rot=hAng;
+  }else{
+   if(absP<0.30){key='sh_side_edge';flip=pnX>0}
+   else{key=isPalm?'sh_palm_open':'sh_back_open';flip=arm.side<0}
+   const sp=RIG.size(key),hm=HAND_PIVOT[key];
+   dh=16.8*unit*(hm.nh/hm.oh);dw=dh*(sp.w/sp.h);
+   rot=hAng;
+  }
+  const hm=HAND_PIVOT[key];
+  const px=flip?(1-hm.u):hm.u;
+  const py=hm.v;
+  const vMax=clipWrist?Math.min(1,hm.v+0.08):1;
+  RIG.sprite(key,W0[0],W0[1],dw,dh,rot,flip,px,py,1,vMax);
+ }
+
+ // ---- Painted Gongbi Curved Torso Mesh (authentic shoulders & collar rim height, ZERO ghosting!) ----
+ const skirtBasis=mkBasis(clamp(pose.bend*0.32,-16,44),pose.yaw,pose.roll*0.35);
+ const bodyAng=view+pose.yaw+pose.twist*0.5;
+ const bodyFront=C(bodyAng),bodySideDir=S(bodyAng);
+ const bodyUseSide=Math.abs(bodyFront)<0.42;
+ function drawPaintedTorso(){
+  const texKey=bodyUseSide?'torso_side':(bodyFront>=0?'torso_front':'torso_back');
+  const flipU=bodyUseSide?(bodySideDir>0):false;
+  const sp=RIG.size(texKey);
+  const totalH=98;
+  const baseHalfW=(totalH*(sp.w/sp.h))*0.52;
+  const stDefs=[
+   {s:0.00,p:vadd(neckBase,bApply(b3,[0,1.2,0])),b:b3,w:baseHalfW*0.85*(1-.42*slim)},
+   {s:0.15,p:vadd(chest,bApply(b3,[0,4.2,0])),b:b3,w:baseHalfW*0.88*(1-.16*slim)},
+   {s:0.32,p:midBack,b:b2,w:baseHalfW*0.94},
+   {s:0.48,p:lumbar,b:b1,w:baseHalfW*0.97},
+   {s:0.62,p:vadd(pelvis,bApply(b0,[0,2,0])),b:b0,w:baseHalfW*(1-(frontal?0:.17*deep))},
+   {s:0.78,p:hem(16),b:skirtBasis,w:baseHalfW*1.02*(1-.1*deep)},
+   {s:0.93,p:hem(31),b:skirtBasis,w:baseHalfW*1.04*(1-.42*deep)},
+   {s:1.00,p:hem(38),b:skirtBasis,w:baseHalfW*1.05*(1-.46*deep)}
+  ];
+  if(low&&Math.abs(S(view))>.3){
+   const way=[],wide=[],at=[],pick=i=>stDefs[clamp(i,0,stDefs.length-1)];
+   for(let i=0;i<stDefs.length-1;i++)for(let k=0;k<(i===stDefs.length-2?9:8);k++){
+    const q=k/8,[a,b,c,d]=[pick(i-1).p,pick(i).p,pick(i+1).p,pick(i+2).p];
+    way.push(b.map((v,n)=>.5*(2*v+(c[n]-a[n])*q+(2*a[n]-5*v+4*c[n]-d[n])*q*q+(3*v-a[n]-3*c[n]+d[n])*q*q*q)));wide.push(mix(pick(i).w,pick(i+1).w,q));at.push(mix(pick(i).s,pick(i+1).s,q));
+   }
+   const head=proj(way[0]),next=proj(way[1]),down=next[1]>=head[1],r=bentCloth(way,wide,at,down?!flipU:flipU,0);
+   RIG.mesh(texKey,r.verts,r.uvs,r.idx.flat(),1);
+   return;
+  }
+  const pts=stDefs.map(st=>proj(st.p));
+  const verts=[],uvs=[],idx=[];
+  let prevNx=1,prevNy=0;
+  for(let i=0;i<stDefs.length;i++){
+   const st=stDefs[i];
+   const pPrev=pts[Math.max(0,i-1)],pNext=pts[Math.min(stDefs.length-1,i+1)];
+   let dx=pNext[0]-pPrev[0],dy=pNext[1]-pPrev[1],dl=Math.hypot(dx,dy)||1;
+   let nx=dy/dl,ny=-dx/dl;
+   if(i===0){if(nx<0){nx=-nx;ny=-ny}}
+   else if(nx*prevNx+ny*prevNy<0){nx=-nx;ny=-ny}
+   prevNx=nx;prevNy=ny;
+   const hw=st.w*unit;
+   verts.push(pts[i][0]-nx*hw,pts[i][1]-ny*hw,pts[i][0]+nx*hw,pts[i][1]+ny*hw);
+   uvs.push(flipU?1:0,st.s,flipU?0:1,st.s);
+   if(i<stDefs.length-1){const k=i*2;idx.push(k,k+1,k+2,k+1,k+3,k+2)}
+  }
+  RIG.mesh(texKey,verts,uvs,idx,1);
+ }
+
+ // ---- Multi-Angle Painted Gongbi Head with 5-Row Skinned Neck-to-Collar Mesh ----
+ const headInFront=pose.squat?overSleeves:depth(headCenter)>depth(chest)+14;
+ function drawPaintedHead(){
+  let hy=((view+pose.yaw+pose.twist+pose.headYaw)%360+540)%360-180;
+  const absH=Math.abs(hy);
+  const flipH=hy>0;
+  let k='head_front';
+  if(absH>=158)k='head_back';
+  else if(absH>=115)k='head_back3q';
+  else if(absH>=63)k='head_side';
+  else if(absH>=20)k='head_3q';
+  const flip=flipH&&k!=='head_front'&&k!=='head_back';
+  const neckU=flip?(1-HEAD_NECK_U[k]):HEAD_NECK_U[k];
+  const sp=RIG.size(k);
+  const origH=220,newH=268,origRatio=origH/newH;
+  const dh=35.5*(newH/origH)*unit,dw=dh*(sp.w/sp.h);
+  const vChin=0.79*origRatio,vRim=0.89*origRatio;
+  const tiltScreen=(pose.squat?pose.headPitch*Math.sign(S(view))*Math.pow(Math.abs(S(view)),.55):pose.lean+pose.bend*S(view+pose.yaw)*0.55+pose.headPitch*S(view+pose.yaw)*0.50)*rad;
+  const cR=Math.cos(tiltScreen),sR=Math.sin(tiltScreen);
+  const pRim3=rim3||vadd(neckBase,bApply(b3,[0,1.4,pose.neckPush*0.25]));
+  const pRim=proj(pRim3);
+  const pCollar=proj(vadd(chest,bApply(b3,[0,0.5,0])));
+  const uL=-neckU*dw,uR=(1-neckU)*dw;
+  const u0=flip?1:0,u1=flip?0:1;
+  const rotPt=(lx,ly)=>[pRim[0]+lx*cR-ly*sR,pRim[1]+lx*sR+ly*cR];
+
+  let pBot=pCollar,vBot=1.0;
+  let dx=pCollar[0]-pRim[0],dy=pCollar[1]-pRim[1],dl=Math.hypot(dx,dy);
+  let nxS=cR,nyS=sR;
+  if(headInFront||dl<1.5*unit){
+   vBot=Math.min(1,vRim+0.03);
+   pBot=rotPt(0,(vBot-vRim)*dh);
+  }else{
+   nxS=dy/dl;nyS=-dx/dl;
+   if(nxS*cR+nyS*sR<0){nxS=-nxS;nyS=-nyS}
+  }
+  const midNx=nxS*0.5+cR*0.5,midNy=nyS*0.5+sR*0.5,ml=Math.hypot(midNx,midNy)||1;
+  const rNx=midNx/ml,rNy=midNy/ml;
+  const pMid=[(pRim[0]+pBot[0])*0.5,(pRim[1]+pBot[1])*0.5];
+  const tuck=pose.squat?5*unit*clamp(pose.headPitch/40,0,1):0;
+  const r0L=rotPt(uL,tuck-vRim*dh),r0R=rotPt(uR,tuck-vRim*dh);
+  const r1L=rotPt(uL,tuck+(vChin-vRim)*dh),r1R=rotPt(uR,tuck+(vChin-vRim)*dh);
+  const r2L=[pRim[0]+rNx*uL,pRim[1]+rNy*uL],r2R=[pRim[0]+rNx*uR,pRim[1]+rNy*uR];
+  const r3L=[pMid[0]+nxS*uL,pMid[1]+nyS*uL],r3R=[pMid[0]+nxS*uR,pMid[1]+nyS*uR];
+  const r4L=[pBot[0]+nxS*uL,pBot[1]+nyS*uL],r4R=[pBot[0]+nxS*uR,pBot[1]+nyS*uR];
+  const verts=[
+   r0L[0],r0L[1],r0R[0],r0R[1],
+   r1L[0],r1L[1],r1R[0],r1R[1],
+   r2L[0],r2L[1],r2R[0],r2R[1],
+   r3L[0],r3L[1],r3R[0],r3R[1],
+   r4L[0],r4L[1],r4R[0],r4R[1]
+  ];
+  const vMid=(vRim+vBot)*0.5;
+  const uvs=[u0,0,u1,0, u0,vChin,u1,vChin, u0,vRim,u1,vRim, u0,vMid,u1,vMid, u0,vBot,u1,vBot];
+  const idx=[0,1,2,1,3,2, 2,3,4,3,5,4, 4,5,6,5,7,6, 6,7,8,7,9,8];
+  const bow=pose.squat?clamp(pose.headPitch*1.2,0,88):0,facing=clamp((Math.abs(C(view+pose.yaw))-.7)/.27,0,1),turn=bow*facing;
+  if(turn>1){
+   if(!overSleeves)RIG.mesh(k,verts.slice(4),uvs.slice(4),idx.slice(0,18),1);
+   const line=k==='head_front'?.222:.235,face=(vChin-line)*dh*Math.max(.1,C(turn)),hair=line*dh*(1+1.05*S(turn));
+   const usual=rotPt(0,tuck+(vChin*.5-vRim)*dh),seen=proj(vadd(headCenter,[0,-1.2*S(turn),0])),w=clamp(turn/24,0,1);
+   const mx=mix(usual[0],seen[0],w),my=mix(usual[1],seen[1],w),half=(face+hair)/2,bend=1+.05*S(turn);
+   const at=(lx,ly)=>[mx+lx*bend*cR-ly*sR,my+lx*bend*sR+ly*cR],end=vChin+.036,rows=[[0,-half,1],[line*.5,-half+hair*.56,1],[line,-half+hair,1],[mix(line,end,.45),-half+hair+face*.5,1],[mix(line,end,.78),-half+hair+face*.84,mix(1,.8,S(turn))],[end,half,mix(1,.34,S(turn))]];
+   const hv=[],hu=[],hi=[];
+   rows.forEach(([v,y,slim],n)=>{const a=at(uL*slim,y),b=at(uR*slim,y);hv.push(a[0],a[1],b[0],b[1]);hu.push(u0,v,u1,v);if(n<rows.length-1){const q=n*2;hi.push(q,q+1,q+2,q+1,q+3,q+2)}});
+   RIG.mesh(k,hv,hu,hi,1);
+   return;
+  }
+  RIG.mesh(k,verts,uvs,idx,1);
+ }
+
+ // ---- True 3D Painter's Depth Sort (hands emerge FROM INSIDE sleeve cuffs!) ----
+ const backLegOrder=depth(legL.ankle3)<depth(legR.ankle3)?[legL,legR]:[legR,legL];
+ const kickLegs=backLegOrder.filter(l=>l.ankleLift>18&&depth(l.ankle3)>torsoZ+6);
+ const kneeLegs=kneeIn>0?backLegOrder.filter((l,k)=>depth(l.knee3)>depth(pelvis)+3&&(k===1||Math.abs(S(view))<.3)):[];
+ const underLegs=backLegOrder.filter(l=>!kickLegs.includes(l)&&!(kneeIn>=1&&kneeLegs.includes(l)));
+ const drawKnee=leg=>{
+  drawPaintedShoe(leg);
+  const shin=vnorm(vsub(leg.knee3,leg.ankle3)),thigh=vnorm(vsub(leg.hip3,leg.knee3));
+  const full=vadd(leg.knee3,vadd(vmul(shin,10),vmul(thigh,2))),wide=vadd(leg.knee3,vadd(vmul(shin,-3),vmul(vnorm(vsub(leg.knee3,vmul(vadd(leg.hip3,leg.ankle3),.5))),6*kneeIn)));
+  // Going down, the knee pushes up in front of the skirt from under the hem.
+  const less=(Math.abs(S(view))<.3?.2:.5)*(1-kneeIn),part=(a,b)=>vadd(vmul(a,1-less),vmul(b,less)),bulge=part(wide,leg.ankle3),top=part(part(full,wide),bulge);
+  const round=s=>(12.8-2.6*s*s)*mix(.76,1,kneeIn)*(s<.3?Math.sqrt(Math.max(.001,1-(1-s/.3)**2)):1);
+  const line=buildLimbRibbon(vadd(top,vmul(shin,.8)),bulge,leg.ankle3,s=>s<.24?round(s)*.86+.45-1.6*clamp((s-.07)/.15,0,1):0,false,0,36);
+  RIG.mesh('sleeve',line.verts,line.uvs.map((_,i)=>i%2?.72:.5),line.idx,1);
+  const r=buildLimbRibbon(top,bulge,leg.ankle3,round,leg.side>0,0,36,.13,1);
+  RIG.mesh('leg',r.verts,r.uvs,r.idx,1);
+ };
+ const drawArm=arm=>{
+  const towardCam=-arm.fW[0]*S(view)+arm.fW[2]*C(view);
+  if(towardCam>(pose.squat?.1:0.58)){drawPaintedSleeve(arm);drawPaintedHand(arm,!pose.squat);if(arm.band)RIG.mesh('sleeve',...arm.band,1)}
+  else{drawPaintedHand(arm,false);drawPaintedSleeve(arm)}
+ };
+
+ const layers=[
+  ...underLegs.map((lg,k)=>({z:-1000+k,fn:()=>drawPaintedLeg(lg)})),
+  {z:(depth(armL.el3)*0.45+depth(armL.wr3)*0.55),fn:()=>drawArm(armL)},
+  {z:(depth(armR.el3)*0.45+depth(armR.wr3)*0.55),fn:()=>drawArm(armR)},
+  {z:headInFront?torsoZ+0.5:torsoZ-0.5,fn:drawPaintedHead},
+  {z:torsoZ,fn:drawPaintedTorso},
+  ...kickLegs.map((lg,k)=>({z:torsoZ+10+k,fn:()=>drawPaintedLeg(lg)}))
+ ];
+ if(pose.squat){
+  const arch=pose.bend+pose.curve,ahead=armR.wr3[2]>pelvis[2]+13,bowed=arch>22,behind=bApply(b3,[0,0,-1]),up=b3.u;
+  const drawBack=alpha=>{
+   const grown=clamp((arch-10)/34,0,1),wide=mix(14,26,Math.abs(C(view)));
+   const top=vadd(neckBase,vadd(vmul(up,8*grown-6),vmul(behind,7*grown))),mid=vadd(midBack,vmul(bApply(b2,[0,0,-1]),4+12*grown)),end=frontal?vadd(pelvis,bApply(b0,[0,-2,-3*grown])):vadd(lumbar,bApply(b1,[0,-6,-4*grown]));
+   const r=buildLimbRibbon(top,mid,end,s=>wide*(frontal?mix(.86,.8,s*s)*(Math.abs(S(view))<.2&&s>.8?Math.sqrt(Math.max(0,1-((s-.8)/.2)**2)):1):mix(.86,.5,s*s)),false,0,30,0,.54);
+   RIG.mesh('sleeve',r.verts,r.uvs,r.idx,alpha);
+  };
+  const arms=[armL,armR].sort((a,b)=>depth(a.wr3)-depth(b.wr3)),near=arm=>{const a=proj(arm.wr3),b=proj(headCenter);return Math.hypot(a[0]-b[0],a[1]-b[1])<34*unit};
+  layers.length=0;
+  layers.push(...underLegs.map((lg,k)=>({z:-1000+k,fn:()=>drawPaintedLeg(lg)})),{z:0,fn:drawPaintedTorso},...kneeLegs.map((lg,k)=>({z:(frontal?2:-1)+k*.1,fn:()=>drawKnee(lg)})));
+  arms.forEach((arm,k)=>layers.push({z:ahead?3+k*.1:depth(arm.wr3)>torsoZ?3+k*.1:-5+k*.1,fn:()=>drawArm(arm)}));
+  layers.push({z:overSleeves?5:headInFront?.5:-.5,fn:drawPaintedHead});
+  const cover=frontal?clamp((deep-.72)/.08,0,1)*clamp((Math.abs(S(view))-.2)/.2,0,1):0;
+  if(arch>10)layers.push({z:-10,fn:()=>drawBack(1)});
+  if(cover)layers.push({z:1,fn:()=>drawBack(cover)});
+  if(bowed){arms.filter(near).forEach((arm,k)=>layers.push({z:6+k*.1,fn:()=>drawPaintedHand(arm,true)}))}
+ }
+ layers.sort((a,b)=>a.z-b.z);
+ for(const L of layers)L.fn();
+ RIG.end(c,w,h);
+}
+
+// ---------- Dual-Angle Static Key-Pose Breakdown Canvas (for non-plate movements) ----------
+function drawStudioPlate(el,pose,title){
+ let [c,w,h]=ctxOf(el);
+ const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#f6f0e3');g.addColorStop(1,'#ebe2cf');
+ c.fillStyle=g;c.fillRect(0,0,w,h);
+ // Subtle vertical divider
+ c.strokeStyle='rgba(120,102,74,0.22)';c.lineWidth=1;
+ c.beginPath();c.moveTo(w*0.56,h*0.09);c.lineTo(w*0.56,h*0.91);c.stroke();
+ // Two crisp temporary canvases composited side by side
+ const makeOff=(ow,oh)=>{
+  if(typeof OffscreenCanvas!=='undefined')return Object.assign(new OffscreenCanvas(ow,oh),{clientWidth:ow,clientHeight:oh});
+  const cv=document.createElement('canvas');cv.width=ow;cv.height=oh;cv.clientWidth=ow;cv.clientHeight=oh;return cv;
+ };
+ const leftW=Math.round(w*0.55),rightW=Math.round(w*0.43),oh=Math.round(h*0.86);
+ const c1=makeOff(leftW,oh),c2=makeOff(rightW,oh);
+ figure(c1,pose,views[0]);
+ figure(c2,pose,views[0]===-90?0:-90);
+ c.drawImage(c1,0,h*0.04,leftW,oh);
+ c.drawImage(c2,w*0.56,h*0.04,rightW,oh);
+ // Clean captions
+ c.fillStyle='#6d5a45';c.textAlign='center';c.font=Math.max(11,Math.round(h*0.042))+'px sans-serif';
+ c.fillText(views[0]===0?'正面':views[0]===-90?'侧面':'斜前方',leftW*0.5,h*0.94);
+ c.fillText(views[0]===-90?'正面':'侧面',w*0.56+rightW*0.5,h*0.94);
+}
+
+// ---------- Bespoke Gongbi Close-Up Hand Gesture Canvas (all 12 IDs, crisp h03/h06/h08!) ----------
+function drawHandCloseup(el,hid,mirror=false){
+ hid={h15:'h01',h16:'h04',h17:'h08'}[hid]||hid;
+ let [c,w,h]=ctxOf(el);
+ // Warm Xuan paper background matching Nano Banana hand cards
+ c.fillStyle='#f5efe1';c.fillRect(0,0,w,h);
+ c.save();
+ if(mirror){c.translate(w,0);c.scale(-1,1)}
+ const s=Math.min(w,h)/240;
+ c.translate(w/2,h/2);c.scale(s,s);
+ c.lineJoin='round';c.lineCap='round';
+
+ const stroke=(pts,col,lw)=>{
+  c.beginPath();c.moveTo(pts[0][0],pts[0][1]);
+  for(let i=1;i<pts.length;i++)c.lineTo(pts[i][0],pts[i][1]);
+  c.strokeStyle=col;c.lineWidth=lw;c.stroke();
+ };
+ const poly=(pts,fill,edge=INK,lw=1.4)=>{
+  c.beginPath();c.moveTo(pts[0][0],pts[0][1]);
+  for(let i=1;i<pts.length;i++)c.lineTo(pts[i][0],pts[i][1]);
+  c.closePath();
+  if(fill){c.fillStyle=fill;c.fill()}
+  if(edge){c.strokeStyle=edge;c.lineWidth=lw;c.stroke()}
+ };
+ const drawSleeve=(x,y,ang,len=52,wd=44)=>{
+  c.save();c.translate(x,y);c.rotate(ang);
+  poly([[-wd/2,-len],[wd/2,-len],[wd*0.56,0],[-wd*0.56,0]],ROBE,INK,1.4);
+  poly([[-wd*0.56,-14],[wd*0.56,-14],[wd*0.56,0],[-wd*0.56,0]],SASH,INK,1.1);
+  poly([[-wd*0.50,0],[wd*0.50,0],[wd*0.46,16],[-wd*0.46,16]],LINING,INK,1.1);
+  stroke([[-wd*0.48,5.5],[wd*0.48,5.5]],'#5c5347',1);
+  stroke([[-wd*0.47,11],[wd*0.47,11]],'#5c5347',1);
+  c.restore();
+ };
+ const drawArrow=(pts)=>{
+  c.save();c.strokeStyle='#a53824cc';c.lineWidth=2.3;c.beginPath();
+  c.moveTo(pts[0][0],pts[0][1]);
+  c.quadraticCurveTo(pts[1][0],pts[1][1],pts[2][0],pts[2][1]);
+  c.stroke();
+  const a=Math.atan2(pts[2][1]-pts[1][1],pts[2][0]-pts[1][0]);
+  c.fillStyle='#a53824cc';c.beginPath();
+  c.moveTo(pts[2][0],pts[2][1]);
+  c.lineTo(pts[2][0]-8*Math.cos(a-0.45),pts[2][1]-8*Math.sin(a-0.45));
+  c.lineTo(pts[2][0]-8*Math.cos(a+0.45),pts[2][1]-8*Math.sin(a+0.45));
+  c.closePath();c.fill();c.restore();
+ };
+ // Helper: draw a clean 5-finger Gongbi hand facing palm or back
+ function detailedHand(cx,cy,rot,sx,sy,isPalm,mode='open'){
+  c.save();c.translate(cx,cy);c.rotate(rot);c.scale(sx,sy);
+  const skin=isPalm?SKIN_LIT:SKIN_BACK;
+  // Palm trapezoid
+  if(mode==='seatedDown'){
+   // Foreshortened horizontal pressing palm (seen from front-above 3/4, clearly pressing DOWN!)
+   poly([[-22,-8],[20,-8],[28,12],[-20,16]],skin,HAND_INK,1.5);
+   const fs=[
+    [[-16,12],[-20,30],[-21,42]],
+    [[-5,14],[-6,36],[-6,50]],
+    [[7,14],[9,35],[10,48]],
+    [[18,12],[22,29],[24,40]]
+   ];
+   for(const f of fs){stroke(f,HAND_INK,9.5);stroke(f,skin,6.6)}
+   // Thumb tucked slightly forward-inward
+   stroke([[-19,2],[-31,14],[-30,27]],HAND_INK,10.5);
+   stroke([[-19,2],[-31,14],[-30,27]],skin,7.4);
+   // Subtle knuckle lines on back of hand
+   if(!isPalm)for(const x of [-12,-2,9,18])stroke([[x,4],[x+1,10]],'#a4755b',1.1);
+  }else if(mode==='backsFacing'){
+   // Side-view hand showing BACK facing inward toward center line
+   poly([[-14,-16],[8,-18],[15,24],[-11,28]],skin,HAND_INK,1.5);
+   const fs=[
+    [[8,18],[12,42],[13,60]],
+    [[1,22],[3,48],[4,66]],
+    [[-6,22],[-6,46],[-6,62]],
+    [[-12,18],[-13,38],[-13,52]]
+   ];
+   for(const f of fs){stroke(f,HAND_INK,8.2);stroke(f,skin,5.5)}
+   stroke([[9,-2],[20,10],[21,24]],HAND_INK,9);stroke([[9,-2],[20,10],[21,24]],skin,6.2);
+   // Knuckle highlights on inward-facing back edge
+   stroke([[12,2],[13,20]],'#9f6d52',1.2);
+  }else if(mode==='hook'){
+   // Crisp downward crane-beak hook hand
+   poly([[-18,-10],[14,-14],[22,6],[12,24],[-12,20]],skin,HAND_INK,1.5);
+   const fs=[
+    [[16,12],[18,34],[2,52]],
+    [[8,18],[10,40],[-2,54]],
+    [[0,19],[0,40],[-5,52]],
+    [[-8,18],[-8,36],[-8,48]]
+   ];
+   for(const f of fs){stroke(f,HAND_INK,7.8);stroke(f,skin,5.2)}
+   stroke([[18,0],[24,24],[4,48]],HAND_INK,8.6);stroke([[18,0],[24,24],[4,48]],skin,5.8);
+  }else if(mode==='cup'){
+   // Softly curved cupped palm
+   poly([[-16,-14],[16,-14],[20,18],[-18,18]],skin,HAND_INK,1.5);
+   const fs=[
+    [[-13,16],[-14,34],[-10,48]],
+    [[-4,17],[-4,38],[-1,54]],
+    [[5,17],[6,37],[8,52]],
+    [[13,16],[16,32],[17,44]]
+   ];
+   for(const f of fs){stroke(f,HAND_INK,8.2);stroke(f,skin,5.6)}
+   stroke([[-16,4],[-28,-6],[-26,-22]],HAND_INK,9.2);stroke([[-16,4],[-28,-6],[-26,-22]],skin,6.4);
+   if(isPalm)stroke([[-10,2],[0,-6],[11,0]],'#b0795d',1.2);
+  }else{
+   // Open standard 5-finger Gongbi palm
+   poly([[-18,-18],[16,-18],[20,16],[-18,16]],skin,HAND_INK,1.5);
+   const fs=[
+    [[-13,14],[-14,36],[-14,52]],
+    [[-4,15],[-4,40],[-4,58]],
+    [[5,15],[6,38],[6,54]],
+    [[14,13],[16,33],[17,46]]
+   ];
+   for(const f of fs){stroke(f,HAND_INK,8.4);stroke(f,skin,5.8)}
+   stroke([[-16,4],[-30,-4],[-30,-20]],HAND_INK,9.4);stroke([[-16,4],[-30,-4],[-30,-20]],skin,6.6);
+   if(isPalm)stroke([[-10,-2],[0,6],[12,2]],'#b0795d',1.2);
+  }
+  c.restore();
+ }
+
+ if(hid==='h03'){
+  // 俯掌下按 — crisp seated wrists pressing clearly DOWNWARD (front-3/4 view + vermilion arrows!)
+  drawSleeve(-56,-34,-0.25,58,46);drawSleeve(56,-34,0.25,58,46);
+  detailedHand(-48,-8,0.08,1,1,false,'seatedDown');
+  detailedHand(48,-8,-0.08,-1,1,false,'seatedDown');
+  drawArrow([[-56,48],[-56,74],[-56,88]]);drawArrow([[56,48],[56,74],[56,88]]);
+ }else if(hid==='h06'){
+  // 内旋掌背相对 — unmistakably showing BACKS of hands facing closely across center gap!
+  drawSleeve(-58,-54,-0.32,56,46);drawSleeve(58,-54,0.32,56,46);
+  detailedHand(-38,-14,-0.24,1,1,false,'backsFacing');
+  detailedHand(38,-14,0.24,-1,1,false,'backsFacing');
+  drawArrow([[-78,-22],[-68,14],[-50,40]]);drawArrow([[78,-22],[68,14],[50,40]]);
+  // Small subtle double-arrow between backs showing "掌背相对"
+  drawArrow([[-18,16],[0,10],[18,16]]);
+ }else if(hid==='h08'){
+  // 微屈腕掌心向外 — extended arms with flexed wrists turning PALMS clearly OUTWARD away from each other!
+  drawSleeve(-52,-42,-0.55,56,46);drawSleeve(52,-42,0.55,56,46);
+  detailedHand(-34,-8,-0.62,1,-1,true,'cup');
+  detailedHand(34,-8,0.62,-1,-1,true,'cup');
+  // Bright outward vermilion arrows pointing AWAY from center
+  drawArrow([[-56,28],[-84,18],[-98,0]]);drawArrow([[56,28],[84,18],[98,0]]);
+ }else if(hid==='h07'){
+  drawSleeve(-60,-42,-0.5,52,44);drawSleeve(60,-42,0.5,52,44);
+  detailedHand(-32,-12,0.1,1,1,false,'hook');
+  detailedHand(32,-12,-0.1,-1,1,false,'hook');
+ }else if(hid==='h05'){
+  drawSleeve(-64,-34,-0.6,50,42);drawSleeve(64,28,2.45,50,42);
+  detailedHand(-40,4,-0.2,1,1,true,'cup');
+  detailedHand(42,10,0.2,-1,1,false,'seatedDown');
+ }else if(hid==='h09'){
+  drawSleeve(32,-76,-1.45,48,42);drawSleeve(-48,38,-0.25,48,42);
+  detailedHand(4,-66,1.52,1,1,true,'open');
+  detailedHand(-36,56,0.08,1,1,false,'seatedDown');
+ }else if(hid==='h10'){
+  drawSleeve(-62,48,0.45,48,42);drawSleeve(62,48,-0.45,48,42);
+  detailedHand(-44,18,0,1,-1,true,'open');
+  detailedHand(44,18,0,-1,-1,true,'open');
+ }else if(hid==='h04'){
+  drawSleeve(-64,52,0.8,48,42);drawSleeve(64,52,-0.8,48,42);
+  detailedHand(-26,10,0,0.75,-1,true,'open');
+  detailedHand(26,10,0,-0.75,-1,true,'open');
+ }else if(hid==='h02'){
+  drawSleeve(-60,-28,-0.45,48,42);drawSleeve(60,-28,0.45,48,42);
+  detailedHand(-40,14,-0.15,1,1,true,'cup');
+  detailedHand(40,14,0.15,-1,1,true,'cup');
+ }else if(hid==='h11'){
+  poly([[-58,-48],[58,-48],[68,68],[-68,68]],ROBE,INK,1.3);
+  poly([[-64,2],[64,2],[64,22],[-64,22]],SASH,INK,1.1);
+  detailedHand(-42,18,0.3,0.9,0.95,false,'open');
+  detailedHand(42,18,-0.3,-0.9,0.95,false,'open');
+ }else if(hid==='h12'){
+  drawSleeve(-68,-38,-0.5,48,42);drawSleeve(68,-38,0.5,48,42);
+  detailedHand(-42,4,-0.25,1,1,true,'cup');
+  detailedHand(42,4,0.25,-1,1,true,'cup');
+ }else{
+  drawSleeve(-52,-46,0,50,42);drawSleeve(52,-46,0,50,42);
+  detailedHand(-48,-10,0.1,1,1,true,'open');
+  detailedHand(48,-10,-0.1,-1,1,true,'open');
+ }
+ c.restore();
+}
+
+// ---------- Player ----------
+const range=$('input'),mode=$('#mode'),fmt=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(Math.floor(n%60)).padStart(2,'0');
+function say(str){if(!voice)return;try{speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(str);u.lang='zh-CN';u.rate=.95;speechSynthesis.speak(u)}catch{}}
+async function lock(){try{if(run&&!wake){wake=await navigator.wakeLock.request('screen');wake.onrelease=()=>wake=null;if(!run)wake.release()}}catch{}}
+let idx=0,t=0,run=false,voice=false,views=[-34,0,-90],last='',prevTime=0,preview=true,round=1,wake,raf,zoom=0,clipRound=0,stepIndex=1,viewMode='live',curFrame=null,hzMode='auto';
+const v={pause(){},play:async()=>{},style:{}},speed=$('#speed'),part=$('#parts'),clip=52.7666667;
+let dragon=[[0,'预备，目视前方'],[4,'脚尖外展，提掌至腰侧'],[8,'屈膝全蹲，双掌斜下插'],[14,'翻掌向上，掌根相合'],[17,'目视双掌，缓缓起身'],[22,'两臂上举，双掌外展'],[25,'缓提脚跟，目视前下方'],[29,'脚跟落地，双掌下按'],[36,'两臂外旋，翻掌'],[39,'中指点按大包穴'],[42,'两掌下落，目视前方'],[47,'收势']];
+sessions[3]={time:clip*2,frames:[{time:0}].concat([1,2].flatMap(rep=>dragon.map(([time,msg],j)=>({rep,msg,time:(rep-1)*clip+(dragon[j+1]?.[0]??clip)}))))};
+const refs=['_BsxG4-V--M','m9RBK_nrO-M','gwFaiFbSXyk','https://hunan.voc.com.cn/news/202505/29398792.html','QHfix-XXe8M','https://zydq.1006ss.com/?p=38072','9cGI3_E6h0w','4S3UZhYdSPQ','0b3rxJ4wbNU','58PH2wVrVDs','ArObIlSkmxc','EZso1HMGVn0'];
+const notes=['左转时以左脚跟和右前脚掌为轴，右转时相反。','后坐时看两腕，前移时看远处。','先横跨半步再并脚。转腰时两掌相对。','依展厅原片逐段绘制，连续做两遍。全蹲、提踵和后背的弧度请对照侧面。','每遍按分解说明重复摆臂、前俯与脊柱伸展。侧面更容易看清前俯角度。','先练旋臂顶髋，再练交手撑按。每组左右各两次。','前踢先绷脚面，再勾脚尖。请对照侧面。','前俯时沿腿后下摩，指尖落在脚尖前。','转头时保持半蹲，双臂仍成直线。','先右转后左转，每次按推都配合屈膝和直立。','注意提踵与落踵的时机。','迈左脚时举右手，迈右脚时举左手。'];
+// ---------- Movement 4 (龙登), drawn after the film of 湖南博物院 ----------
+// Only the public web version uses this. The private version keeps showing the film itself.
+// One row for each moment that was measured in the film, for both sides alike. Lengths are those of figure(): 182 from the sole to the crown.
+//  t     seconds in the film
+//  hip   height and depth of the pelvis, standing is 92
+//  bend  lean of the trunk and rounding of the upper back, in degrees
+//  head  tilt of the head from upright: forward, in degrees
+//  neck  how far the head hangs forward and up out of the line of the back
+//  foot  toes turned out, heels raised
+//  hand  the wrist: outward from the middle, height, forward
+//  elbow where the elbow points: outward, up, forward
+//  aim   where the fingers point, and palm, where the palm faces: outward, up, forward
+const DRAGON=[
+ {t:0,   hip:[92,0],      bend:[0,0],    head:0,  neck:[0,0],    foot:[0,0],    hand:[26.5,89.5,1.5], elbow:[1,0,-.3],    aim:[-.08,-.99,.05], palm:[-1,0,.1], hs:'nat'},
+ {t:1.5, foot:[0,0]},
+ {t:3,   foot:[28,0],   hand:[26.5,89.5,1.5], elbow:[1,0,-.3],    aim:[-.08,-.99,.05], palm:[-1,0,.1]},
+ {t:4,   hand:[30.5,93.5,5],   elbow:[1,.1,-.3],   aim:[-.08,-.95,.3],  palm:[-1,.05,.15]},
+ {t:4.5, hand:[35.5,97,10],    elbow:[1,.1,-.4],   aim:[-.07,-.89,.44], palm:[-.98,.1,.1], hs:'flat'},
+ {t:5,   hand:[35.8,102,13],   elbow:[1,.1,-.5],   aim:[-.04,-.75,.66], palm:[-.97,.15,.05]},
+ {t:5.5, hand:[35,107,15],     elbow:[1,.1,-.5],   aim:[-.12,-.68,.72], palm:[-.9,.3,0]},
+ {t:6,   hand:[33.4,113.4,17.5], elbow:[1,0,-.5],    aim:[-.24,-.63,.73], palm:[-.85,.4,-.1]},
+ {t:6.5, hand:[31.2,116.5,17.3], elbow:[1,0,-.5],    aim:[-.45,-.58,.68], palm:[-.75,.5,-.25]},
+ {t:7,   hand:[28.3,119.6,16.9], elbow:[1,0,-.5],    aim:[-.55,-.53,.64], palm:[-.7,.55,-.35]},
+ {t:7.5, hand:[26.2,122.3,16], elbow:[1,.05,-.5],  aim:[-.65,-.5,.57],  palm:[-.65,.6,-.4]},
+ {t:8,   hip:[92,0],      bend:[0,0],    head:0,  hand:[24.8,122.5,15.2], elbow:[1,.05,-.5],  aim:[-.71,-.5,.5],   palm:[-.6,.6,-.45]},
+ {t:8.5, hip:[91.5,0],    bend:[0,0],    head:1,  hand:[23.8,120.5,14.8], elbow:[1,.05,-.5],  aim:[-.73,-.46,.51], palm:[-.6,.6,-.45]},
+ {t:9,   hip:[89,-1],     bend:[1,1],    head:4,  hand:[21.6,116.3,15.5], elbow:[1,0,-.5],    aim:[-.69,-.49,.53], palm:[-.62,.6,-.4]},
+ {t:9.5, hip:[85,-3],     bend:[3,2],    head:10, hand:[20,106.3,16.3], elbow:[1,0,-.5],    aim:[-.61,-.52,.6],  palm:[-.65,.55,-.3]},
+ {t:10,  hip:[81.5,-6],   bend:[10,4],   head:14, hand:[19,94.4,18],    elbow:[1,0,-.45],   aim:[-.57,-.57,.59], palm:[-.7,.5,-.1]},
+ {t:10.5,hip:[75.5,-9],   bend:[19.5,6], head:20, hand:[17.1,78.5,18.5], elbow:[.9,0,-.5],    aim:[-.5,-.62,.6],   palm:[-.75,.45,.1]},
+ {t:11,  hip:[72,-9.5],   bend:[32,9],   head:31, neck:[0,0],    hand:[15.8,65,21],    elbow:[.75,0,-.7],    aim:[-.49,-.61,.62], palm:[-.75,.45,.2]},
+ {t:11.5,hip:[63,-11.5],  bend:[44,11],  head:42, neck:[.5,0],   hand:[13.6,53.5,28],  elbow:[.65,0,-.8],    aim:[-.49,-.6,.63],  palm:[-.72,.45,.3]},
+ {t:12,  hip:[48,-12.5],  bend:[48,13],  head:56, neck:[1,0],  hand:[9.8,37,37],     elbow:[.6,0,-.8],    aim:[-.4,-.52,.75],  palm:[-.7,.45,.4]},
+ {t:12.5,hip:[36.5,-13.5], bend:[48,15],  head:66, neck:[2,-3],  hand:[8.2,23,42.5],   elbow:[.55,0,-.8],      aim:[-.1,-.6,.8],    palm:[-.65,.5,.5]},
+ {t:13,  hip:[30,-15.5],  bend:[46,16],  head:70, neck:[0,-4.5],    hand:[8.4,19.5,42],   elbow:[.55,-.1,-.8],      aim:[.07,-.52,.85],  palm:[-.5,.66,.5]},
+ {t:13.5,hip:[30,-15],    bend:[46.5,16], head:68, neck:[2,-4.5],  hand:[7.6,23,48],     elbow:[.6,-.4,-.7],    aim:[.48,-.08,.87],  palm:[-.3,.95,.2]},
+ {t:14,  hip:[30,-15],    bend:[45,15],  head:66, neck:[3,-4], hand:[7.4,33.5,48.5], elbow:[.55,-1,-.3],    aim:[.68,.1,.72],    palm:[-.2,.96,-.15]},
+ {t:14.5,hip:[30.5,-15],  bend:[43,15],  head:64, neck:[3,-4], hand:[6.4,37.5,46.5], elbow:[.5,-1,-.1],   aim:[.74,.13,.66],   palm:[-.25,.92,-.28]},
+ {t:15,  hip:[31.5,-14.5], bend:[40.5,14], head:63, neck:[3.5,-3],    hand:[4.9,45,44],     elbow:[.42,-1,0],   aim:[.69,.24,.69],   palm:[-.4,.82,-.4]},
+ {t:15.5,hip:[32.5,-14],  bend:[37,13],  head:64, neck:[3.5,-1.5], hand:[4.1,49.5,41.5], elbow:[.42,-1,0],   aim:[.55,.65,.53],   palm:[-.55,.55,-.62], hs:'cup'},
+ {t:16,  hip:[33,-14],    bend:[36,13],  head:66, neck:[4,-2.5],  hand:[3.8,48.5,40.5], elbow:[.42,-1,0],   aim:[.55,.65,.52],   palm:[-.6,.42,-.68]},
+ {t:17,  hip:[33.5,-14],  bend:[35.5,13], head:67, neck:[4,-1.5], hand:[3.9,47.5,42.5], elbow:[.42,-1,0],   aim:[.56,.63,.54],   palm:[-.62,.42,-.66]},
+ {t:17.5,hip:[34,-14],    bend:[33.5,12], head:64, neck:[4,-.5], hand:[6.3,50,42],     elbow:[.35,-1,-.45], aim:[.46,.67,.58],   palm:[-.76,.25,-.6]},
+ {t:18,  hip:[36.5,-13.5], bend:[32,11],  head:59, neck:[2.5,-.5],  hand:[12,54.5,39.5],  elbow:[.35,-1,-.45], aim:[.24,.78,.57],   palm:[-.9,.15,-.4], hs:'flat'},
+ {t:18.5,hip:[41.5,-13],  bend:[30.5,10], head:51, neck:[1.5,-1.5],  hand:[15,60,36.5],    elbow:[.35,-1,-.45], aim:[.09,.82,.56],   palm:[-.96,.1,-.2]},
+ {t:19,  hip:[48.5,-12.5], bend:[32,8],   head:41, neck:[0,-1],   hand:[16.3,70.7,36],  elbow:[.35,-1,-.45], aim:[-.03,.86,.51],  palm:[-.98,.1,-.1]},
+ {t:19.5,hip:[57,-11],    bend:[32.5,6], head:27, neck:[0,0],   hand:[18.4,89,37.5],  elbow:[.35,-1,-.45], aim:[.06,.91,.41],   palm:[-.98,.1,-.1]},
+ {t:20,  hip:[66,-9],     bend:[31,4],   head:10, neck:[0,0],    hand:[20.3,113,38],   elbow:[.4,-1,-.1],  aim:[.15,.91,.38],   palm:[-.98,.1,-.1]},
+ {t:20.5,hip:[73.5,-7],   bend:[27.5,3], head:1,  hand:[24.4,130,35],   elbow:[.45,-1,0],   aim:[.03,.94,.35],   palm:[-.99,.1,0]},
+ {t:21,  hip:[79.5,-5],   bend:[20,2],   head:-4, hand:[31.5,142.5,35], elbow:[.6,-1,.05],  aim:[-.08,.9,.43],   palm:[-.98,.1,.1]},
+ {t:21.5,hip:[85,-2],     bend:[10,1],   head:-9, hand:[44,163.5,31],   elbow:[.9,-.6,0],   aim:[.08,.82,.57],   palm:[-.85,.2,.4]},
+ {t:22,  hip:[90.5,-.3],  bend:[3,0],    head:-15, hand:[46,190,13],     elbow:[1,-.2,0],    aim:[.33,.83,.45],   palm:[-.45,.2,.8]},
+ {t:22.5,hip:[92,0],      bend:[0,0],    head:-20, hand:[43.5,195,6],    elbow:[1,-.1,0],    aim:[.39,.9,.2],     palm:[-.4,.2,.88]},
+ {t:23,  hip:[92,0],      bend:[0,0],    head:-21, hand:[43.3,196,3.5],  elbow:[1,-.1,0],    aim:[.35,.93,.13],   palm:[-.35,.25,.9]},
+ {t:24,  head:-17},
+ {t:25,  hip:[92,0],      bend:[0,0],    head:-11, foot:[28,0],   hand:[43.3,195.5,3],  elbow:[1,-.1,0],    aim:[.39,.91,.08],   palm:[-.4,.3,.86]},
+ {t:25.5,hand:[44,196,3],      elbow:[1,-.1,0],    aim:[.48,.88,.05],   palm:[-.45,.5,.7], hs:'seated'},
+ {t:26,  hip:[94.5,0],    bend:[0,0],    head:0,  foot:[28,2.5], hand:[45,196.5,3],    elbow:[1,-.1,0],    aim:[.68,.73,.02],   palm:[-.5,.75,.4]},
+ {t:27,  hip:[97,1],      bend:[0,0],    head:12, foot:[28,5],   hand:[47,198,3],      elbow:[1,-.1,0],    aim:[.99,.1,0],      palm:[-.15,.98,.1]},
+ {t:28,  head:15},
+ {t:29,  hip:[97,1],      bend:[0,0],    head:12, foot:[28,5],   hand:[47,198,3],      elbow:[1,-.1,0],    aim:[.99,.1,0],      palm:[-.15,.98,.1]},
+ {t:29.5,hip:[95.2,0],    bend:[0,0],    head:6,  foot:[28,3.2], hand:[45,196.5,3],    elbow:[1,-.1,0],    aim:[.74,.67,.02],   palm:[-.5,.75,.4]},
+ {t:30,  hip:[93,0],      bend:[0,0],    head:-1, foot:[28,1],   hand:[42,196,3.5],    elbow:[1,-.1,0],    aim:[.45,.88,.1],    palm:[-.5,.3,.8], hs:'flat'},
+ {t:30.5,hip:[92,0],      bend:[0,0],    head:-9, foot:[28,0],   hand:[36.5,196,5.5],  elbow:[1,-.1,0],    aim:[0,.99,.12],     palm:[-.7,.1,.7]},
+ {t:31,  hip:[92,0],      bend:[0,0],    head:-15, hand:[32,196,8.5],    elbow:[1,0,0],      aim:[-.38,.87,.3],   palm:[-.8,-.2,.55]},
+ {t:31.5,head:-14, hand:[29,195.5,12.5], elbow:[1,.1,0],     aim:[-.51,.76,.4],   palm:[-.72,-.5,.4]},
+ {t:32,  head:-12, hand:[27.4,190,18.5], elbow:[1,.1,0],     aim:[-.56,.6,.56],   palm:[-.55,-.78,.25]},
+ {t:32.5,head:-8, hand:[25.5,174.5,21.5], elbow:[1,-.1,0],    aim:[-.77,.37,.52],  palm:[-.3,-.93,.1]},
+ {t:33,  head:-3, hand:[19.5,159.5,22], elbow:[1,-.2,0],    aim:[-.87,.38,.3],   palm:[-.25,-.95,0]},
+ {t:33.5,hand:[18.3,154.5,23.5], elbow:[1,-.25,0],   aim:[-.9,.36,.2],    palm:[-.2,-.95,-.15]},
+ {t:34,  head:0,  hand:[16.6,147.5,24], elbow:[1,-.3,0],    aim:[-.95,.28,.12],  palm:[-.1,-.8,-.55]},
+ {t:34.5,hand:[16.2,139.7,24.5], elbow:[1,-.3,0],    aim:[-.96,.25,.1],   palm:[0,-.4,-.9]},
+ {t:35,  hand:[16.3,133,24.5], elbow:[1,-.25,0],   aim:[-.97,.22,.08],  palm:[0,0,-1]},
+ {t:35.5,hand:[17,128.4,23.8], elbow:[1,-.2,-.05], aim:[-.98,.17,.05],  palm:[0,.6,-.8]},
+ {t:36,  hand:[19.5,125.2,21], elbow:[1,-.1,-.15], aim:[-1,.02,.05],    palm:[.05,.85,-.5]},
+ {t:36.5,hand:[23.8,123.8,17], elbow:[1,0,-.3],    aim:[-.995,-.05,.05], palm:[.05,.92,-.38]},
+ {t:37,  hand:[27.8,123.4,13], elbow:[1,.05,-.3],  aim:[-.98,-.17,.03], palm:[-.1,.95,-.25]},
+ {t:37.5,hand:[30.5,123.1,9.5], elbow:[1,.1,-.35],  aim:[-.98,-.17,.02], palm:[-.1,.97,-.15]},
+ {t:38,  hand:[32,123,6.8],    elbow:[1,.1,-.35],  aim:[-.98,-.17,.02], palm:[-.15,.98,-.1]},
+ {t:38.5,hand:[30.4,123,6],    elbow:[1,.1,-.35],  aim:[-.98,-.17,.02], palm:[-.15,.98,-.1]},
+ {t:39,  hand:[28.2,123,5.8],  elbow:[1,.1,-.35],  aim:[-.98,-.17,.02], palm:[-.15,.98,-.1]},
+ {t:41,  hand:[28.2,123,5.8],  elbow:[1,.1,-.35],  aim:[-.98,-.17,.02], palm:[-.15,.98,-.1]},
+ {t:41.5,hip:[92,0],      head:0,  hand:[31.7,123,6.2],  elbow:[1,.1,-.35],  aim:[-.98,-.18,.02], palm:[-.15,.98,-.1]},
+ {t:42.5,hand:[36.2,118,6.7],  elbow:[1,.1,-.35],  aim:[-.95,-.31,.05], palm:[-.3,.92,-.25]},
+ {t:43,  hand:[39,112.4,7],    elbow:[1,.1,-.35],  aim:[-.94,-.34,.06], palm:[-.32,.9,-.3]},
+ {t:43.5,hand:[40,104.3,6.5],  elbow:[1,.2,-.4],   aim:[-.92,-.38,.06], palm:[-.38,.85,-.35]},
+ {t:44,  hand:[39.3,98.6,4.8], elbow:[1,.1,-.4],   aim:[-.88,-.47,.05], palm:[-.45,.75,-.5]},
+ {t:44.5,hand:[36.3,96,3],     elbow:[1,.1,-.3],   aim:[-.8,-.6,.04],   palm:[-.6,.5,-.6]},
+ {t:45,  hand:[32.3,93.6,2],   elbow:[1,0,-.3],    aim:[-.68,-.73,.03], palm:[-.75,.3,-.5]},
+ {t:45.5,hand:[29,91.5,1.6],   elbow:[1,0,-.3],    aim:[-.4,-.91,.04],  palm:[-.9,.1,-.25], hs:'nat'},
+ {t:46,  hand:[26.8,89.6,1.5], elbow:[1,0,-.3],    aim:[-.12,-.99,.05], palm:[-1,0,.05]},
+ {t:51.6,foot:[28,0],   hand:[26.5,89.5,1.5], elbow:[1,0,-.3],    aim:[-.08,-.99,.05], palm:[-1,0,.1]},
+ {t:52.7666667,hip:[92,0],      bend:[0,0],    head:0,  neck:[0,0],    foot:[0,0],    hand:[26.5,89.5,1.5], elbow:[1,0,-.3],    aim:[-.08,-.99,.05], palm:[-1,0,.1]}
+];
+/** The pose at any second of the film. Between two measured moments each value follows a smooth curve, so nothing stops or jerks. */
+const dragonPose=(()=>{
+ const tracks={};
+ for(const key of ['hip','bend','head','neck','foot','hand','elbow','aim','palm'])tracks[key]=DRAGON.filter(k=>k[key]!==undefined).map(k=>[k.t,[].concat(k[key])]);
+ const shapes=DRAGON.filter(k=>k.hs).map(k=>[k.t,k.hs]);
+ /** Cubic curve through the points. Its slope is flat at a turning point, so it never swings past a measured value. */
+ const along=(track,t)=>{
+  let i=track.findIndex(k=>k[0]>t);if(i<0)return track.at(-1)[1];if(i===0)return track[0][1];
+  const [t0,a]=track[i-1],[t1,b]=track[i],h=t1-t0,u=(t-t0)/h;
+  const slope=(j,n)=>{
+   if(j<=0||j>=track.length-1)return 0;
+   const d0=(track[j][1][n]-track[j-1][1][n])/(track[j][0]-track[j-1][0]),d1=(track[j+1][1][n]-track[j][1][n])/(track[j+1][0]-track[j][0]);
+   return d0*d1<=0?0:2*d0*d1/(d0+d1);
+  };
+  return a.map((v,n)=>{const m0=slope(i-1,n)*h,m1=slope(i,n)*h;return v+u*(m0+u*(3*(b[n]-v)-2*m0-m1+u*(2*(v-b[n])+m0+m1)))});
+ };
+ return time=>{
+  const t=clamp(time,0,52.7666667),at=key=>along(tracks[key],t);
+  const [hipY,hipZ]=at('hip'),[bend,curve]=at('bend'),[headPitch]=at('head'),neck=at('neck'),[yaw,heel]=at('foot'),wrist=at('hand'),elbow=at('elbow'),aim=vnorm(at('aim')),palm=vnorm(at('palm'));
+  const pose={bend,curve,lean:0,yaw:0,twist:0,roll:0,hipX:0,hipZ,hipY,headYaw:0,headPitch,neckPush:0,neck,lLift:0,rLift:0,lf:[-12,0,heel,-yaw,0,0],rf:[12,0,heel,yaw,0,0],squat:1};
+  // Deep down the whole back leans from the hips. Standing, the bend sits higher up.
+  const deep=clamp((74-hipY)/34,0,1);pose.spine=[mix(.18,.8,deep),mix(.46,.9,deep),mix(.76,1,deep)];
+  // The right shoulder, from the same spine as in figure().
+  const pelvis=[0,hipY,hipZ],b3=mkBasis(bend+curve),[low,middle,high]=pose.spine;
+  const chest=vadd(vadd(vadd(pelvis,bApply(mkBasis(bend*low),[0,14,0])),bApply(mkBasis(bend*middle+curve*.28),[0,16,0])),bApply(mkBasis(bend*high+curve*.62),[0,17,0]));
+  const shoulder=vadd(chest,bApply(b3,[14.6,4.8,0]));
+  // Two bones of fixed length reach for the measured wrist. Close to full stretch they ease, or the elbow would snap.
+  const way=vsub(wrist,shoulder),span=vlen(way),far=span>54?54+2.7*Math.tanh((span-54)/2.7):Math.max(8,span),dir=vnorm(way),a=(29.5*29.5-27.5*27.5+far*far)/(2*far),out=Math.sqrt(Math.max(0,29.5*29.5-a*a));
+  const side=vnorm(vsub(elbow,vmul(dir,vdot(elbow,dir)))),el=vadd(vmul(dir,a),vmul(side,out));
+  const hs=shapes.filter(k=>k[0]<=t).at(-1)[1];
+  pose.ra={u:vnorm(el),f:vnorm(vsub(vmul(dir,far),el)),hd:aim,hn:orthoPalm(aim,palm),hs,space:'world'};
+  pose.la=mirrorArm(pose.ra);
+  return pose;
+ };
+})();
+// The close-ups of the hands. Three were added for this movement, the others show a picture the eleven movements use as well.
+Object.assign(HAND_META,{
+ h13:{name:'莲花掌',img:true,cue:'掌根相合，十指向外上方展开，状如莲花。目视双掌。'},
+ h14:{name:'点按大包',img:true,cue:'两肘外展，中指点按大包穴。大包在胸侧腋中线上，第六肋间隙。'},
+ h15:{name:'斜下插',img:true,cue:'两臂伸向前下方，指尖斜向下。原片看不清掌心的朝向，这里按两掌斜相对绘制。'},
+ h16:{name:'两掌相对',img:true,cue:'双掌随起身上升，指尖向上，掌心相对。目随双掌。'},
+ h17:{name:'双掌外展',img:true,cue:'两臂斜向上举，掌心向外，指尖斜向外上方。'},
+ h18:{name:'指尖向外',img:true,cue:'掌心翻向上，指尖朝外，脚跟同时提起。'}
+});
+const DRAGON_HANDS=[['h01','自然垂掌'],['h02','仰掌 · 提至腰侧'],['h15','双掌斜下插'],['h13','莲花掌 · 掌根相合'],['h16','两掌相对 · 随身上升'],['h17','双掌外展 · 掌心向外'],['h18','指尖向外 · 提踵'],
+ ['h03','落踵 · 俯掌下按'],['h02','外旋翻掌 · 掌心向上'],['h14','中指点按大包穴'],['h01','两掌下落'],['h01','自然垂掌']];
+
+sessions[3].frames=sessions[3].frames.map((f,i)=>{const j=i?(i-1)%dragon.length:0,[hand,handLabel]=DRAGON_HANDS[j];return {group:'',plate:null,plateMirror:false,handMirror:false,...f,hand,handLabel,p:dragonPose(i?(dragon[j][0]+(dragon[j+1]?.[0]??clip))/2:0)}});
+const pairVariants=[6,7,8],originals=sessions.slice();
+function cycles(n){
+ for(let i of pairVariants){
+  const s=originals[i];if(n===2){sessions[i]=s;continue}
+  let f=s.frames.filter(a=>a.rep===1),mid=(f.length-2)/2;
+  let a=s.frames.findIndex(a=>a.rep===2),tail=s.frames.slice(a+mid),offset=tail[0].time-s.frames[a+mid-1].time;
+  let front=f.slice(0,2+mid),tt=front.at(-1).time+offset-tail[0].time;
+  let frames=front.concat(tail.map(a=>({...a,time:a.time+tt})));
+  sessions[i]={frames,time:frames.at(-1).time};
+ }
+}
+cycles(1);
+
+function session(){return sessions[idx]}
+function hasAsset(kind,id){return typeof ASSETS!=='undefined'&&ASSETS[kind]&&!!ASSETS[kind][id]}
+
+function renderHandSlot(imgEl,cvEl,hid,mirror){
+ const useImg=hasAsset('hands',hid);
+ imgEl.hidden=!useImg;cvEl.hidden=useImg;
+ if(useImg){
+  if(imgEl.dataset.hid!==hid){imgEl.src=ASSETS.hands[hid];imgEl.dataset.hid=hid}
+  imgEl.classList.toggle('mirror',!!mirror);
+ }else{
+  cvEl.classList.remove('mirror');
+  drawHandCloseup(cvEl,hid,!!mirror);
+ }
+}
+
+function updateRefUI(fr,pose){
+ if(!fr)return;
+ const hid=fr.hand||'h01',hm=!!fr.handMirror,hl=fr.handLabel||HAND_META[hid].name;
+ $('#handTag').textContent=hl;
+ renderHandSlot($('#handImg'),$('#handCv'),hid,hm);
+ renderHandSlot($('#shImg'),$('#shCv'),hid,hm);
+ $('#sideHandLabel').textContent=hl;
+ $('#plateMeta').textContent=HAND_META[hid].cue;
+
+ // Reference panel plate (verified Nano Banana plate OR crisp dual-angle studio canvas)
+ const pid=fr.plate;
+ const usePlate=pid&&hasAsset('plates',pid);
+ $('#plateImg').hidden=!usePlate;$('#plateCv').hidden=usePlate;
+ const badge=$('#refBadge');
+ if(usePlate){
+  if($('#plateImg').dataset.pid!==pid){$('#plateImg').src=ASSETS.plates[pid];$('#plateImg').dataset.pid=pid}
+  $('#plateImg').classList.toggle('mirror',!!fr.plateMirror);
+  $('#refTitle').textContent=PLATE_META[pid].name;
+  badge.textContent='工笔丹青';badge.className='';
+  $('#refNote').textContent=PLATE_META[pid].note;
+ }else{
+  $('#refTitle').textContent=names[idx]+' · 关键定势';
+  badge.textContent='双视角分解';badge.className='alt';
+  $('#refNote').textContent=fr.msg.replace('|','　·　');
+  if(viewMode!=='live')drawStudioPlate($('#plateCv'),pose,names[idx]);
+ }
+}
+
+function setViewMode(m){
+ viewMode=m;
+ $('section').dataset.vm=m;
+ document.querySelectorAll('#vmodes button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
+ draw();
+}
+
+function openHandZoom(){
+ if(!curFrame)return;
+ const hid=curFrame.hand||'h01',hm=!!curFrame.handMirror;
+ const hasArt=hasAsset('hands',hid);
+ $('#hzTitle').textContent=(curFrame.handLabel||HAND_META[hid].name);
+ $('#hzDesc').textContent=HAND_META[hid].cue;
+ $('#hzToggle').hidden=!hasArt||['h13','h14','h18'].includes(hid);
+ hzMode=hasArt?'art':'draw';
+ renderHZ();
+ $('#handZoom').showModal();
+}
+function renderHZ(){
+ if(!curFrame)return;
+ const hid=curFrame.hand||'h01',hm=!!curFrame.handMirror;
+ const showArt=hzMode==='art'&&hasAsset('hands',hid);
+ $('#hzImg').hidden=!showArt;$('#hzCv').hidden=showArt;
+ $('#hzBtnArt').classList.toggle('on',showArt);
+ $('#hzBtnDraw').classList.toggle('on',!showArt);
+ if(showArt){
+  $('#hzImg').src=ASSETS.hands[hid];
+  $('#hzImg').classList.toggle('mirror',hm);
+ }else{
+  $('#hzCv').classList.remove('mirror');
+  drawHandCloseup($('#hzCv'),hid,hm);
+ }
+}
+
+function buildParts(){
+ part.replaceChildren();
+ session().frames.slice(1).forEach((a,j)=>{
+  let b=document.createElement('button');
+  b.innerHTML='<small>'+fmt(session().frames[j].time)+'</small>'+a.msg.split('|')[0];
+  b.onclick=()=>{seek(session().frames[j].time);$('main').scrollIntoView({block:'start'})};
+  part.append(b);
+ });
+ $('#note').textContent=notes[idx]+(pairVariants.includes(idx)?'　左右次数按“各为一遍”理解，可在说明里切换。':'');
+ $('#source').href=refs[idx].startsWith('https')?refs[idx]:'https://www.youtube.com/watch?v='+refs[idx];
+ $('#source').textContent=names[idx]+' · '+(idx===3?'湖南中医药大学示范':'动作分解出处');
+ $('#mark').textContent=idx===3?'依湖南博物院展厅原片绘制 · 镜面跟练':'镜面跟练 · 工笔三维导引';
+ $('section').dataset.move=idx;$('#name').textContent=names[idx];$('#number').textContent='第'+cn[idx]+'式';
+ range.max=session().time;$('#total').textContent=fmt(Math.round(session().time));$('#status').textContent='';
+ scenery();
+}
+
+const previewIdx=[8,6,4,4,7,13,5,7,4,7,6,7];
+function draw(){
+ let {frames:f,time}=session(),i=f.findIndex(a=>a.time>t+.00001);if(i<0)i=f.length-1;
+ let a=f[i-1],b=f[i],u=clamp((t-a.time)/(b.time-a.time),0,1),x=(1-Math.cos(Math.PI*u))/2,end=t>=time-.00001;
+ stepIndex=i;
+ let activeFr=preview?f[previewIdx[idx]]:b;
+ curFrame=activeFr;
+ {
+  let p=idx===3?dragonPose(preview?16.5:t%clip):preview?activeFr.p:lerpPose(a.p,b.p,x);
+  // Subtle natural stepping arc when a grounded foot moves horizontally
+  if(!preview&&[1,2,5,6,8,9,11].includes(idx)){
+   for(const fk of ['lf','rf']){
+    const af=a.p[fk],bf=b.p[fk];
+    if(Math.hypot(af[0]-bf[0],af[1]-bf[1])>6&&Math.max(af[2],bf[2])<11&&(af[5]||0)<2&&(bf[5]||0)<2){
+     p[fk][5]=(p[fk][5]||0)+7*Math.sin(Math.PI*u);
+    }
+   }
+  }
+  if(viewMode!=='plate'){
+   const cvList=document.querySelectorAll('section button canvas');
+   // Select ONLY stage & aside canvases (not handCv/shCv/plateCv)
+   [document.querySelector('#stage canvas'),...document.querySelectorAll('aside button canvas')].forEach((el,j)=>{
+    if(viewMode==='split'&&j>0)return;
+    figure(el,p,views[j]);
+    el.nextElementSibling.textContent=views[j]===0?'正面':views[j]===-90?'侧面':'斜前方';
+   });
+  }
+  updateRefUI(activeFr,p);
+ }
+ let key=[idx,i,end,preview,run,mode.selectedIndex,round,viewMode].join('/');
+ if(last!==key){
+  let [caption,detail]=b.msg.split('|'),meta=mode.selectedIndex===2?(idx+1)+'/12 · ':mode.selectedIndex===1?'循环 '+round+' · ':'';
+  $('#step').textContent=meta+names[idx]+' · '+(preview?'预览':end?'完成':(b.group||'')+'第'+b.rep+'遍');
+  $('#words').textContent=end?'本式完成':preview?'准备跟练':caption;
+  $('#tip').textContent=preview?'点「开始跟练」从预备姿势起练，点人物切换视角，点左下角放大手型':end?'可重练或切换其他动作':detail||('第 '+i+' / '+(f.length-1)+' 段　·　'+(f[i+1]?'接下来 '+f[i+1].msg.split('|')[0]:'本式收尾'));
+  if(run&&!end)say((i===1?names[idx]+'。':'')+caption);
+  $('#play').textContent=run?'暂停':end?'再练一次':t?'继续跟练':'开始跟练';
+  part.querySelector('.active')?.classList.remove('active');part.children[i-1]?.classList.add('active');last=key;
+ }
+ range.value=t;$('#now').textContent=fmt(end?Math.round(time):t);
+}
+
+function videoStart(){
+ v.playbackRate=+speed.value;v.play().catch(e=>{if(idx===3&&run&&e.name!=='AbortError'){pause();$('#status').textContent='浏览器未启动原片，请点击继续跟练，或用支持 H.264 的浏览器打开。'}});
+}
+function syncFilm(){}
+function pause(){run=false;cancelAnimationFrame(raf);v.pause();window.speechSynthesis?.cancel();wake?.release();draw()}
+function finish(){
+ if(mode.selectedIndex===1){round++;load(idx,true,true);return}
+ if(mode.selectedIndex===2&&idx<11){load(idx+1,true);return}
+ t=session().time;pause();say('练习完成');
+}
+function tick(n){
+ if(!run)return;
+ t+=clamp((n-prevTime)/1000,0,.3)*Number(speed.value);
+ prevTime=n;if(t>=session().time)return finish();draw();raf=requestAnimationFrame(tick);
+}
+function play(){$('#status').textContent='';preview=false;run=true;prevTime=performance.now();lock();cancelAnimationFrame(raf);syncFilm();draw();raf=requestAnimationFrame(tick)}
+function toggle(){if(run)return pause();if(t>=session().time-.00001)return load(mode.selectedIndex===2?0:idx,true);play()}
+function load(i,auto=false,loop=false){
+ cancelAnimationFrame(raf);v.pause();window.speechSynthesis?.cancel();run=false;idx=(i+12)%12;if(!loop)round=1;t=0;preview=true;last='';clipRound=0;
+ views=idx===0?[34,0,-90]:[4,7].includes(idx)?[-90,0,-34]:[-34,0,-90];
+ buildParts();if(auto)play();else{syncFilm();draw()}
+}
+function seek(n){preview=false;t=clamp(n,0,session().time);if(t>=session().time)pause();syncFilm();draw()}
+
+$('#play').onclick=toggle;v.onclick=toggle;$('#prev').onclick=()=>load(idx-1,run);$('#next').onclick=()=>load(idx+1,run);$('#reset').onclick=()=>load(idx,run);
+$('#before').onclick=()=>seek(session().frames[Math.max(0,stepIndex-2)].time);
+$('#after').onclick=()=>seek(session().frames[stepIndex].time);
+$('#fold').onclick=e=>{part.hidden=!part.hidden;e.target.textContent=part.hidden?'展开分解':'收起分解'};
+range.oninput=()=>seek(+range.value);mode.onchange=()=>{if(mode.selectedIndex===2)load(0,run);else{round=1;draw()}};
+speed.onchange=()=>v.playbackRate=+speed.value;
+$('#voice').onclick=()=>{if(!window.speechSynthesis){$('#voice').textContent='无语音支持';return}voice=!voice;$('#voice').classList.toggle('on',voice);$('#voice').textContent=voice?'语音开':'语音关';if(voice)say(run?$('#words').textContent:'语音已开启');else speechSynthesis.cancel()};
+$('#full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{document.body.classList.toggle('focus');$('#full').textContent=document.body.classList.contains('focus')?'退出':'全屏'}};
+document.onfullscreenchange=()=>$('#full').textContent=document.fullscreenElement?'退出':'全屏';
+document.querySelectorAll('#stage,aside button').forEach((e,i)=>e.onclick=()=>{if(i)[views[0],views[i]]=[views[i],views[0]];else views.push(views.shift());draw()});
+document.querySelectorAll('#vmodes button').forEach(b=>b.onclick=()=>setViewMode(b.dataset.m));
+$('#handCard').onclick=openHandZoom;$('#sideHand').onclick=openHandZoom;
+$('#hzBtnArt').onclick=()=>{hzMode='art';renderHZ()};
+$('#hzBtnDraw').onclick=()=>{hzMode='draw';renderHZ()};
+document.querySelectorAll('#zoom button').forEach((e,i)=>e.onclick=()=>{$('#zoom .sel').classList.remove('sel');e.classList.add('sel');v.style.transform=['none','translate(-7%,-22%) scale(1.52)','translate(-127%,-5%) scale(2.35)','translate(-127%,-126%) scale(2.35)'][i]});
+$('#count').onchange=e=>{cycles(+e.target.value);if(pairVariants.includes(idx))load(idx)};
+$('#book').onclick=()=>{pause();$('#grid').replaceChildren();names.forEach((n,i)=>{let b=document.createElement('button');b.innerHTML=String(i+1).padStart(2,'0')+' '+n+'<small>'+fmt(Math.round(sessions[i].time/+speed.value))+'</small>';b.classList.toggle('active',i===idx);b.onclick=()=>{mode.selectedIndex=0;load(i);$('#list').close()};$('#grid').append(b)});$('#all').textContent='全套连练 · '+fmt(Math.round(sessions.reduce((a,b)=>a+b.time,0)/speed.value));$('#list').showModal()};
+$('#all').onclick=()=>{mode.selectedIndex=2;$('#list').close();load(0,true)};$('#info').onclick=()=>{pause();$('#help').showModal()};
+document.onkeydown=e=>{if($('dialog[open]')||e.target.matches('select,input')||e.key===' '&&e.target.matches('button'))return;if(e.key===' '){e.preventDefault();toggle()}if(e.key==='ArrowLeft')seek(t-3);if(e.key==='ArrowRight')seek(t+3)};
+document.onvisibilitychange=()=>{if(document.hidden&&run)pause()};
+new ResizeObserver(()=>{scenery();draw()}).observe($('section'));load(0);
+
+// Without this the page works too, only not without internet.
+try{navigator.serviceWorker?.register('offline.js').catch(()=>{})}catch{}
+</script></html>
