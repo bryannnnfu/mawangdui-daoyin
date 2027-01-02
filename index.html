@@ -150,6 +150,8 @@ section{height:clamp(340px,50svh,500px)}
 #stage{left:0;width:78%}aside{width:22%;right:0}aside span{font-size:11px;padding:1px 4px}
 article{left:2.5%;top:5%;letter-spacing:2px}strong{font-size:30px}article small{display:none}#seal{font-size:11px;padding:2px;margin-top:6px}
 #handCard{left:8px;bottom:8px;width:90px;padding:4px}#handTag{font-size:11px}#handHint{display:none}
+/* In these movements feet or hands come down where the close-up of the hand lies, so there it moves up. */
+section:is([data-move="1"],[data-move="2"],[data-move="6"],[data-move="7"],[data-move="11"]) #handCard{bottom:auto;top:34%;left:5px;width:clamp(58px,16.5vw,90px);padding:3px;gap:2px}section:is([data-move="1"],[data-move="2"],[data-move="6"],[data-move="7"],[data-move="11"]) #handTag{font-size:10px;white-space:normal;max-height:2.5em}
 section[data-vm="split"] #stage{left:0;width:48%;top:36px;height:calc(100% - 36px)}
 section[data-vm="split"] #refPane{padding:42px 6px 8px}
 section[data-vm="split"] #refCard{width:50%;padding:6px}
@@ -232,7 +234,7 @@ body{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;paddin
 <p><a href="https://www.sport.gov.cn/qgzx/n5407/c851828/content.html" target="_blank">国家体育总局 · 十二式动作要领</a><br><a href="https://www.sport.gov.cn/qgzx/n5407/c775170/content.html" target="_blank">挽弓动作详解</a><br><a href="https://tyj.jl.gov.cn/tydt/qzty/202002/t20200201_6672452.html" target="_blank">吉林省体育局 · 凫浴</a><br><a href="https://www.bilibili.com/video/BV1Br4y1P7EG/" target="_blank">备用参考 · 曹瑾七分钟示范（不同节奏）</a></p></dialog>
 
 <dialog id="list"><div class="row"><h2>马王堆导引术</h2><button onclick="this.closest('dialog').close()">关闭</button></div><p>选一式单练，或从「挽弓」开始连练。</p><div id="grid"></div><button id="all"></button></dialog>
-<script>const ASSETS={"bg":"bg-scroll.jpg","hands":{"h01":"h01.jpg","h02":"h02.jpg","h03":"h03.jpg","h04":"h04.jpg","h05":"h05.jpg","h06":"h06.jpg","h07":"h07.jpg","h08":"h08.jpg","h09":"h09.jpg","h10":"h10.jpg","h11":"h11.jpg","h12":"h12.jpg","h13":"h13.jpg","h14":"h14.jpg","h18":"h18.jpg","h15":"h01.jpg","h16":"h04.jpg","h17":"h08.jpg"},"plates":{"m01":"m01.jpg","m02":"m02.jpg","m03":"m03.jpg","m05":"m05.jpg","m06":"m06.jpg","m07":"m07.jpg","m08a":"m08a.jpg","m08b":"m08b.jpg","m09":"m09.jpg","m09b":"m09b.jpg","m10":"m10.jpg","m11":"m11.jpg","m12":"m12.jpg"},"rig":{"head_3q":"head_3q.webp","head_back":"head_back.webp","head_back3q":"head_back3q.webp","head_front":"head_front.webp","head_side":"head_side.webp","leg":"leg.webp","sh_back_open":"sh_back_open.webp","sh_cup_palm":"sh_cup_palm.webp","sh_hook_back":"sh_hook_back.webp","sh_hook_side":"sh_hook_side.webp","sh_palm_open":"sh_palm_open.webp","sh_seated_palm":"sh_seated_palm.webp","sh_seated_side":"sh_seated_side.webp","sh_side_edge":"sh_side_edge.webp","shoe_front":"shoe_front.webp","shoe_side":"shoe_side.webp","sleeve":"sleeve.webp","torso_back":"torso_back.webp","torso_front":"torso_front.webp","torso_side":"torso_side.webp"}};
+<script>const ASSETS={"bg":"bg-scroll.jpg","hands":{"h01":"h01.jpg","h02":"h02.jpg","h03":"h03.jpg","h04":"h04.jpg","h05":"h05.jpg","h06":"h06.jpg","h07":"h07.jpg","h08":"h08.jpg","h09":"h09.jpg","h10":"h10.jpg","h11":"h11.jpg","h12":"h12.jpg","h13":"h13.jpg","h14":"h14.jpg","h18":"h18.jpg","h15":"h01.jpg","h16":"h04.jpg","h17":"h08.jpg"},"plates":{"m01":"m01.jpg","m02":"m02.jpg","m03":"m03.jpg","m05":"m05.jpg","m06":"m06.jpg","m07":"m07.jpg","m08a":"m08a.jpg","m08b":"m08b.jpg","m09":"m09.jpg","m09b":"m09b.jpg","m10":"m10.jpg","m11":"m11.jpg","m12":"m12.jpg"},"rig":{"head_3q":"head_3q.webp","head_back":"head_back.webp","head_back3q":"head_back3q.webp","head_front":"head_front.webp","head_side":"head_side.webp","leg":"leg.webp","sh_back_open":"sh_back_open.webp","sh_cup_palm":"sh_cup_palm.webp","sh_hook_back":"sh_hook_back.webp","sh_hook_side":"sh_hook_side.webp","sh_palm_open":"sh_palm_open.webp","sh_seated_palm":"sh_seated_palm.webp","sh_seated_side":"sh_seated_side.webp","sh_side_edge":"sh_side_edge.webp","shoe_front":"shoe_front.webp","shoe_side":"shoe_side.webp","sleeve":"sleeve.webp","torso_back":"torso_back.webp","torso_front":"torso_front.webp","torso_side":"torso_side.webp"},"voice":{"cues":[{"挽弓。开步站稳，目视前方":[0,21848,2.78],"掌心朝上，双手前举至肩高":[21848,23400,2.97],"两掌斜相对，指尖向前":[45248,18786,2.31],"屈肘立掌，收至云门前":[64034,24295,3.15],"展肩扩胸，开掌至肩宽":[88329,19895,2.48],"两掌合拢，肘部放松":[108224,14572,1.55],"左跟右掌碾地，左转九十度":[122796,26556,3.3],"髋向右顶，右肩下沉":[149352,20038,2.42],"转正还原，两臂放松下落":[169390,23285,2.88],"右跟左掌碾地，右转九十度":[192675,21522,2.58],"髋向左顶，左肩下沉":[214197,23960,2.95]},{"引背。开步站稳，目视前方":[0,20222,2.43],"内旋斜下插，拱背提踵":[20222,21183,2.67],"落踵，右腿承重，左转四十五度":[41405,22686,2.81],"前移提右跟，两臂向外划弧":[64091,20120,2.43],"勾手与肩平，掌背相对":[84211,18312,2.25],"后坐落右跟，伸臂拱背":[102523,21832,2.72],"重心前移，提右跟，下按":[124355,22505,2.89],"收左脚转正，双臂下垂":[146860,21067,2.59],"落踵，左腿承重，右转四十五度":[167927,21813,2.66],"前移提左跟，两臂向外划弧":[189740,19430,2.35],"后坐落左跟，伸臂拱背":[209170,20499,2.5],"重心前移，提左跟，下按":[229669,16205,1.86],"收右脚转正，双臂下垂":[245874,22557,2.76]},{"凫浴。并步站立，目视前方":[0,24308,3.12],"左跨半步，双臂向右摆":[24308,18079,2.11],"并右脚半蹲，双臂摆向左后":[42387,21357,2.63],"以腰带臂，双掌相对":[63744,16776,1.94],"向右转腰摆臂，看斜后方":[80520,16180,1.87],"直身转正，举臂看前上方":[96700,22206,2.78],"掌心向下，双手经体前下落":[118906,21395,2.65],"两手垂落，目视前方":[140301,17744,2.1],"右跨半步，双臂向左摆":[158045,19578,2.35],"并左脚半蹲，双臂摆向右后":[177623,23852,3.06],"向左转腰摆臂，看斜后方":[201475,19210,2.32]},{"龙登。预备，目视前方":[0,22926,2.82],"脚尖外展，提掌至腰侧":[22926,18918,2.26],"屈膝全蹲，双掌斜下插":[41844,22354,2.89],"翻掌向上，掌根相合":[64198,22699,2.91],"目视双掌，缓缓起身":[86897,19984,2.42],"两臂上举，双掌外展":[106881,22004,2.75],"缓提脚跟，目视前下方":[128885,29000,3.77],"脚跟落地，双掌下按":[157885,23068,2.9],"两臂外旋，翻掌":[180953,16876,2.01],"中指点按大包穴":[197829,16177,1.87],"两掌下落，目视前方":[214006,17182,1.94],"收势":[231188,8680,0.75],"预备，目视前方":[239868,14810,1.64]},{"鸟伸。八字步站立，目视前方":[0,21904,2.76],"脚尖为轴，脚跟外展至肩宽":[21904,22085,2.67],"内向外摆，摩肋展胸":[43989,19066,2.2],"外旋前伸，加大摆幅":[63055,19121,2.26],"两臂外摆，后仰展胸":[82176,15574,1.79],"轮臂上举":[97750,11971,1.23],"俯身至上体平行地面":[109721,25243,3.33],"吸气收腹，下颌回收":[134964,16171,1.87],"从腰到胸，依次伸展":[151135,16430,1.87],"伸颈抬头，两掌前摆下按":[167565,20030,2.36],"双臂下沉，随身上起":[187595,21427,2.66],"两臂内旋，再由腰带臂":[209022,18512,2.19],"起身直立，两臂垂落":[227534,20146,2.53]},{"引腹。开步站稳，目视前方":[0,19402,2.48],"吸气，收左脚并步，侧平举":[19402,22395,2.83],"呼气，左顶髋，右膝微屈":[41797,18133,2.11],"吸气，直膝回正":[59930,19992,2.51],"呼气，右顶髋，左膝微屈":[79922,23411,2.94],"左掌从侧上举，右掌下落":[103333,19050,2.19],"吸气，两手交于胸前":[122383,16548,1.87],"呼气，髋向左顶，右撑左按":[138931,25674,3.21],"右掌从侧上举，左掌下落":[164605,17480,2.03],"呼气，髋向右顶，左撑右按":[182085,28313,3.74],"伸直左膝，左掌从侧划落":[210398,20599,2.58]},{"鸱视。并步站立，目视前方":[0,22093,2.76],"左转，屈右膝，左脚斜上步":[22093,21314,2.66],"重心移左，双臂从两侧划起":[43407,17628,2.03],"左腿微屈，右脚绷直前踢":[61035,20923,2.55],"上伸后拉，探头，勾右脚尖":[81958,24931,3.29],"右脚落下，双臂从两侧落下":[106889,22946,2.83],"收左脚，并步站稳":[129835,18393,2.11],"右转，屈左膝，右脚斜上步":[148228,23366,2.88],"重心移右，双臂从两侧划起":[171594,18274,2.17],"右腿微屈，左脚绷直前踢":[189868,27910,3.69],"上伸后拉，探头，勾左脚尖":[217778,23635,3.15],"左脚落下，双臂从两侧落下":[241413,20922,2.59],"收右脚，开步站稳":[262335,14319,1.55],"收右脚，并步站稳":[276654,19855,2.51]},{"引腰。开步站稳，目视前方":[0,20754,2.5],"双掌提至腹前":[20754,14611,1.63],"沿腰两侧向后摩运":[35365,15903,1.78],"抵腰前推，向后仰身":[51268,16965,2.03],"两掌下移至臀部":[68233,14416,1.63],"沿双腿后侧下摩至脚尖前":[82649,20463,2.42],"转腰提左肩，左手随肩起":[103112,20211,2.43],"落肩落掌，转正看前下方":[123323,21258,2.65],"内旋双臂，掌背相对，收腹拱背":[144581,25197,3.22],"直身，两手沿中线上提至胸前":[169778,22727,2.86],"转腰提右肩，右手随肩起":[192505,20587,2.55],"双手下落，开步站稳":[213092,18883,2.31]},{"雁飞。开步站稳，目视前方":[0,18600,2.15],"并步侧平举，掌心朝下":[18600,19315,2.31],"左掌翻上斜举，右臂下降":[37915,20860,2.54],"屈膝半蹲，两臂保持一线":[58775,20232,2.55],"保持身形，只转头看右掌":[79007,19590,2.39],"右掌翻上斜举，左臂下降":[98597,20751,2.56],"保持身形，只转头看左掌":[119348,19103,2.35],"直立并步，两臂放下":[138451,19550,2.42]},{"鹤舞。并步站立，目视前方":[0,20747,2.61],"开步微蹲，身体稍向右转":[20747,18245,2.18],"直膝，双臂前后平举":[38992,23673,3.1],"屈膝，两掌向下按推，看右方":[62665,24469,3.23],"伸膝站起":[87134,15671,1.79],"继续右转，屈肘收掌":[102805,14858,1.63],"屈膝，双掌外推，目视后方":[117663,23714,3.07],"两腿直立":[141377,10929,1.07],"转正下蹲，双臂垂落":[152306,20156,2.53],"开步微蹲，身体稍向左转":[172462,18359,2.19],"屈膝，两掌向下按推，看左方":[190821,22637,2.82],"继续左转，屈肘收掌":[213458,17494,1.99],"开步直立":[230952,10746,1.06]},{"仰呼。开步站稳，目视前方":[0,20986,2.58],"两掌相对前伸":[20986,15433,1.7],"缓缓上举，看前上方":[36419,22863,2.91],"从两侧分落，微前倾":[59282,21367,2.63],"头回正，两臂外展":[80649,14859,1.55],"翻掌按腰，指尖朝下，提踵":[95508,29123,4.05],"沿体侧下摩，落跟屈膝":[124631,20579,2.51],"直身站稳，两手下落":[145210,17586,2.15]},{"折阴。开步站稳，目视前方":[0,17032,2.0],"左脚前迈，右掌上举":[17032,17286,1.98],"右臂外旋落至肩高，重心后移":[34318,20813,2.53],"收回左脚，双臂平举，掌心向上":[55131,24464,3.13],"转掌向前合拢，与肩同宽":[79595,18975,2.27],"俯身拢气，手指向下":[98570,19812,2.45],"屈膝下蹲，翻掌上托":[118382,23408,2.89],"起身，两掌托到腹前":[141790,17056,1.99],"内旋翻掌下按，两臂垂落":[158846,19826,2.43],"右脚前迈，左掌上举":[178672,20273,2.46],"左臂外旋落至肩高，重心后移":[198945,22354,2.79],"收回右脚，双臂平举，掌心向上":[221299,22992,2.9]},{"语音已开启":[0,11625,1.14],"练习完成":[11625,12388,1.31]}],"packs":["voice-01.bin","voice-02.bin","voice-03.bin","voice-04.bin","voice-05.bin","voice-06.bin","voice-07.bin","voice-08.bin","voice-09.bin","voice-10.bin","voice-11.bin","voice-12.bin","voice-13.bin"]}};
 const $=s=>document.querySelector(s);
 const rad=Math.PI/180,S=x=>Math.sin(x*rad),C=x=>Math.cos(x*rad),mix=(a,b,t)=>a+(b-a)*t,clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const names='挽弓 引背 凫浴 龙登 鸟伸 引腹 鸱视 引腰 雁飞 鹤舞 仰呼 折阴'.split(' '),sessions=[];
@@ -296,7 +298,7 @@ function mirrorArm(a){
   f:[-a.f[0],a.f[1],a.f[2]],
   hd:[-a.hd[0],a.hd[1],a.hd[2]],
   hn:[-a.hn[0],a.hn[1],a.hn[2]],
-  hs:a.hs,space:a.space
+  hs:a.hs,hs2:a.hs2,mix:a.mix,space:a.space
  };
 }
 
@@ -668,39 +670,90 @@ make(11,(f,pair)=>pair(()=>{
  f(3,'内旋翻掌下按，两臂垂落',ARM.rest(-1),ARM.rest(1),{hand:'h03',hl:'内旋翻掌下按'});
 }));
 
-// ---------- Pose Interpolation ----------
-function lerpArm(a,b,t){
- return {
-  u:vnlerp(a.u,b.u,t),
-  f:vnlerp(a.f,b.f,t),
-  hd:vnlerp(a.hd,b.hd,t),
-  hn:orthoPalm(vnlerp(a.hd,b.hd,t),vnlerp(a.hn,b.hn,t)),
-  hs:t<0.5?a.hs:b.hs,
-  space:t<0.5?a.space:b.space
- };
+// ---------- The flow between the postures ----------
+// Every posture is reached exactly and at its own time. In between the body follows one continuous curve: it passes through a posture without stopping
+// where the movement goes on, and it comes to rest only where it turns round or is held.
+const qMul=(a,b)=>[a[0]*b[0]-a[1]*b[1]-a[2]*b[2]-a[3]*b[3],a[0]*b[1]+a[1]*b[0]+a[2]*b[3]-a[3]*b[2],a[0]*b[2]-a[1]*b[3]+a[2]*b[0]+a[3]*b[1],a[0]*b[3]+a[1]*b[2]-a[2]*b[1]+a[3]*b[0]];
+const qInv=q=>[q[0],-q[1],-q[2],-q[3]];
+const qUnit=q=>{const l=Math.hypot(...q)||1;return q.map(v=>v/l)};
+const qTurn=(q,v)=>qMul(qMul(q,[0,...v]),qInv(q)).slice(1);
+const qAround=(axis,angle)=>{const s=Math.sin(angle/2);return [Math.cos(angle/2),axis[0]*s,axis[1]*s,axis[2]*s]};
+/** The shortest turn from one direction to another. */
+function qBetween(a,b){const d=vdot(a,b);if(d<-.99999){const side=Math.abs(a[0])<.8?[1,0,0]:[0,0,1];return qAround(vnorm(vcross(a,side)),Math.PI)}const c=vcross(a,b);return qUnit([1+d,...c])}
+/** The position of a hand as a turn: its second axis is where the fingers point, its third where the palm faces. */
+function qHand(hd,hn){
+ const x=vcross(hd,hn),y=hd,z=hn,t=x[0]+y[1]+z[2];
+ if(t>0){const s=Math.sqrt(t+1)*2;return qUnit([s/4,(y[2]-z[1])/s,(z[0]-x[2])/s,(x[1]-y[0])/s])}
+ if(x[0]>y[1]&&x[0]>z[2]){const s=Math.sqrt(1+x[0]-y[1]-z[2])*2;return qUnit([(y[2]-z[1])/s,s/4,(y[0]+x[1])/s,(z[0]+x[2])/s])}
+ if(y[1]>z[2]){const s=Math.sqrt(1+y[1]-x[0]-z[2])*2;return qUnit([(z[0]-x[2])/s,(y[0]+x[1])/s,s/4,(z[1]+y[2])/s])}
+ const s=Math.sqrt(1+z[2]-x[0]-y[1])*2;return qUnit([(x[1]-y[0])/s,(z[0]+x[2])/s,(z[1]+y[2])/s,s/4]);
 }
-function lerpPose(a,b,t){
- const lf=a.lf.map((v,i)=>mix(v,b.lf[i],t));
- const rf=a.rf.map((v,i)=>mix(v,b.rf[i],t));
- return {
-  bend:mix(a.bend,b.bend,t),
-  curve:mix(a.curve,b.curve,t),
-  lean:mix(a.lean,b.lean,t),
-  yaw:mix(a.yaw,b.yaw,t),
-  twist:mix(a.twist,b.twist,t),
-  roll:mix(a.roll,b.roll,t),
-  hipX:mix(a.hipX,b.hipX,t),
-  hipZ:mix(a.hipZ,b.hipZ,t),
-  hipY:mix(a.hipY,b.hipY,t),
-  headYaw:mix(a.headYaw,b.headYaw,t),
-  headPitch:mix(a.headPitch,b.headPitch,t),
-  neckPush:mix(a.neckPush,b.neckPush,t),
-  lLift:mix(a.lLift,b.lLift,t),
-  rLift:mix(a.rLift,b.rLift,t),
-  lf,rf,
-  la:lerpArm(a.la,b.la,t),
-  ra:lerpArm(a.ra,b.ra,t)
- };
+const qPart=(q,t)=>{if(q[0]<0)q=q.map(v=>-v);const l=Math.hypot(q[1],q[2],q[3]);if(l<1e-9)return [1,0,0,0];return qAround([q[1]/l,q[2]/l,q[3]/l],2*Math.atan2(l,q[0])*t)};
+/** Along the great circle from one direction to another, at even speed. */
+function arc(a,b,t){const w=Math.acos(clamp(vdot(a,b),-1,1));if(w<1e-5)return a;if(w>3.1405)return qTurn(qPart(qBetween(a,b),t),a);const s=Math.sin(w);return vnorm(vadd(vmul(a,Math.sin((1-t)*w)/s),vmul(b,Math.sin(t*w)/s)))}
+/** How one direction has to move to get to another: a tangent as long as the angle. */
+function towards(a,b){const w=Math.acos(clamp(vdot(a,b),-1,1)),c=vsub(b,vmul(a,vdot(a,b))),l=vlen(c);return l<1e-5?[0,0,0]:vmul(c,w/l)}
+const along=(a,tangent)=>{const w=vlen(tangent);if(w<1e-5)return a;return vnorm(vadd(vmul(a,Math.cos(w)),vmul(tangent,Math.sin(w)/w)))};
+const evenly=t=>t*t*(3-2*t);
+
+const PLAIN=['bend','curve','lean','yaw','twist','roll','hipX','hipZ','hipY','headYaw','headPitch','neckPush','lLift','rLift'];
+const flows=new WeakMap();
+function flowOf(frames){
+ let flow=flows.get(frames);if(flow)return flow;
+ const n=frames.length,time=frames.map(f=>f.time);
+ /** Slopes of a curve that never swings past a posture. */
+ const slopes=v=>v.map((_,k)=>{if(k===0||k===n-1)return 0;const a=(v[k]-v[k-1])/(time[k]-time[k-1]),b=(v[k+1]-v[k])/(time[k+1]-time[k]);return a*b<=0?0:2*a*b/(a+b)});
+ const numbers={};for(const key of PLAIN){const v=frames.map(f=>f.p[key]||0);numbers[key]=[v,slopes(v)]}
+ for(const foot of ['lf','rf'])for(let j=0;j<6;j++){const v=frames.map(f=>f.p[foot][j]||0);numbers[foot+j]=[v,slopes(v)]}
+ // Arms are measured from the trunk in every posture. Some are written down against the ground, for deep bends.
+ const arms={};
+ for(const [name,side] of [['la',-1],['ra',1]]){
+  const keys=frames.map(({p})=>{
+   const a=p[name],trunk=mkBasis(p.bend+p.curve,p.yaw+p.twist,p.lean),ground=mkBasis(0,p.yaw,0);
+   const own=v=>{if(a.space!=='world')return vnorm(v);const w=bApply(ground,v);return vnorm([vdot(w,trunk.r),vdot(w,trunk.u),vdot(w,trunk.f)])};
+   const hd=own(a.hd),f=own(a.f),hand=qHand(hd,orthoPalm(hd,own(a.hn)));
+   // How far the forearm is turned against the relaxed arm, palm inwards, thumb in front. Palm and back can only come round by way of the thumb.
+   const relaxed=qMul(qBetween([0,-1,0],f),qHand([0,-1,0],[-side,0,0])),rest=qMul(qInv(relaxed),hand);
+   return {u:own(a.u),f,hand,hs:a.hs,turned:2*Math.atan2(rest[2],rest[0])};
+  });
+  for(const k of keys)k.turned=Math.atan2(Math.sin(k.turned),Math.cos(k.turned));
+  /** Where a direction passes through a posture, it keeps moving. Where it turns back, it rests. */
+  const passing=key=>keys.map((_,k)=>{
+   if(k===0||k===n-1)return [0,0,0];
+   const a=vmul(towards(keys[k][key],keys[k+1][key]),1/(time[k+1]-time[k])),b=vmul(towards(keys[k][key],keys[k-1][key]),-1/(time[k]-time[k-1])),la=vlen(a),lb=vlen(b);
+   if(la<1e-4||lb<1e-4)return [0,0,0];
+   const same=vdot(a,b)/(la*lb);return same<=0?[0,0,0]:vmul(vnorm(vadd(vmul(a,1/la),vmul(b,1/lb))),2*la*lb/(la+lb)*same);
+  });
+  const go={u:passing('u'),f:passing('f')};
+  const path=(key,k,s)=>{
+   const h=(time[k+1]-time[k])/3,p0=keys[k][key],p3=keys[k+1][key],p1=along(p0,vmul(go[key][k],h)),p2=along(p3,vmul(go[key][k+1],-h));
+   const a=arc(p0,p1,s),b=arc(p1,p2,s),c=arc(p2,p3,s);return arc(arc(a,b,s),arc(b,c,s),s);
+  };
+  /** The forearm takes the hand with it. */
+  const carried=(k,s)=>{let q=[1,0,0,0],from=keys[k].f;for(let i=1;i<=8;i++){const to=path('f',k,s*i/8);q=qMul(qBetween(from,to),q);from=to}return q};
+  const own=keys.slice(0,-1).map((key,k)=>{
+   const next=keys[k+1],d=qMul(qInv(qMul(carried(k,1),key.hand)),next.hand),axis=vnorm(qTurn(qInv(key.hand),key.f));
+   // What the wrist does by itself: turning about the forearm, and bending.
+   let twist=2*Math.atan2(vdot(d.slice(1),axis),d[0]);const expected=axis[1]>=0?next.turned-key.turned:key.turned-next.turned;
+   twist+=2*Math.PI*Math.round((expected-twist)/(2*Math.PI));
+   return {axis,twist,bend:qMul(d,qInv(qAround(axis,twist)))};
+  });
+  arms[name]={keys,path,carried,own};
+ }
+ flows.set(frames,flow={time,numbers,arms});return flow;
+}
+function poseAt(frames,t){
+ const {time,numbers,arms}=flowOf(frames);let k=time.findIndex(v=>v>t+1e-7)-1;if(k<-1||k===-2)k=time.length-2;k=clamp(k,0,time.length-2);
+ const h=time[k+1]-time[k],s=clamp((t-time[k])/h,0,1);
+ const at=key=>{const [v,m]=numbers[key],a=m[k]*h,b=m[k+1]*h,d=v[k+1]-v[k];return v[k]+s*(a+s*(3*d-2*a-b+s*(a+b-2*d)))};
+ const pose={};for(const key of PLAIN)pose[key]=at(key);
+ for(const foot of ['lf','rf'])pose[foot]=[0,1,2,3,4,5].map(j=>at(foot+j));
+ for(const name of ['la','ra']){
+  const {keys,path,carried,own}=arms[name],{axis,twist,bend}=own[k],e=evenly(s);
+  const hand=qMul(qMul(qMul(carried(k,s),keys[k].hand),qPart(bend,e)),qAround(axis,twist*e));
+  pose[name]={u:path('u',k,s),f:path('f',k,s),hd:vnorm(qTurn(hand,[0,1,0])),hn:vnorm(qTurn(hand,[0,0,1])),hs:keys[k].hs,hs2:keys[k+1].hs,mix:evenly(clamp((s-.25)/.5,0,1)),space:'body'};
+ }
+ return pose;
 }
 
 // ---------- Canvas Utility & Silk-Scroll Backdrop ----------
@@ -735,7 +788,7 @@ const ROBE='#342626',ROBE_DARK='#251b1c',SASH='#221d1e',LINING='#e0d9ca',TROUSER
 // ---------- Real-Time WebGL Smooth Triangle-Mesh Skinning Renderer (Nano Banana Painted Sprites!) ----------
 const RIG=(()=>{
  const entries={};
- let glCanvas=null,gl=null,prog=null,vBuf=null,uBuf=null,iBuf=null,uRes=null,uAlpha=null,ready=0,total=0,onReady=null;
+ let glCanvas=null,gl=null,prog=null,vBuf=null,iBuf=null,uRes=null,uAlpha=null,ready=0,total=0,onReady=null;
  const meta={
   head_front:{w:139,h:268},head_3q:{w:167,h:268},head_side:{w:184,h:268},head_back3q:{w:167,h:268},head_back:{w:143,h:268},
   torso_front:{w:222,h:384},torso_side:{w:165,h:396},torso_back:{w:215,h:402},
@@ -747,26 +800,40 @@ const RIG=(()=>{
   if(gl!==null||typeof document==='undefined')return !!gl;
   try{
    glCanvas=document.createElement('canvas');
-   gl=glCanvas.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:true,preserveDrawingBuffer:true})||false;
+   const wish={alpha:true,premultipliedAlpha:true,antialias:true};
+   gl=glCanvas.getContext('webgl2',wish)||glCanvas.getContext('webgl',wish)||false;
    if(!gl)return false;
-   const vs=`attribute vec2 aPos;attribute vec2 aUv;uniform vec2 uRes;varying vec2 vUv;void main(){vUv=aUv;gl_Position=vec4((aPos.x/uRes.x)*2.0-1.0,1.0-(aPos.y/uRes.y)*2.0,0.0,1.0);}`;
-   const fs=`precision mediump float;uniform sampler2D uTex;uniform float uAlpha;varying vec2 vUv;void main(){gl_FragColor=texture2D(uTex,vUv)*uAlpha;}`;
+   const vs=`attribute vec2 aPos;attribute vec2 aUv;attribute float aFade;uniform vec2 uRes;varying vec2 vUv;varying float vFade;void main(){vUv=aUv;vFade=aFade;gl_Position=vec4((aPos.x/uRes.x)*2.0-1.0,1.0-(aPos.y/uRes.y)*2.0,0.0,1.0);}`;
+   const fs=`precision mediump float;uniform sampler2D uTex;uniform float uAlpha;varying vec2 vUv;varying float vFade;void main(){gl_FragColor=texture2D(uTex,vUv,-0.6)*(uAlpha*vFade);}`;
    const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o};
    prog=gl.createProgram();
    gl.attachShader(prog,sh(gl.VERTEX_SHADER,vs));
    gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,fs));
    gl.linkProgram(prog);
    gl.useProgram(prog);
-   const aPos=gl.getAttribLocation(prog,'aPos'),aUv=gl.getAttribLocation(prog,'aUv');
-   vBuf=gl.createBuffer();uBuf=gl.createBuffer();iBuf=gl.createBuffer();
-   gl.bindBuffer(gl.ARRAY_BUFFER,vBuf);gl.enableVertexAttribArray(aPos);gl.vertexAttribPointer(aPos,2,gl.FLOAT,false,0,0);
-   gl.bindBuffer(gl.ARRAY_BUFFER,uBuf);gl.enableVertexAttribArray(aUv);gl.vertexAttribPointer(aUv,2,gl.FLOAT,false,0,0);
+   vBuf=gl.createBuffer();iBuf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vBuf);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,iBuf);
+   // Each corner: place, place in the painting, fade
+   for(const [name,size,at] of [['aPos',2,0],['aUv',2,8],['aFade',1,16]]){const a=gl.getAttribLocation(prog,name);gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,size,gl.FLOAT,false,20,at)}
    uRes=gl.getUniformLocation(prog,'uRes');
    uAlpha=gl.getUniformLocation(prog,'uAlpha');
    gl.enable(gl.BLEND);
    gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
    return true;
   }catch{gl=false;return false}
+ }
+ /** The cut-out paintings have hard edges with single light pixels outside the ink line, which would sparkle in motion. They take the colour of the line, and the edge becomes soft. */
+ function cleaned(img){
+  try{
+   const w=img.naturalWidth,h=img.naturalHeight,cv=document.createElement('canvas');cv.width=w;cv.height=h;const c=cv.getContext('2d',{willReadFrequently:true});c.drawImage(img,0,0);
+   const data=c.getImageData(0,0,w,h),p=data.data,from=p.slice(),light=i=>from[i]*.3+from[i+1]*.59+from[i+2]*.11;
+   for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+    const i=(y*w+x)*4,own=from[i+3];let sum=0,low=255,high=0,dark=-1,least=own>200?light(i)-36:999;
+    for(let dy=-1;dy<2;dy++)for(let dx=-1;dx<2;dx++){const X=x+dx,Y=y+dy,j=(Y*w+X)*4,a=X<0||Y<0||X>=w||Y>=h?0:from[j+3];sum+=a;if(a<low)low=a;if(a>high)high=a;if(a>200&&(dx||dy)&&light(j)<least){least=light(j);dark=j}}
+    if(low>=90||high<90)continue;
+    if(dark>=0){p[i]=from[dark];p[i+1]=from[dark+1];p[i+2]=from[dark+2]}p[i+3]=Math.round(sum/9);
+   }
+   c.putImageData(data,0,0);return cv;
+  }catch{return img}
  }
  function loadAll(cb){
   onReady=cb;
@@ -787,9 +854,11 @@ const RIG=(()=>{
      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
-     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+     const small=typeof WebGL2RenderingContext!=='undefined'&&gl instanceof WebGL2RenderingContext;
+     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,small?gl.LINEAR_MIPMAP_LINEAR:gl.LINEAR);
      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
-     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);
+     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,cleaned(img));
+     if(small){gl.generateMipmap(gl.TEXTURE_2D);const even=gl.getExtension('EXT_texture_filter_anisotropic');if(even)gl.texParameterf(gl.TEXTURE_2D,even.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(8,gl.getParameter(even.MAX_TEXTURE_MAX_ANISOTROPY_EXT)))}
      ent.tex=tx;
     }
     ent.ok=true;ready++;
@@ -800,28 +869,32 @@ const RIG=(()=>{
   }
  }
  function hasGL(){return !!(gl&&prog&&isReady())}
+ // Changing the size of the surface is slow, so it only ever grows, and a figure uses its upper left corner.
+ const corners=new Float32Array(5*65536),order=new Uint16Array(6*65536);let used=0,count=0,parts=[];
  function begin(w,h){
   if(!initGL()||!gl)return false;
-  if(glCanvas.width!==w||glCanvas.height!==h){glCanvas.width=w;glCanvas.height=h}
-  gl.viewport(0,0,w,h);
+  if(glCanvas.width<w||glCanvas.height<h){glCanvas.width=Math.max(w,glCanvas.width);glCanvas.height=Math.max(h,glCanvas.height)}
+  gl.viewport(0,glCanvas.height-h,w,h);
   gl.clearColor(0,0,0,0);
   gl.clear(gl.COLOR_BUFFER_BIT);
   gl.useProgram(prog);
   gl.uniform2f(uRes,w,h);
+  used=count=0;parts=[];
   return true;
  }
- function mesh(key,verts,uvs,indices,alpha=1){
-  const e=entries[key];if(!e||!e.ok||!e.tex||alpha<=0.01)return;
-  gl.activeTexture(gl.TEXTURE0);
-  gl.bindTexture(gl.TEXTURE_2D,e.tex);
-  gl.uniform1f(uAlpha,clamp(alpha,0,1));
-  gl.bindBuffer(gl.ARRAY_BUFFER,vBuf);
-  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(verts),gl.DYNAMIC_DRAW);
-  gl.bindBuffer(gl.ARRAY_BUFFER,uBuf);
-  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(uvs),gl.DYNAMIC_DRAW);
-  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,iBuf);
-  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(indices),gl.DYNAMIC_DRAW);
-  gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0);
+ function mesh(key,verts,uvs,indices,alpha=1,fade=null){
+  const e=entries[key],n=verts.length/2;if(!e||!e.ok||!e.tex||alpha<=0.01||!n)return;
+  if(used+n>65535)flush();
+  for(let i=0,k=used*5;i<n;i++){corners[k++]=verts[i*2];corners[k++]=verts[i*2+1];corners[k++]=uvs[i*2];corners[k++]=uvs[i*2+1];corners[k++]=fade?fade[i]:1}
+  for(let i=0;i<indices.length;i++)order[count+i]=indices[i]+used;
+  const last=parts[parts.length-1],a=clamp(alpha,0,1);if(last&&last.tex===e.tex&&last.alpha===a)last.size+=indices.length;else parts.push({tex:e.tex,alpha:a,from:count,size:indices.length});
+  used+=n;count+=indices.length;
+ }
+ function flush(){
+  if(!count)return;
+  gl.bufferData(gl.ARRAY_BUFFER,corners.subarray(0,used*5),gl.DYNAMIC_DRAW);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,order.subarray(0,count),gl.DYNAMIC_DRAW);
+  for(const p of parts){gl.bindTexture(gl.TEXTURE_2D,p.tex);gl.uniform1f(uAlpha,p.alpha);gl.drawElements(gl.TRIANGLES,p.size,gl.UNSIGNED_SHORT,p.from*2)}
+  used=count=0;parts=[];
  }
  function sprite(key,x,y,dw,dh,rot=0,flipX=false,px=0.5,py=0.5,alpha=1,vMax=1){
   const e=entries[key];if(!e||!e.ok||!e.tex||alpha<=0.01)return;
@@ -835,7 +908,7 @@ const RIG=(()=>{
  }
  function end(ctx2d,w,h){
   if(!gl||!glCanvas)return;
-  ctx2d.drawImage(glCanvas,0,0,w,h);
+  flush();ctx2d.drawImage(glCanvas,0,0,w,h,0,0,w,h);
  }
  function size(key){const e=entries[key];return e?{w:e.w,h:e.h}:(meta[key]||{w:100,h:100})}
  function isReady(){return total>0&&ready===total}
@@ -850,516 +923,417 @@ RIG.loadAll((here,all)=>{
  document.readyState==='complete'?keep():addEventListener('load',keep);
 });
 
-// ---------- Live2D/Spine2D-Style Painted Gongbi Mesh-Skinned Figure Renderer ----------
-function figure(el,pose,view,opts={}){
+// ---------- The figure ----------
+// Each part of the body is a painted surface in space. Nothing switches: where one painting has to give way to another, both turn towards each other and the
+// second fades in over the first. So neck, wrists and ankles move as evenly as the posture itself.
+const ramp=(v,from,to)=>{const t=clamp((v-from)/(to-from),0,1);return t*t*(3-2*t)};
+/** Two paintings that take turns: first the second one appears over the first, then the first goes. */
+const takingTurns=w=>[clamp(2-2*w,0,1),clamp(2*w,0,1)];
+// Five paintings of one head. For each, where the same features lie, counted from the neck: on the height of the bun (left edge, bun, bun, right edge), of the eyes (edge, eye, bridge, eye, temple, edge),
+// of the ear (edge, nose, ear, ear, edge), of the nose, of the mouth and of the chin. Between two paintings every feature moves evenly from its one place to the other.
+const HEADS=[['head_front',0,69.5],['head_3q',34,85.5],['head_side',90,100],['head_back3q',138,87],['head_back',180,71.5]];
+const HEAD_ROWS=[35,103,118,132,153,175,190];
+const HEAD_POINTS=[
+ [[-57.5,-24.5,25.5,57.5],[-63,-24.5,0,24.5,51.5,64],[-61,0,49.5,63.5,64],[-55,-9,9,54,55],[-36.5,-14.5,14.5,36.5,37],[-30.5,0,18.5,31.5],[-32,32]],
+ [[-73.5,9.5,61,62],[-77.5,-67.5,-55.5,-24.5,21.5,55.5],[-77,-52,24.5,42.5,55],[-75.5,-58,-42,30,54],[-67.5,-56.5,-32.5,17.5,52],[-50.5,-37.5,-7.5,28],[-32,32]],
+ [[-75,25,76.5,77.5],[-87,-86.5,-85,-73,-17,57],[-90,-88,-10,10,57],[-97,-96,-86,-3,57],[-86,-85,-75,-15,55],[-78,-55,-40,27],[-32,32]],
+ [[-75,3,61.5,62.5],[-83,-82.6,-82.2,-81,-61,57],[-81,-80,-55,-37,55],[-79,-78,-77,-47,52],[-73,-72.5,-72,-42,50],[-63,-50,-37,30],[-32,32]],
+ [[-59.5,-31.5,30.5,59.5],[-66.5,-66.2,-65.9,-65.5,-65,66.5],[-64,-63.6,-63,-51,65.5],[-51.5,-51.3,-51,-50.5,52],[-39.5,-39.2,-39,-38.5,38.5],[-34,-33,-32,33],[-32,32]]
+];
+// What is hidden in a painting lies on its outline. There only the innermost of such points counts, so that the outline is not torn.
+const HEAD_SHOWN=HEAD_POINTS.map(rows=>rows.map(row=>row.map((_,i)=>i).filter(i=>!(row[i]<0&&i<row.length-1&&row[i+1]-row[i]<2.1)&&!(row[i]>0&&i>0&&row[i]-row[i-1]<2.1))));
+/** Where a point of painting k lies when the features stand between those of the paintings n and n+1. */
+function headPoint(k,n,q,x,v){
+ const at=row=>{
+  const own=HEAD_POINTS[k][row],shown=HEAD_SHOWN[k][row],to=i=>mix(HEAD_POINTS[n][row][i],HEAD_POINTS[n+1][row][i],q);let j=1;while(j<shown.length-1&&own[shown[j]]<x)j++;
+  const a=shown[j-1],b=shown[j];return x<=own[a]?to(a)+x-own[a]:x>=own[b]?to(b)+x-own[b]:mix(to(a),to(b),(x-own[a])/(own[b]-own[a]));
+ };
+ let r=0;while(r<HEAD_ROWS.length-2&&HEAD_ROWS[r+1]<v)r++;return mix(at(r),at(r+1),clamp((v-HEAD_ROWS[r])/(HEAD_ROWS[r+1]-HEAD_ROWS[r]),0,1));
+}
+const SHOE_TURN=[.345,.405],HAND_TURN=[74,82];
+// Between which angles one painting gives way to the next: in the gaps between all angles at which a posture is held, so that a held posture never shows two at once.
+const HEAD_TURNS=[[16.5,21.5],[57,61.5],[109,113],[145,152.5]],ROBE_TURNS=[[64.5,71],[109,117]];
+// The robe: painting, the angles for which it is right as it is, half its width, and where its outline runs from the shoulders to the hem.
+const ROBES=[
+ ['torso_front',0,34,29.5,[[.13,.127,.869],[.2,.154,.842],[.3,.226,.774],[.4,.258,.738],[.5,.25,.747],[.535,.265,.732],[.6,.24,.756],[.7,.19,.805],[.8,.127,.869],[.9,.045,.95],[.94,.018,.98]]],
+ ['torso_side',90,90,21.2,[[.13,.317,.78],[.2,.226,.823],[.3,.159,.805],[.4,.189,.765],[.5,.201,.738],[.535,.218,.746],[.6,.183,.805],[.7,.116,.878],[.8,.061,.939],[.9,.012,.967]]],
+ ['torso_back',146,180,27.3,[[.13,.121,.883],[.2,.145,.86],[.3,.224,.78],[.4,.25,.752],[.5,.258,.745],[.535,.262,.742],[.6,.21,.79],[.7,.159,.846],[.8,.084,.921],[.9,.036,.967],[.93,.014,.986]]]
+];
+/** A row of a table at s, in between as a mixture. */
+const rowAt=(rows,s)=>{let i=1;while(i<rows.length-1&&rows[i][0]<s)i++;const a=rows[i-1],b=rows[i],q=clamp((s-a[0])/(b[0]-a[0]),0,1);return a.slice(1).map((v,k)=>mix(v,b[k+1],q))};
+// How deep the body is for its width: the collar lies close to the middle and moves little when the chest turns, the belly moves more.
+const DEPTH=[[0,.3],[.13,.5],[.28,.82],[1,.82]];
+// Where the painted sleeve begins and ends across its picture, from the shoulder to the cuff.
+const SLEEVE_EDGES=[[0,.18,.84],[.2,.18,.845],[.31,.215,.87],[.38,.215,.89],[.44,.205,.925],[.5,.19,.925],[.63,.14,.925],[.69,.097,.925],[.75,.065,.925],[.82,.032,.925],[.94,.02,.915],[1,.02,.915]];
+const ROUND=[...Array(17).keys()].map(k=>[Math.cos(k*Math.PI/8),Math.sin(k*Math.PI/8)]);
+const sleeveEdge=s=>{const [a,b]=rowAt(SLEEVE_EDGES,s);return [a+.013,b-.013]};
+// Exact landmark anchors of the hand paintings.
+const HAND_PIVOT={
+ sh_palm_open:{u:.5798,v:.7255,oh:160,nh:204},sh_back_open:{u:.3876,v:.7255,oh:160,nh:204},sh_side_edge:{u:.5918,v:.7255,oh:160,nh:204},sh_cup_palm:{u:.5618,v:.7255,oh:160,nh:204},
+ sh_hook_side:{u:.7781,v:.7214,oh:157,nh:201},sh_hook_back:{u:.7656,v:.6989,oh:142,nh:186}
+};
+// Most movements stay within 97 units to each side. These reach further in one view: how far, and how far she stands from the middle. The flexed foot of 鸱视 has to stay in the picture on a narrow phone.
+const REACH={1:{'-34':[101,0],0:[106,0],'-90':[101,0]},5:{0:[102,0]},6:{'-34':[111,8]}},reachOf=view=>({reach:REACH[idx]?.[view]||[97,0]});
+function figure(el,pose,view,{reach:[reach,beside]=[97,0]}={}){
  let [c,w,h]=ctxOf(el);
- const unit=Math.min(h/232,w/200);
- const cx=w*0.5,groundY=h*0.912;
+ const unit=Math.min(h/247,w/(2*reach+6)),cx=w*.5+beside*unit,groundY=h*.912;
  c.lineJoin='round';c.lineCap='round';
+ // Camera (world X right, Y up, Z toward viewer)
+ function proj(p3){const rx=p3[0]*C(view)+p3[2]*S(view),rz=-p3[0]*S(view)+p3[2]*C(view),persp=1600/(1600-rz);return [cx+rx*unit*persp,groundY-p3[1]*unit*persp,rz,persp]}
+ const eye=[-S(view),0,C(view)],depth=p3=>proj(p3)[2],sideways=Math.abs(S(view)),frontal=Math.abs(C(view))>.5;
+ // Soft ink shadow on the ground
+ const sh0=proj([pose.hipX*.25,0,pose.hipZ*.1]);
+ c.fillStyle='rgba(70,56,40,0.14)';c.beginPath();c.ellipse(sh0[0],sh0[1]+1.5*unit,37*unit,4.6*unit,0,0,Math.PI*2);c.fill();
+ c.fillStyle='rgba(55,44,32,0.13)';c.beginPath();c.ellipse(sh0[0],sh0[1]+1*unit,21*unit,2.5*unit,0,0,Math.PI*2);c.fill();
 
- // Camera projection (world X right, Y up, Z toward viewer)
- function proj(p3){
-  const rx=p3[0]*C(view)+p3[2]*S(view);
-  const rz=-p3[0]*S(view)+p3[2]*C(view);
-  const persp=1600/(1600-rz);
-  return [cx+rx*unit*persp,groundY-p3[1]*unit*persp,rz,persp];
- }
- // Soft ink ground shadow (drawn beneath painted sprite!)
- const sh0=proj([pose.hipX*0.25,0,pose.hipZ*0.1]);
- c.fillStyle='rgba(70,56,40,0.14)';
- c.beginPath();c.ellipse(sh0[0],sh0[1]+1.5*unit,37*unit,4.6*unit,0,0,Math.PI*2);c.fill();
- c.fillStyle='rgba(55,44,32,0.13)';
- c.beginPath();c.ellipse(sh0[0],sh0[1]+1*unit,21*unit,2.5*unit,0,0,Math.PI*2);c.fill();
+ // ---- Spine. In the full squat the whole back leans from the hips, and the head hangs from it with a tilt of its own. ----
+ const [sLow,sMid,sHigh]=pose.spine||[.18,.46,.76],pelvis=[pose.hipX,pose.hipY,pose.hipZ];
+ const b0=mkBasis(pose.bend*sLow,pose.yaw,pose.roll),b1=mkBasis(pose.bend*sMid+pose.curve*.28,pose.yaw+pose.twist*.3,pose.lean*.3),b2=mkBasis(pose.bend*sHigh+pose.curve*.62,pose.yaw+pose.twist*.68,pose.lean*.65),b3=mkBasis(pose.bend+pose.curve,pose.yaw+pose.twist,pose.lean);
+ const lumbar=vadd(pelvis,bApply(b0,[0,14,0])),midBack=vadd(lumbar,bApply(b1,[0,16,0])),chest=vadd(midBack,bApply(b2,[0,17,0])),neckBase=vadd(chest,bApply(b3,[0,12.5,0]));
+ const rim3=pose.squat?vadd(vadd(neckBase,bApply(b3,[0,1.4,0])),[0,pose.neck[1],pose.neck[0]]):vadd(neckBase,bApply(b3,[0,1.4,pose.neckPush*.25]));
+ const headCenter=pose.squat?vadd(rim3,bApply(mkBasis(pose.headPitch),[0,18-5*clamp(pose.headPitch/40,0,1),0])):vadd(neckBase,bApply(mkBasis(pose.bend+pose.curve+pose.headPitch*.52,pose.yaw+pose.twist+pose.headYaw*.32,pose.lean*.5),[0,17.5,pose.neckPush*.48]));
+ const lHip=vadd(pelvis,bApply(b0,[-10.2,-1,0])),rHip=vadd(pelvis,bApply(b0,[10.2,-1,0])),lSh=vadd(chest,bApply(b3,[-14.6,4.8+pose.lLift,0])),rSh=vadd(chest,bApply(b3,[14.6,4.8+pose.rLift,0]));
 
- // ---- 4-Segment Articulated Spine ----
- const pelvis=[pose.hipX,pose.hipY,pose.hipZ];
- const [sLow,sMid,sHigh]=pose.spine||[.18,.46,.76],b0=mkBasis(pose.bend*sLow,pose.yaw,pose.roll);
- const b1=mkBasis(pose.bend*sMid+pose.curve*0.28,pose.yaw+pose.twist*0.3,pose.lean*0.3);
- const b2=mkBasis(pose.bend*sHigh+pose.curve*0.62,pose.yaw+pose.twist*0.68,pose.lean*0.65);
- const b3=mkBasis(pose.bend+pose.curve,pose.yaw+pose.twist,pose.lean);
- const lumbar=vadd(pelvis,bApply(b0,[0,14,0]));
- const midBack=vadd(lumbar,bApply(b1,[0,16,0]));
- const chest=vadd(midBack,bApply(b2,[0,17,0]));
- const neckBase=vadd(chest,bApply(b3,[0,12.5,0]));
- const rim3=pose.squat?vadd(vadd(neckBase,bApply(b3,[0,1.4,0])),[0,pose.neck[1],pose.neck[0]]):null;
- const headCenter=pose.squat?vadd(rim3,bApply(mkBasis(pose.headPitch),[0,18-5*clamp(pose.headPitch/40,0,1),0])):vadd(neckBase,bApply(mkBasis(pose.bend+pose.curve+pose.headPitch*0.52,pose.yaw+pose.twist+pose.headYaw*0.32,pose.lean*0.5),[0,17.5,pose.neckPush*0.48]));
- const lHip=vadd(pelvis,bApply(b0,[-10.2,-1,0]));
- const rHip=vadd(pelvis,bApply(b0,[10.2,-1,0]));
- const lSh=vadd(chest,bApply(b3,[-14.6,4.8+pose.lLift,0]));
- const rSh=vadd(chest,bApply(b3,[14.6,4.8+pose.rLift,0]));
-
- // ---- Independent 2-Bone 3D Leg IK ----
+ // ---- Legs: two bones reach for the ankle. Folded up, thigh and shin are seen shortened, and the knees point forward over the toes. ----
  const fold=pose.squat?mix(1,.78,clamp((78-pose.hipY)/44,0,1)):1,L_THIGH=44*fold,L_SHIN=43*fold;
  function solveLeg(hip3,footSpec,side){
-  const [fx,fz,heelRaise,footYaw,toePitch,ankleLift=0]=footSpec;
-  const footDir=vnorm([S(footYaw),0,C(footYaw)]);
-  const ankle3=ankleLift>0?[fx,7+ankleLift,fz]:[fx,7+heelRaise,fz];
-  const u=vsub(ankle3,hip3);
-  const dist=clamp(vlen(u),24,L_THIGH+L_SHIN-0.6);
-  const uDir=vnorm(u);
-  const a=(L_THIGH*L_THIGH-L_SHIN*L_SHIN+dist*dist)/(2*dist);
-  const rKnee=Math.sqrt(Math.max(0,L_THIGH*L_THIGH-a*a));
-  const kneeYaw=pose.squat?footYaw*mix(.65,.38,clamp((84-pose.hipY)/40,0,1))+side*mix(8,5,clamp((84-pose.hipY)/40,0,1)):footYaw*0.65+pose.yaw*0.35+side*8;
-  const aim=[S(kneeYaw),0,C(kneeYaw)];
-  let perp=vsub(aim,vmul(uDir,vdot(aim,uDir)));
-  if(vlen(perp)<0.05)perp=[0,0,1];
-  perp=vnorm(perp);
+  const [fx,fz,heelRaise,footYaw,toePitch,ankleLift=0]=footSpec,footDir=vnorm([S(footYaw),0,C(footYaw)]);
+  // The shoe is stiff. With the heel up it stands on its ball, with the toes up on its heel, and this point stays where it is. In the air the toes point where the posture wants them.
+  const tilt=Math.asin(clamp(heelRaise*(pose.squat?.146:1/15),0,.8))/rad+Math.min(toePitch,0)+Math.max(toePitch,0)*ramp(ankleLift,0,12),ahead=tilt>0?9.8:-5.2,fwd=vnorm([footDir[0]*C(tilt),-S(tilt),footDir[2]*C(tilt)]),up=[footDir[0]*S(tilt),C(tilt),footDir[2]*S(tilt)];
+  const ankle3=pose.squat?[fx,7+heelRaise+ankleLift,fz]:vadd([fx,1.8+ankleLift,fz],vadd(vmul(footDir,ahead),vsub(vmul(up,5.2),vmul(fwd,ahead)))),u=vsub(ankle3,hip3),dist=clamp(vlen(u),24,L_THIGH+L_SHIN-.6),uDir=vnorm(u);
+  const a=(L_THIGH*L_THIGH-L_SHIN*L_SHIN+dist*dist)/(2*dist),rKnee=Math.sqrt(Math.max(0,L_THIGH*L_THIGH-a*a));
+  const kneeYaw=pose.squat?footYaw*mix(.65,.38,clamp((84-pose.hipY)/40,0,1))+side*mix(8,5,clamp((84-pose.hipY)/40,0,1)):footYaw*.65+pose.yaw*.35+side*8,aim=[S(kneeYaw),0,C(kneeYaw)];
+  let perp=vsub(aim,vmul(uDir,vdot(aim,uDir)));if(vlen(perp)<.05)perp=[0,0,1];perp=vnorm(perp);
   const knee3=vadd(vadd(hip3,vmul(uDir,a)),vmul(perp,rKnee));
-  const tilt=ankleLift>0?toePitch:(heelRaise>0?(pose.squat?Math.asin(clamp(heelRaise*.146,0,.8))/rad:Math.min(48,heelRaise*3.8)):0);
-  const fwdTilt=vnorm([footDir[0]*C(tilt),-S(tilt),footDir[2]*C(tilt)]);
-  const heel3=vsub(ankle3,vadd(vmul(fwdTilt,5.2),[0,5.2,0]));
-  const ball3=vadd(ankle3,vsub(vmul(fwdTilt,9.8),[0,5.2,0]));
-  const toe3=vadd(ankle3,vsub(vmul(fwdTilt,16.5),[0,3.1,0]));
-  return {hip3,knee3,ankle3,heel3,ball3,toe3,side,footYaw,heelRaise,ankleLift};
+  return {hip3,knee3,ankle3,heel3:vsub(ankle3,vadd(vmul(fwd,5.2),vmul(up,5.2))),toe3:vadd(ankle3,vsub(vmul(fwd,16.5),vmul(up,3.1))),side,footYaw,tilt,ankleLift};
  }
  function buildArm(sh3,spec,side){
-  const toWorld=v=>spec.space==='world'?bApply(mkBasis(0,pose.yaw,0),v):bApply(b3,v);
-  const uW=vnorm(toWorld(spec.u)),fW=vnorm(toWorld(spec.f));
-  const hdW=vnorm(toWorld(spec.hd)),hnW=orthoPalm(hdW,toWorld(spec.hn));
-  const el3=vadd(sh3,vmul(uW,29.5));
-  const wr3=vadd(el3,vmul(fW,27.5));
-  return {sh3,el3,wr3,uW,fW,hdW,hnW,hs:spec.hs,side};
+  const toWorld=v=>spec.space==='world'?bApply(mkBasis(0,pose.yaw,0),v):bApply(b3,v),uW=vnorm(toWorld(spec.u)),fW=vnorm(toWorld(spec.f)),hd=vnorm(toWorld(spec.hd)),hn=orthoPalm(hd,toWorld(spec.hn));
+  const el3=vadd(sh3,vmul(uW,29.5)),wr3=vadd(el3,vmul(fW,27.5)),blend=f=>mix(f(spec.hs),f(spec.hs2||spec.hs),spec.hs2?spec.mix:0);
+  // 坐腕: the hand stands at 72 degrees or more to the forearm, bent towards its back, and the wrist comes a little out of the cuff for it. The hands of 龙登 were measured in the film and stay as they are.
+  const seated=pose.squat?0:blend(s=>s==='seated'?1:0),back=seated*Math.max(0,72-Math.acos(clamp(vdot(hd,fW),-1,1))/rad),hdW=vsub(vmul(hd,C(back)),vmul(hn,S(back))),hnW=vadd(vmul(hn,C(back)),vmul(hd,S(back)));
+  return {sh3,el3,wr3,uW,fW,hdW,hnW,side,out:5.5*seated,cup:blend(s=>s==='cup'?1:0),hook:blend(s=>s==='hook'?1:0)};
  }
-
- // Project an elliptical ring in 3D and return screen [leftPt, rightPt]
- function ringExtents(center,basis,rx,rz){
-  let lPt=null,rPt=null;
-  for(let k=0;k<12;k++){
-   const a=k*Math.PI/6;
-   const pt=proj(vadd(center,bApply(basis,[Math.cos(a)*rx,0,Math.sin(a)*rz])));
-   if(!lPt||pt[0]<lPt[0])lPt=pt;
-   if(!rPt||pt[0]>rPt[0])rPt=pt;
-  }
-  return [lPt,rPt];
- }
- // Build curved quadratic Bezier ribbon (N stations) along 3D joints (A -> B -> C)
- // Where the painted sleeve begins and ends across its picture, from the shoulder to the cuff. The margins differ, so the cloth is laid on by these edges.
- const sleeveEdges=[[0,.18,.84],[.2,.18,.845],[.31,.215,.87],[.38,.215,.89],[.44,.205,.925],[.5,.19,.925],[.63,.14,.925],[.69,.097,.925],[.75,.065,.925],[.82,.032,.925],[.94,.02,.915],[1,.02,.915]];
- const sleeveEdge=s=>{let i=1;while(i<sleeveEdges.length-1&&sleeveEdges[i][0]<s)i++;const a=sleeveEdges[i-1],b=sleeveEdges[i],q=clamp((s-a[0])/(b[0]-a[0]),0,1);return [mix(a[1],b[1],q),mix(a[2],b[2],q)]};
- function bentCloth(way,wide,at,flip,hang,sense=0,edges=()=>[0,1]){
-  const n=way.length-1,pts=way.map(proj);
-  const heads=pts.map((_,i)=>{const p=pts[Math.max(0,i-1)],r=pts[Math.min(n,i+1)];return Math.atan2(r[1]-p[1],r[0]-p[0])});
-  // In a hairpin bend the direction nearly reverses at once. Then sense says which way round.
-  for(let i=1;i<=n;i++){let d=Math.atan2(Math.sin(heads[i]-heads[i-1]),Math.cos(heads[i]-heads[i-1]));if(sense&&Math.abs(d)>1.2&&d*sense<0)d+=sense*2*Math.PI;heads[i]=heads[i-1]+d}
-  const line=[];
-  // A sharp turn gets extra points on the same spot.
-  for(let i=0;i<=n;i++){line.push([pts[i][0],pts[i][1],heads[i],at[i],wide[i]*unit]);if(i<n){const more=Math.floor(Math.abs(heads[i+1]-heads[i])/.2);for(let k=1;k<=more;k++){const q=k/(more+1);line.push([mix(pts[i][0],pts[i+1][0],q),mix(pts[i][1],pts[i+1][1],q),mix(heads[i],heads[i+1],q),mix(at[i],at[i+1],q),mix(wide[i],wide[i+1],q)*unit])}}}
-  const last=line.length-1,left=[],right=[],step=i=>Math.hypot(line[i][0]-line[i-1][0],line[i][1]-line[i-1][1])*1.15;
-  line.forEach((l,i)=>{const p=line[Math.max(0,i-2)],r=line[Math.min(last,i+2)],turn=r[2]-p[2],radius=Math.abs(turn)>1e-3?Math.hypot(r[0]-p[0],r[1]-p[1])/Math.abs(turn):1e6,inner=Math.min(l[4],radius);left.push(turn<0?inner:l[4]);right.push(turn>0?inner:l[4])});
-  for(const side of [left,right]){for(let i=1;i<=last;i++)side[i]=Math.min(side[i],side[i-1]+step(i)+Math.max(0,line[i][4]-line[i-1][4]));for(let i=last;i>0;i--)side[i-1]=Math.min(side[i-1],side[i]+step(i)+Math.max(0,line[i-1][4]-line[i][4]))}
-  const verts=[],uvs=[],idx=[],turnU=flip?-.5:.5;
-  line.forEach(([x,y,head,s,w],i)=>{const [u0,u1]=edges(s),nx=-Math.sin(head),ny=Math.cos(head),d=Math.sin(Math.PI*s)*hang*unit;for(let c=0;c<=8;c++){const e=mix(-left[i],right[i],c/8),share=c/8;verts.push(x+nx*e,y+ny*e+d*mix(ny>=0?.18:1,ny>=0?1:.18,share));uvs.push(mix(u0,u1,.5+turnU*e/w),s)}if(i<last){const row=[];for(let c=0;c<8;c++){const q=i*9+c;row.push(q,q+1,q+9,q+1,q+10,q+9)}idx.push(row)}});
-  return {verts,uvs,idx,at:line.map(l=>l[3])};
- }
- function buildLimbRibbon(pA,pB,pC,widths,flipU=false,gravDroop=0,N=10,v0=0,v1=1){
-  const A=proj(pA),B=proj(pB),C=proj(pC);
-  const verts=[],uvs=[],idx=[];
-  const pts=[];
-  for(let i=0;i<=N;i++){
-   const s=i/N;
-   const t=1-s;
-   pts.push([
-    t*t*A[0]+2*t*s*B[0]+s*s*C[0],
-    t*t*A[1]+2*t*s*B[1]+s*s*C[1]
-   ]);
-  }
-  for(let i=0;i<=N;i++){
-   const s=i/N;
-   const p0=pts[Math.max(0,i-1)],p1=pts[Math.min(N,i+1)];
-   let dx=p1[0]-p0[0],dy=p1[1]-p0[1],dl=Math.hypot(dx,dy)||1;
-   let nx=-dy/dl,ny=dx/dl;
-   const wd=(typeof widths==='function'?widths(s):widths)*unit;
-   let lx=pts[i][0]-nx*wd,ly=pts[i][1]-ny*wd;
-   let rx=pts[i][0]+nx*wd,ry=pts[i][1]+ny*wd;
-   // Droop strictly vanishes at shoulder (s=0) and cuff lip (s=1) so cuff stays dead-centered on wrist!
-   if(gravDroop>0){
-    const d=Math.sin(Math.PI*s)*gravDroop*unit;
-    if(ny>=0){ry+=d;ly+=d*0.18}else{ly+=d;ry+=d*0.18}
-   }
-   verts.push(lx,ly,rx,ry);
-   const u0=flipU?1:0,u1=flipU?0:1;
-   uvs.push(u0,mix(v0,v1,s),u1,mix(v0,v1,s));
-   if(i<N){
-    const b=i*2;
-    idx.push(b,b+1,b+2,b+1,b+3,b+2);
-   }
-  }
-  return {verts,uvs,idx};
- }
-
- // Fast path validation helper when WebGL textures aren't active yet (node test.js / initial frame)
- const legL=solveLeg(lHip,pose.lf,-1);
- const legR=solveLeg(rHip,pose.rf,1);
- const armL=buildArm(lSh,pose.la,-1);
- const armR=buildArm(rSh,pose.ra,1);
- const depth=p3=>proj(p3)[2];
- const low=pose.squat?clamp((91-pose.hipY)/10,0,1):0,deep=pose.squat?clamp((74-pose.hipY)/34,0,1):0,kneeIn=clamp((deep-.16)/.2,0,1),bent=pose.squat?clamp((pose.bend+pose.curve-16)/26,0,1):0,frontal=Math.abs(C(view))>.5,slim=frontal?bent:0;
- const overSleeves=frontal&&pose.squat&&pose.headPitch>36;
- const thighs=vnorm(vsub(vmul(vadd(legL.knee3,legR.knee3),.5),pelvis)),lap=vnorm([0,mix(-1,thighs[1],low),mix(0,thighs[2],low)]);
- const hem=n=>low?vadd(vadd(pelvis,vmul(lap,n)),[0,deep*n*.17,0]):vadd(pelvis,bApply(skirtBasis,[0,-n,0]));
- const torsoZ=(depth(pelvis)+depth(chest))/2;
+ const legL=solveLeg(lHip,pose.lf,-1),legR=solveLeg(rHip,pose.rf,1),armL=buildArm(lSh,pose.la,-1),armR=buildArm(rSh,pose.ra,1),torsoZ=(depth(pelvis)+depth(chest))/2;
 
  if(!RIG.hasGL()||!RIG.begin(w,h)){
-  // Touch projected coordinates so node test.js validates zero NaN/Infinity across every frame & angle
-  const chk=[pelvis,lumbar,midBack,chest,neckBase,headCenter,legL.hip3,legL.knee3,legL.ankle3,legR.hip3,legR.knee3,legR.ankle3,armL.sh3,armL.el3,armL.wr3,armR.sh3,armR.el3,armR.wr3];
+  // Without the paintings only touch the points, so that node test.js finds every NaN.
+  const chk=[pelvis,lumbar,midBack,chest,neckBase,headCenter,legL.hip3,legL.knee3,legL.ankle3,legL.toe3,legR.hip3,legR.knee3,legR.ankle3,legR.toe3,armL.sh3,armL.el3,armL.wr3,vadd(armL.wr3,armL.hdW),vadd(armL.wr3,armL.hnW),armR.sh3,armR.el3,armR.wr3,vadd(armR.wr3,armR.hdW),vadd(armR.wr3,armR.hnW)];
   for(const pt of chk){const q=proj(pt);c.moveTo(q[0],q[1])}
   return;
  }
+ let ink=1;const mesh=(key,verts,uvs,idx,alpha=1,fade=null)=>{if(alpha*ink>.004)RIG.mesh(key,verts,uvs,idx,alpha*ink,fade)},sprite=(key,x,y,dw,dh,rot,flip,px,py,alpha=1,vMax=1)=>{if(alpha*ink>.004)RIG.sprite(key,x,y,dw,dh,rot,flip,px,py,alpha*ink,vMax)};
 
- // Exact measured landmark anchors from extract_rig.swift
- const HAND_PIVOT={
-  sh_palm_open:{u:0.5798,v:0.7255,oh:160,nh:204},
-  sh_back_open:{u:0.3876,v:0.7255,oh:160,nh:204},
-  sh_side_edge:{u:0.5918,v:0.7255,oh:160,nh:204},
-  sh_cup_palm:{u:0.5618,v:0.7255,oh:160,nh:204},
-  sh_seated_side:{u:0.8219,v:0.6889,oh:136,nh:180},
-  sh_seated_palm:{u:0.6000,v:0.7255,oh:160,nh:204},
-  sh_hook_side:{u:0.7781,v:0.7214,oh:157,nh:201},
-  sh_hook_back:{u:0.7656,v:0.6989,oh:142,nh:186}
- };
- const HEAD_NECK_U={head_front:0.5000,head_3q:0.5120,head_side:0.5435,head_back3q:0.5210,head_back:0.5000};
+ // ---- The full squat of 龙登 ----
+ const low=pose.squat?clamp((91-pose.hipY)/10,0,1):0,deep=pose.squat?clamp((74-pose.hipY)/34,0,1):0,kneeIn=clamp((deep-.16)/.2,0,1),bent=pose.squat?clamp((pose.bend+pose.curve-16)/26,0,1):0,slim=frontal?bent:0;
+ const thighs=vnorm(vsub(vmul(vadd(legL.knee3,legR.knee3),.5),pelvis)),lap=vnorm([0,mix(-1,thighs[1],low),mix(0,thighs[2],low)]);
+ const skirtBasis=mkBasis(clamp(pose.bend*.32,-16,44),pose.yaw,pose.roll*.35),hem=n=>low?vadd(vadd(pelvis,vmul(lap,n)),[0,deep*n*.17,0]):vadd(pelvis,bApply(skirtBasis,[0,-n,0]));
 
- // ---- Painted Gongbi Leg & Shoe ----
+ // ---- Cloth ----
+ function buildLimbRibbon(pA,pB,pC,widths,flipU=false,N=10,v0=0,v1=1){
+  const A=proj(pA),B=proj(pB),D=proj(pC),pts=[],verts=[],uvs=[],idx=[];
+  for(let i=0;i<=N;i++){const s=i/N,t=1-s;pts.push([t*t*A[0]+2*t*s*B[0]+s*s*D[0],t*t*A[1]+2*t*s*B[1]+s*s*D[1]])}
+  for(let i=0;i<=N;i++){
+   const s=i/N,p0=pts[Math.max(0,i-1)],p1=pts[Math.min(N,i+1)],dx=p1[0]-p0[0],dy=p1[1]-p0[1],dl=Math.hypot(dx,dy)||1,nx=-dy/dl,ny=dx/dl,wd=widths(s)*unit;
+   verts.push(pts[i][0]-nx*wd,pts[i][1]-ny*wd,pts[i][0]+nx*wd,pts[i][1]+ny*wd);uvs.push(flipU?1:0,mix(v0,v1,s),flipU?0:1,mix(v0,v1,s));if(i<N){const b=i*2;idx.push(b,b+1,b+2,b+1,b+3,b+2)}
+  }
+  return {verts,uvs,idx};
+ }
+ /** Cloth in a single piece along a bent line: the outside stays round, and the inside meets in a crease. wide holds the width to the left and to the right,
+  *  and plain how wide the sides were before they were stretched: their painted edges keep that size. */
+ function bentCloth(way,wide,at,{hang=0,sense=0,plain=wide}={}){
+  const n=way.length-1,pts=way.map(proj),heads=pts.map((_,i)=>{const p=pts[Math.max(0,i-1)],r=pts[Math.min(n,i+1)];return Math.atan2(r[1]-p[1],r[0]-p[0])});
+  // In a hairpin bend the direction nearly reverses at once. Then sense says which way round.
+  for(let i=1;i<=n;i++){let d=Math.atan2(Math.sin(heads[i]-heads[i-1]),Math.cos(heads[i]-heads[i-1]));if(sense&&Math.abs(d)>1.2&&d*sense<0)d+=sense*2*Math.PI;heads[i]=heads[i-1]+d}
+  // x, y, direction, place along the painting, left, right, plain left, plain right, place along the way
+  const line=[],row=i=>[pts[i][0],pts[i][1],heads[i],at[i],wide[i][0]*unit,wide[i][1]*unit,plain[i][0]*unit,plain[i][1]*unit,i];let a=row(0);
+  for(let i=0;i<=n;i++){line.push(a);if(i<n){const b=row(i+1),more=Math.floor(Math.abs(heads[i+1]-heads[i])/.2);for(let k=1;k<=more;k++)line.push(a.map((v,j)=>mix(v,b[j],k/(more+1))));a=b}}
+  const last=line.length-1,left=[],right=[],step=[0];for(let i=1;i<=last;i++)step.push(Math.hypot(line[i][0]-line[i-1][0],line[i][1]-line[i-1][1])*1.15);
+  for(let i=0;i<=last;i++){const l=line[i],p=line[Math.max(0,i-2)],r=line[Math.min(last,i+2)],turn=r[2]-p[2],radius=Math.abs(turn)>1e-3?Math.hypot(r[0]-p[0],r[1]-p[1])/Math.abs(turn):1e6;left.push(turn<0?Math.min(l[4],radius):l[4]);right.push(turn>0?Math.min(l[5],radius):l[5])}
+  for(const [side,k] of [[left,4],[right,5]]){for(let i=1;i<=last;i++)side[i]=Math.min(side[i],side[i-1]+step[i]+Math.max(0,line[i][k]-line[i-1][k]));for(let i=last;i>0;i--)side[i-1]=Math.min(side[i-1],side[i]+step[i]+Math.max(0,line[i-1][k]-line[i][k]))}
+  const verts=[],across=[],idx=[];
+  for(let i=0;i<=last;i++){
+   const l=line[i],nx=-Math.sin(l[2]),ny=Math.cos(l[2]),d=hang?Math.sin(Math.PI*l[3])*hang*unit:0,down=.5+.41*ny;
+   for(let k=0;k<=8;k++){
+    const e=mix(-left[i],right[i],k/8),all=e<0?l[4]:l[5],rim=.34*(e<0?l[6]:l[7]),q=Math.abs(e),inner=all-rim;
+    verts.push(l[0]+nx*e,l[1]+ny*e+d*mix(1-down,down,k/8));across.push(Math.sign(e)*(q>inner?1-.34*(all-q)/rim:q/inner*.66));
+   }
+   if(i<last){const row=[];for(let k=0;k<8;k++){const q=i*9+k;row.push(q,q+1,q+9,q+1,q+10,q+9)}idx.push(row)}
+  }
+  return {verts,across,idx,at:line.map(l=>l[3]),on:line.map(l=>l[8])};
+ }
+ /** Lays a painting on the cloth. paint gives for a row along it the function that says which part lies where across. */
+ function painted(cloth,paint){const uvs=[];cloth.at.forEach((s,i)=>{const over=paint(s);for(let k=i*9;k<i*9+9;k++)uvs.push(over(cloth.across[k]),s)});return uvs}
+ /** Turned by some degrees, the middle of a painting moves across while its outline stays. */
+ const turning=(deg,q)=>{const f=Math.asin(clamp(q,-1,1));return Math.sin(f+deg*rad*Math.cos(f))};
+
+ // ---- Shoes: from the side and from the front, one fades into the other as the foot turns ----
  function drawPaintedShoe(leg){
-  const A=proj(leg.ankle3),HE=proj(leg.heel3),TO=proj(leg.toe3);
-  const sideAmt=Math.abs(S(view+leg.footYaw)),turned=pose.squat?clamp((sideAmt*(Math.abs(S(view))<.3?1-clamp(leg.heelRaise/3.2,0,1):1)-.16)/.26,0,1):sideAmt>.3?1:0;
-  if(turned>0){
-   const dx=TO[0]-HE[0],dy=TO[1]-HE[1];
-   const faceRight=dx>=0;
-   const rot=Math.atan2(faceRight?dy:-dy,faceRight?dx:-dx);
-   const cxS=(HE[0]+TO[0])*0.5,cyS=(HE[1]+TO[1])*0.5-(leg.heelRaise>0?1.2*unit:0);
-   const sw=24.5*unit,sh=sw*(44/121);
-   RIG.sprite('shoe_side',cxS,cyS,sw,sh,rot,faceRight,0.48,0.55,clamp(turned*2,0,1));
-  }
-  if(turned<1){
-   const sw=11.5*unit,sh=sw*0.86;
-   if(pose.squat&&leg.heelRaise>0){const B=proj(vadd(vmul(vadd(leg.ankle3,leg.toe3),.5),[0,-2.5,0])),up=clamp(leg.heelRaise/5,0,1);RIG.sprite('shoe_front',mix(A[0],B[0],up),mix(A[1]+3.5*unit,B[1]-1.4*unit,up),sw,sh*mix(1,1.75,up),0,false,.5,.48,clamp(2-turned*2,0,1))}
-   else RIG.sprite('shoe_front',A[0],A[1]+3.5*unit,sw,sh,0,false,0.5,0.48,clamp(2-turned*2,0,1));
-  }
+  const A=proj(leg.ankle3),HE=proj(leg.heel3),TO=proj(leg.toe3),across=Math.abs(S(view+leg.footYaw)),turned=ramp(across*(pose.squat&&sideways<.3?1-clamp(leg.tilt/28,0,1):1),...SHOE_TURN),[front,side]=takingTurns(turned);
+  if(front){const B=proj(vadd(vmul(vadd(leg.ankle3,leg.toe3),.5),[0,-2.5,0])),up=clamp(Math.abs(leg.tilt)/45,0,1),sw=11.5*unit,sh=sw*.86;sprite('shoe_front',mix(A[0],B[0],up),mix(A[1]+3.5*unit,B[1]-1.4*unit,up),sw,sh*mix(1,1.75,up),0,false,.5,.48,front)}
+  if(side){const dx=TO[0]-HE[0],dy=TO[1]-HE[1],right=dx>=0,sw=24.5*mix(.62,1,clamp((across-.22)/.33,0,1))*unit;sprite('shoe_side',(HE[0]+TO[0])*.5,(HE[1]+TO[1])*.5,sw,24.5*unit*(44/121),Math.atan2(right?dy:-dy,right?dx:-dx),right,.48,.55,side)}
  }
  function drawPaintedLeg(leg){
   drawPaintedShoe(leg);
-  const hipTop=vadd(leg.hip3,[0,5,0]);
-  const knee3=pose.squat?vadd(leg.knee3,vmul(vsub(leg.knee3,vmul(vadd(leg.hip3,leg.ankle3),.5)),.55*clamp((80-pose.hipY)/30,0,1))):leg.knee3,end3=pose.squat&&leg.heelRaise>0?vadd(leg.ankle3,[0,-.75*leg.heelRaise,0]):leg.ankle3;
-  const r=buildLimbRibbon(hipTop,knee3,end3,s=>mix(11.8,9.8,Math.pow(s,3)),leg.side>0,0,10);
-  RIG.mesh('leg',r.verts,r.uvs,r.idx,1);
+  const knee3=pose.squat?vadd(leg.knee3,vmul(vsub(leg.knee3,vmul(vadd(leg.hip3,leg.ankle3),.5)),.55*clamp((80-pose.hipY)/30,0,1))):leg.knee3,r=buildLimbRibbon(vadd(leg.hip3,[0,5,0]),knee3,vadd(leg.ankle3,[0,-.075*Math.max(0,leg.tilt),0]),s=>mix(11.8,9.8,Math.pow(s,3))*mix(.72,1,ramp(s,0,.3)),leg.side>0);
+  mesh('leg',r.verts,r.uvs,r.idx);
+ }
+ /** Deep down, a knee that is nearer than the hip pushes up in front of the skirt from under the hem. */
+ function drawKnee(leg){
+  drawPaintedShoe(leg);
+  const shin=vnorm(vsub(leg.knee3,leg.ankle3)),thigh=vnorm(vsub(leg.hip3,leg.knee3)),full=vadd(leg.knee3,vadd(vmul(shin,10),vmul(thigh,2))),wide=vadd(leg.knee3,vadd(vmul(shin,-3),vmul(vnorm(vsub(leg.knee3,vmul(vadd(leg.hip3,leg.ankle3),.5))),6*kneeIn)));
+  const less=(sideways<.3?.2:.5)*(1-kneeIn),part=(a,b)=>vadd(vmul(a,1-less),vmul(b,less)),bulge=part(wide,leg.ankle3),top=part(part(full,wide),bulge);
+  const round=s=>(12.8-2.6*s*s)*mix(.76,1,kneeIn)*(s<.3?Math.sqrt(Math.max(.001,1-(1-s/.3)**2)):1),line=buildLimbRibbon(vadd(top,vmul(shin,.8)),bulge,leg.ankle3,s=>s<.24?round(s)*.86+.45-1.6*clamp((s-.07)/.15,0,1):0,false,36);
+  mesh('sleeve',line.verts,line.uvs.map((_,i)=>i%2?.72:.5),line.idx);
+  const r=buildLimbRibbon(top,bulge,leg.ankle3,round,leg.side>0,36,.13,1);mesh('leg',r.verts,r.uvs,r.idx);
  }
 
- // ---- Painted Gongbi Curved Hanfu Sleeve (splits cleanly on sharp elbow bends!) ----
- function drawElbowCap(p3,radW){
-  const E=proj(p3),segs=10,verts=[E[0],E[1]],uvs=[0.50,0.34],idx=[];
-  for(let i=0;i<=segs;i++){
-   const a=(i/segs)*Math.PI*2;
-   verts.push(E[0]+Math.cos(a)*radW*unit,E[1]+Math.sin(a)*radW*unit);
-   uvs.push(0.50+Math.cos(a)*0.16,0.34+Math.sin(a)*0.10);
-   if(i<segs)idx.push(0,i+1,i+2);
+ // ---- Sleeve: one piece from the shoulder around the elbow to the cuff ----
+ /** How far a point of the arm lies in front of what is next to it: 0 behind, 1 in front. Each part of the arm decides for itself, so an arm never changes sides all at once.
+  *  Once the head is drawn before the chest, it is compared on its own. */
+ const spine=[pelvis,lumbar,midBack,chest,neckBase,vadd(headCenter,[0,5,0])].map(p=>[...p,depth(p)]),headDepth=depth(headCenter),before=pose.squat?ramp(pose.headPitch,31,41)*(frontal?1:0):ramp(headDepth-depth(chest),10.5,12.8);
+ function inFront(p,s,of){
+  const z=depth(p);if(of==='head')return ramp(z-headDepth,1,7);
+  let sum=0,all=0,trunk=0,some=0;
+  for(let i=0;i<5;i++){
+   const a=spine[i],b=spine[i+1],dx=b[0]-a[0],dy=b[1]-a[1],dz=b[2]-a[2],q=clamp(((p[0]-a[0])*dx+(p[1]-a[1])*dy+(p[2]-a[2])*dz)/(dx*dx+dy*dy+dz*dz),0,1),x=p[0]-a[0]-dx*q,y=p[1]-a[1]-dy*q,t=p[2]-a[2]-dz*q,w=1/(x*x+y*y+t*t+9)**2;
+   sum+=w*mix(a[3],b[3],q);all+=w;if(i===3){trunk=sum;some=all}
   }
-  RIG.mesh('sleeve',verts,uvs,idx,1);
+  const more=z+3*clamp(1-s/.35,0,1);return mix(ramp(more-sum/all,-6,-2),ramp(more-trunk/some,-6,-2),before);
  }
- function drawPaintedSleeve(arm){
-  const shIn=vadd(arm.sh3,vmul(arm.uW,mix(-5.5,.5,bent)));
-  const wrOut=vadd(arm.wr3,vmul(arm.fW,0.4));
-  const S0=proj(shIn),E0=proj(arm.el3),W0=proj(wrOut);
-  const flipU=(W0[0]-S0[0])<0;
-  const ux=E0[0]-S0[0],uy=E0[1]-S0[1],ul=Math.hypot(ux,uy)||1;
-  const fx=W0[0]-E0[0],fy=W0[1]-E0[1],fl=Math.hypot(fx,fy)||1;
-  const bendDot=(ux*fx+uy*fy)/(ul*fl);
-  if(pose.squat){
-   const a=vsub(shIn,arm.el3),b=vsub(wrOut,arm.el3),from=vadd(arm.el3,vmul(vnorm(a),Math.min(10,vlen(a)*.45))),to=vadd(arm.el3,vmul(vnorm(b),Math.min(10,vlen(b)*.45))),way=[];
-   for(let i=0;i<8;i++)way.push(vadd(shIn,vmul(vsub(from,shIn),i/8)));
-   for(let i=0;i<=20;i++){const q=i/20,p=1-q;way.push(vadd(vadd(vmul(from,p*p),vmul(arm.el3,2*p*q)),vmul(to,q*q)))}
-   // A forearm that points at the viewer: the cuff hangs down from the wrist, and the hand comes out above it.
-   const fall=clamp((vdot(arm.fW,[-S(view),0,C(view)])-.02)/.4,0,1)*clamp((.75-arm.fW[1])/.3,0,1),cuff=vadd(wrOut,vmul(arm.fW,-Math.min(13.6,vlen(b)*.5))),low=vadd(wrOut,[0,-12*fall,0]);
-   for(let i=1;i<=5;i++)way.push(vadd(to,vmul(vsub(cuff,to),i/5)));
-   for(let i=1;i<=10;i++){const q=i/10,p=1-q;way.push(vadd(vadd(vmul(cuff,p*p),vmul(vadd(vmul(cuff,.5*(1-fall)),vmul(wrOut,.5*(1+fall))),2*p*q)),vmul(low,q*q)))}
-   const far=[0];way.forEach((p,i)=>{if(i)far.push(far[i-1]+vlen(vsub(p,way[i-1])))});
-   const at=far.map(f=>f/far.at(-1)),r=bentCloth(way,at.map(s=>(6.6+4.2*Math.pow(s,1.5))*(1-.34*fall*clamp((s-.7)/.1,0,1))),at,Math.abs(S(view))>.8?S(view)<0:arm.side<0,2,Math.sign(ux*fy-uy*fx),sleeveEdge);
-   // The dark band lies over the wrist, unless the hand points back across it and would be hidden, as in the lotus.
-   const w0=proj(arm.wr3),h0=proj(vadd(arm.wr3,vmul(arm.hdW,10))),c0=proj(cuff),hx=h0[0]-w0[0],hy=h0[1]-w0[1],away=(hx*(c0[0]-w0[0])+hy*(c0[1]-w0[1]))/(Math.hypot(hx,hy)||1);
-   arm.band=away<-1.5*unit?[r.verts,r.uvs,r.idx.filter((_,i)=>r.at[i]>.64&&r.at[i+1]<.8).flat()]:null;
-   if(depth(arm.wr3)<depth(arm.sh3))r.idx.reverse();
-   RIG.mesh('sleeve',r.verts,r.uvs,r.idx.flat(),1);
-   return;
+ /** One layer of an arm: how far it shows each part of the sleeve and the hand, and whether it shows anything at all. */
+ function layerOf(arm,of){const c=sleeveOf(arm),sleeve=c.way.map((p,i)=>inFront(p,c.at[i],of)),hand=inFront(vadd(arm.wr3,vmul(arm.hdW,8)),1,of);return {sleeve,hand,full:hand>=1&&sleeve.every(v=>v>=1),none:hand<=0&&sleeve.every(v=>v<=0)}}
+ /** What all layers of a sleeve have in common. */
+ function sleeveOf(arm){
+  if(arm.sleeve)return arm.sleeve;
+  const shIn=vadd(arm.sh3,vmul(arm.uW,mix(-5.5,.5,bent))),wrOut=vadd(arm.wr3,vmul(arm.fW,.4)),S0=proj(shIn),E0=proj(arm.el3),W0=proj(wrOut),way=[];
+  const a=vsub(shIn,arm.el3),b=vsub(wrOut,arm.el3),from=vadd(arm.el3,vmul(vnorm(a),Math.min(10,vlen(a)*.45))),to=vadd(arm.el3,vmul(vnorm(b),Math.min(10,vlen(b)*.45)));
+  for(let i=0;i<6;i++)way.push(vadd(shIn,vmul(vsub(from,shIn),i/6)));
+  for(let i=0;i<=14;i++){const q=i/14,p=1-q;way.push(vadd(vadd(vmul(from,p*p),vmul(arm.el3,2*p*q)),vmul(to,q*q)))}
+  // In 龙登 the cuff hangs down from the wrist of a forearm that points at the viewer, and the hand comes out above it.
+  const ahead=vdot(arm.fW,eye),fall=pose.squat?clamp((ahead-.02)/.4,0,1)*clamp((.75-arm.fW[1])/.3,0,1):0,cuff=vadd(wrOut,vmul(arm.fW,-Math.min(13.6,vlen(b)*.5))),low=vadd(wrOut,[0,-12*fall,0]),end=pose.squat?10:5;
+  for(let i=1;i<=4;i++)way.push(vadd(to,vmul(vsub(cuff,to),i/4)));
+  for(let i=1;i<=end;i++){const q=i/end,p=1-q;way.push(vadd(vadd(vmul(cuff,p*p),vmul(vadd(vmul(cuff,.5*(1-fall)),vmul(wrOut,.5*(1+fall))),2*p*q)),vmul(low,q*q)))}
+  const far=[0];way.forEach((p,i)=>{if(i)far.push(far[i-1]+vlen(vsub(p,way[i-1])))});
+  const last=way.length-1,at=far.map(f=>f/far[last]),sense=Math.sign((E0[0]-S0[0])*(W0[1]-E0[1])-(E0[1]-S0[1])*(W0[0]-E0[0])),towards=depth(arm.wr3)>=depth(arm.sh3);
+  const wide=s=>(6.6+4.2*Math.pow(s,1.5))*(1-.34*fall*clamp((s-.7)/.1,0,1)),mirror=(sideways>.8?S(view)<0:arm.side<0)?-1:1,tubes=[],seen=way.map(()=>1);
+  if(!pose.squat){
+   // A sleeve is round at the shoulder and hangs flat from the wrist. Where it points at the viewer only its sections are seen, and the painted cloth fades away over them.
+   const along=way.map((_,i)=>vnorm(vsub(way[Math.min(last,i+1)],way[Math.max(0,i-1)]))),point=along.map(D=>Math.abs(vdot(D,eye))),near=way.map((_,i)=>i).filter(i=>{for(let k=-3;k<4;k++)if(point[i+k]>.76)return true;return false}).map(i=>[i,depth(way[i])]).sort((a,b)=>a[1]-b[1]).map(a=>a[0]);
+   const sections=(list,line,opening)=>{
+    const verts=[],uvs=[],idx=[],on=[];
+    for(const i of list){
+     const s=at[i],D=along[i],level=Math.sqrt(Math.max(0,1-D[1]*D[1])),tall=level<.05?[C(view),0,S(view)]:vnorm([-D[0]*D[1],1-D[1]*D[1],-D[2]*D[1]]),broad=vcross(D,tall),w=wide(s),pointing=ramp(point[i],.84,.97);
+     const o=proj(vadd(way[i],vmul(tall,-.42*w*ramp(s,.45,.95)*pointing*level))),size=(w*(s<.14?Math.sqrt(1-(1-s/.14)**2):1)-(line?.05:.6))*unit*o[3],flat=size*mix(.88,.4*pointing,ramp(s,.6,.92)),n=verts.length/2;
+     const ax=(broad[0]*C(view)+broad[2]*S(view))*flat,ay=-broad[1]*flat,bx=(tall[0]*C(view)+tall[2]*S(view))*size,by=-tall[1]*size;
+     // The opening shows the stripes of the lining, every other section one colour of the sleeve.
+     const v=line?.745:opening?.885:clamp(s,.03,.965),high=opening&&!line?-.075:0;
+     verts.push(o[0],o[1]);uvs.push(.5,v);for(let k=0;k<=16;k++){const c2=ROUND[k][0],s2=ROUND[k][1];verts.push(o[0]+ax*c2+bx*s2,o[1]+ay*c2+by*s2);uvs.push(line?.5:.5+.22*c2,v+high*s2);if(k<16)idx.push(n,n+k+1,n+k+2)}for(let k=0;k<18;k++)on.push(i);
+    }
+    tubes.push({verts,uvs,idx,on});
+   };
+   if(near.length){sections(near,true);sections(near,false);if(vdot(along[last],eye)>0&&near.includes(last)){sections([last],true,true);sections([last],false,true)}}
+   point.forEach((p,i)=>{seen[i]=1-ramp(p,.86,.97)});
   }
-  if(bendDot>0.25){
-   const midSW=vmul(vadd(shIn,wrOut),0.5);
-   const elMid=vadd(arm.el3,vmul(vsub(arm.el3,midSW),0.35));
-   const r=buildLimbRibbon(shIn,elMid,wrOut,s=>9.8+2.3*Math.pow(s,1.3),flipU,2.4,12,0,1);
-   RIG.mesh('sleeve',r.verts,r.uvs,r.idx,1);
-  }else{
-   const upperEnd=vadd(arm.el3,vmul(arm.uW,3.8));
-   const upperMid=vmul(vadd(shIn,upperEnd),0.5);
-   const foreStart=vadd(arm.el3,vmul(arm.fW,-4.5));
-   const foreMid=vmul(vadd(foreStart,wrOut),0.5);
-   const uSeg=buildLimbRibbon(shIn,upperMid,upperEnd,s=>mix(9.8,10.4,s),flipU,0,6,0,0.54);
-   const fSeg=buildLimbRibbon(foreStart,foreMid,wrOut,s=>mix(10.2,12.1,Math.pow(s,1.2)),flipU,1.5,6,0.44,1);
-   if(depth(arm.wr3)>=depth(arm.sh3)){
-    RIG.mesh('sleeve',uSeg.verts,uSeg.uvs,uSeg.idx,1);
-    drawElbowCap(arm.el3,9.6);
-    RIG.mesh('sleeve',fSeg.verts,fSeg.uvs,fSeg.idx,1);
-   }else{
-    RIG.mesh('sleeve',fSeg.verts,fSeg.uvs,fSeg.idx,1);
-    drawElbowCap(arm.el3,9.6);
-    RIG.mesh('sleeve',uSeg.verts,uSeg.uvs,uSeg.idx,1);
-   }
-  }
+  // Where the hanging cuff folds straight back over the forearm, the fold is narrow. So it can change its side without a leap.
+  const fx=W0[0]-E0[0],fy=W0[1]-E0[1],folded=pose.squat?ramp(180-Math.acos(clamp(fy/(Math.hypot(fx,fy)||1),-1,1))/rad,0,30):1;
+  const cloth=bentCloth(way,at.map((s,i)=>{const w=wide(s)*mix(.5,1,seen[i])*(i>last-end&&i<last-end/3?mix(1,mix(.25,1,folded),fall):1);return [w,w]}),at,{hang:2,sense}),uvs=painted(cloth,s=>{const [a,b]=sleeveEdge(s);return q=>mix(a,b,.5+.5*mirror*q)});
+  // The dark band lies over the wrist, unless the hand points back across it and would be hidden, as in the lotus.
+  const w0=proj(arm.wr3),h0=proj(vadd(arm.wr3,vmul(arm.hdW,10))),c0=proj(cuff),hx=h0[0]-w0[0],hy=h0[1]-w0[1],away=(hx*(c0[0]-w0[0])+hy*(c0[1]-w0[1]))/(Math.hypot(hx,hy)||1)/unit,band=[cloth.verts,uvs,cloth.idx.filter((_,i)=>cloth.at[i]>.64&&cloth.at[i+1]<.8).flat(),ramp(-away,.5,2.5)];
+  if(!towards)cloth.idx.reverse();
+  return arm.sleeve={way,at,tubes,seen,verts:cloth.verts,uvs,idx:cloth.idx.flat(),on:cloth.on,band};
+ }
+ /** front says for each point of the way how far this layer shows it, or nothing for all of it. */
+ function drawPaintedSleeve(arm,front){
+  const c=sleeveOf(arm),shown=front||c.way.map(()=>1);
+  for(const t of c.tubes)mesh('sleeve',t.verts,t.uvs,t.idx,1,t.on.map(i=>shown[i]));
+  const rows=c.on.map(x=>{const i=Math.min(Math.floor(x),shown.length-2),q=x-i;return mix(shown[i]*c.seen[i],shown[i+1]*c.seen[i+1],q)});
+  mesh('sleeve',c.verts,c.uvs,c.idx,1,rows.flatMap(r=>[r,r,r,r,r,r,r,r,r]));
  }
 
- // ---- Painted Gongbi 3D-Oriented Hand Sprite (exact wrist crease anchor, emerges from inside cuff!) ----
- function drawFlatHand(arm,clipWrist){
-  const A=arm.hdW,N=arm.hnW,F=arm.fW,T=arm.side>0?vcross(N,A):vcross(A,N),eye=[-S(view),0,C(view)],o=proj(arm.wr3),PX=.105;
-  const seen=d=>{const p=proj(vadd(arm.wr3,d));return [p[0]-o[0],p[1]-o[1]]},face=vdot(N,eye),flat=132*Math.abs(face),end=42*Math.abs(vdot(A,eye)),side=78*Math.abs(vdot(T,eye));
-  const card=(key,X,pinch,alpha)=>{
-   const size=RIG.size(key),pivot=HAND_PIVOT[key],over=vdot(X,F),X2=vnorm(vsub(X,vmul(F,over))),thick=seen(vmul(vnorm(N),2.6*clamp(2*(end-flat)/(end+flat)+.5,0,1)*Math.sign(X===N?0:face||1)));
-   const rows=[[0,pinch],[.24,mix(pinch,1,.35)],[.46,1],[pivot.v-.07,1],[pivot.v+.05,1]];if(!clipWrist)rows.push([1,1]);
+ // ---- Hand: a flat card in space, palm or back or edge, bent at the wrist and foreshortened as the eye would see it ----
+ function drawPaintedHand(arm,clipWrist){
+  // A hand that points straight at the viewer would only be a dot. It is seen a little from above, as a painter would show it.
+  const exact=!!pose.squat,from=exact?0:24*ramp(Math.abs(vdot(arm.hdW,eye)),.9,1),aside3=[C(view),0,S(view)],look=v=>{const y=v[1],z=vdot(v,eye);return vadd(vadd(vmul(aside3,vdot(v,aside3)),[0,y*C(from)-z*S(from),0]),vmul(eye,z*C(from)+y*S(from)))};
+  const A=look(arm.hdW),N=look(arm.hnW),F=arm.fW,T=arm.side>0?vcross(N,A):vcross(A,N),wrist=vadd(arm.wr3,vmul(F,arm.out)),o=proj(wrist),PX=exact?.105:.116;
+  const seen=d=>{const p=proj(vadd(wrist,d));return [p[0]-o[0],p[1]-o[1]]},face=vdot(N,eye),point=vdot(A,eye),edge=vdot(T,eye),seenLong=Math.sqrt(Math.max(1e-6,1-point*point)),longer=exact?1:(1-Math.pow(1-seenLong,2.2))/seenLong;
+  const flat=132*Math.abs(face),end=42*Math.abs(point),side=78*Math.abs(edge);
+  // The direction across the hand: as seen, but never narrower than a painter would draw it.
+  const broader=(X,towards,key)=>{if(exact)return d=>seen(vmul(X,d));const q=seen(X),l=seen(A),ll=Math.hypot(l[0],l[1])||1,ax=l[0]/ll,ay=l[1]/ll,along=q[0]*ax+q[1]*ay,off=-q[0]*ay+q[1]*ax,shown=clamp(Math.abs(towards)/seenLong,0,1),want=Math.sign(off||1)*unit*(key==='sh_side_edge'?.7+.3*shown:.34+.66*Math.pow(shown,.7)),shear=along*.35;return d=>[(ax*shear-ay*want)*d,(ay*shear+ax*want)*d]};
+  const card=(key,X,pinch,alpha,towards)=>{
+   const size=RIG.size(key),pivot=HAND_PIVOT[key],wide=broader(X,towards,key);
+   const f=seen(F),fl=Math.hypot(f[0],f[1])||1,w1=wide(1),turn=(w1[0]*-f[1]+w1[1]*f[0])/fl<0?-1:1,wl=Math.hypot(w1[0],w1[1]),bendy=ramp(fl/unit,.2,.5),flatAcross=vnorm(vsub(X,vmul(F,vdot(X,F)))),thick=exact?seen(vmul(N,2.6*clamp(2*(end-flat)/(end+flat)+.5,0,1)*(key==='sh_side_edge'?0:Math.sign(face||1)))):[0,0],under=exact?d=>seen(vmul(flatAcross,d)):d=>[mix(w1[0],-f[1]/fl*turn*wl,bendy)*d,mix(w1[1],f[0]/fl*turn*wl,bendy)*d];
+   const rows=[[0,pinch],[.24,mix(pinch,1,.35)],[.46,1],[pivot.v-.07,1],[pivot.v+.05+arm.out/size.h/PX,1]];if(clipWrist==='fingers')rows.pop();else if(!clipWrist)rows.push([1,1]);
    const verts=[],uvs=[],idx=[];
-   rows.forEach(([v,wide],n)=>{
-    const along=(pivot.v-v)*size.h*PX,at=seen(vmul(along>0?A:F,along)),lift=along>0?along/(pivot.v*size.h*PX)*2-1:-1,mid=.5;
-    for(const u of [0,1]){const reach=((u-mid)*wide+(mid-pivot.u))*size.w*PX,w=seen(vmul(along>0?X:X2,reach));verts.push(o[0]+at[0]+w[0]+thick[0]*lift,o[1]+at[1]+w[1]+thick[1]*lift);uvs.push(u,v)}
+   rows.forEach(([v,slim],n)=>{
+    const along=(pivot.v-v)*size.h*PX,at=along>0?seen(vmul(A,along*longer)):seen(vmul(F,along)),lift=along>0?along/(pivot.v*size.h*PX)*2-1:-1;
+    for(const u of [0,1]){const reach=((u-.5)*slim+(.5-pivot.u))*size.w*PX,q=(along>0?wide:under)(reach);verts.push(o[0]+at[0]+q[0]+thick[0]*lift,o[1]+at[1]+q[1]+thick[1]*lift);uvs.push(u,v)}
     if(n<rows.length-1){const q=n*2;idx.push(q,q+1,q+2,q+1,q+3,q+2)}
    });
-   RIG.mesh(key,verts,uvs,idx,alpha);
+   mesh(key,verts,uvs,idx,alpha);
   };
-  const most=Math.max(flat,end),edge=clamp(3*(side-most)/(side+most)+.5,0,1),open=arm.hs==='cup'?1:.7;
-  if(edge<1){const palm=face>0,key=palm?(arm.hs==='cup'?'sh_cup_palm':'sh_palm_open'):'sh_back_open';card(key,palm?vmul(T,-1):T,open,clamp(2-edge*2,0,1))}
-  if(edge>0)card('sh_side_edge',vmul(N,-1),1,clamp(edge*2,0,1));
- }
- function drawPaintedHand(arm,clipWrist=false){
-  if(pose.squat)return drawFlatHand(arm,clipWrist);
-  const W0=proj(vadd(arm.wr3,vmul(arm.fW,0.2)));
-  const E0=proj(arm.el3);
-  const H1=proj(vadd(arm.wr3,vmul(arm.hdW,16)));
-  const hdX=H1[0]-W0[0],hdY=H1[1]-W0[1];
-  const faX=W0[0]-E0[0],faY=W0[1]-E0[1];
-  const palmFacing=-arm.hnW[0]*S(view)+arm.hnW[2]*C(view);
-  const absP=Math.abs(palmFacing);
-  const palmTip=proj(vadd(arm.wr3,vmul(arm.hnW,10)));
-  const pnX=palmTip[0]-W0[0],pnY=palmTip[1]-W0[1];
-  const cross2=(faX*pnY-faY*pnX);
-  const isPalm=palmFacing>0;
-
-  let key='sh_palm_open',flip=false,rot=0,dw=16*unit,dh=16*unit;
-  const hAng=Math.atan2(hdX,-hdY);
-  const fAng=Math.atan2(faX,-faY);
-
-  if(arm.hs==='hook'){
-   key=palmFacing<-0.3?'sh_hook_back':'sh_hook_side';
-   const sp=RIG.size(key),hm=HAND_PIVOT[key];
-   dh=17.5*unit*(hm.nh/hm.oh);dw=dh*(sp.w/sp.h);
-   flip=cross2>0;
-   rot=fAng;
-  }else if(arm.hs==='seated'){
-   if(absP<0.58){
-    key='sh_seated_side';
-    const sp=RIG.size(key);
-    dw=18.5*unit;dh=dw*(sp.h/sp.w);
-    const bendCross=faX*hdY-faY*hdX;
-    flip=bendCross>0;
-    rot=fAng;
-   }else{
-    key=isPalm?'sh_seated_palm':'sh_back_open';
-    const sp=RIG.size(key),hm=HAND_PIVOT[key];
-    dh=17.5*unit*(hm.nh/hm.oh);dw=dh*(sp.w/sp.h);
-    flip=arm.side<0;
-    rot=hAng;
+  const most=Math.max(flat,end),[broad,thin]=takingTurns(exact?clamp(3*(side-most)/(side+most)+.5,0,1):ramp(Math.atan2(Math.abs(edge),Math.abs(face))/rad,...HAND_TURN)),[open,hook]=takingTurns(arm.hook),pinch=mix(.72,1,arm.cup);
+  if(broad&&open){if(face>0){const [plain,cup]=takingTurns(arm.cup);card('sh_palm_open',vmul(T,-1),pinch,broad*open*plain,face);card('sh_cup_palm',vmul(T,-1),pinch,broad*open*cup,face)}else card('sh_back_open',T,pinch,broad*open,face)}
+  if(thin&&open)card('sh_side_edge',vmul(N,-1),1,thin*open,edge);
+  if(hook){
+   // 勾手: the fingers gathered, hanging from the bent wrist.
+   // It always droops a little, so it has one clear direction.
+   const turn=ramp(-face,.2,.4),F2=look(F),f=seen(F2),fl=Math.hypot(f[0],f[1])||1,fx=f[0]/fl,fy=f[1]/fl,bend=seen(vnorm(vadd(vnorm(vsub(N,vmul(F2,vdot(N,F2)))),[0,-.8,0]))),across=(fx*bend[1]-fy*bend[0])/unit,wide=across*1.6/(1+.6*Math.abs(across)),long=1-Math.pow(1-clamp(fl/unit,0,1),2.2);
+   for(const [key,alpha] of [['sh_hook_side',1-turn],['sh_hook_back',turn]]){
+    const size=RIG.size(key),pivot=HAND_PIVOT[key],k=17.5*(pivot.nh/pivot.oh)/size.h*unit,low=clipWrist?pivot.v+.08:1,verts=[],uvs=[];
+    for(const v of [0,pivot.v,low])for(const u of [0,1]){const x=(pivot.u-u)*size.w*k*wide,y=(pivot.v-v)*size.h*k*long;verts.push(o[0]-fy*x+fx*y,o[1]+fx*x+fy*y);uvs.push(u,v)}
+    mesh(key,verts,uvs,[0,1,2,1,3,2,2,3,4,3,5,4],hook*alpha);
    }
-  }else if(arm.hs==='cup'){
-   key=palmFacing<-0.22?'sh_back_open':'sh_cup_palm';
-   const sp=RIG.size(key),hm=HAND_PIVOT[key];
-   dh=17.2*unit*(hm.nh/hm.oh);dw=dh*(sp.w/sp.h);
-   flip=arm.side<0;
-   rot=hAng;
-  }else if(arm.hs==='vert'){
-   if(absP<0.42){key='sh_side_edge';flip=pnX>0}
-   else{key=isPalm?'sh_palm_open':'sh_back_open';flip=arm.side<0}
-   const sp=RIG.size(key),hm=HAND_PIVOT[key];
-   dh=17.2*unit*(hm.nh/hm.oh);dw=dh*(sp.w/sp.h);
-   rot=hAng;
-  }else{
-   if(absP<0.30){key='sh_side_edge';flip=pnX>0}
-   else{key=isPalm?'sh_palm_open':'sh_back_open';flip=arm.side<0}
-   const sp=RIG.size(key),hm=HAND_PIVOT[key];
-   dh=16.8*unit*(hm.nh/hm.oh);dw=dh*(sp.w/sp.h);
-   rot=hAng;
   }
-  const hm=HAND_PIVOT[key];
-  const px=flip?(1-hm.u):hm.u;
-  const py=hm.v;
-  const vMax=clipWrist?Math.min(1,hm.v+0.08):1;
-  RIG.sprite(key,W0[0],W0[1],dw,dh,rot,flip,px,py,1,vMax);
+ }
+ /** Sleeve and hand. Pointing towards the viewer, the hand lies over the cuff, otherwise it comes out from under it. */
+ function drawArm(arm,front){
+  const over=pose.squat?ramp(vdot(arm.fW,eye),.02,.2):ramp(vdot(arm.fW,eye),.3,.6);
+  const all=ink,hand=front?front.hand:1;
+  if(over<1){ink=all*hand;drawPaintedHand(arm,!!front);ink=all}
+  drawPaintedSleeve(arm,front?.sleeve);
+  if(over){ink=all*over*hand;drawPaintedHand(arm,!pose.squat);if(pose.squat)mesh('sleeve',...sleeveOf(arm).band);ink=all}
  }
 
- // ---- Painted Gongbi Curved Torso Mesh (authentic shoulders & collar rim height, ZERO ghosting!) ----
- const skirtBasis=mkBasis(clamp(pose.bend*0.32,-16,44),pose.yaw,pose.roll*0.35);
- const bodyAng=view+pose.yaw+pose.twist*0.5;
- const bodyFront=C(bodyAng),bodySideDir=S(bodyAng);
- const bodyUseSide=Math.abs(bodyFront)<0.42;
+ // ---- Robe ----
+ const robe=[[0,vadd(neckBase,bApply(b3,[0,1.2,0])),.85*(1-.42*slim),b3],[.15,vadd(chest,bApply(b3,[0,4.2,0])),.88*(1-.16*slim),b3],[.32,midBack,.94,b2],[.48,lumbar,.97,b1],[.62,vadd(pelvis,bApply(b0,[0,2,0])),1-(frontal?0:.17*deep),b0],[.78,hem(16),1.02*(1-.1*deep),b0],[.93,hem(31),1.04*(1-.42*deep),b0],[1,hem(38),1.05*(1-.46*deep),b0]];
+ const way=[],wide=[],at=[],axes=[];
+ for(let i=0;i<7;i++)for(let k=0;k<(i===6?9:8);k++){
+  const q=k/8,pick=n=>robe[clamp(n,0,7)],[a,b,c,d]=[pick(i-1)[1],pick(i)[1],pick(i+1)[1],pick(i+2)[1]],[from,to]=[pick(i)[3],pick(i+1)[3]];
+  way.push(b.map((v,n)=>.5*(2*v+(c[n]-a[n])*q+(2*a[n]-5*v+4*c[n]-d[n])*q*q+(3*v-a[n]-3*c[n]+d[n])*q*q*q)));wide.push(mix(pick(i)[2],pick(i+1)[2],q));at.push(mix(pick(i)[0],pick(i+1)[0],q));
+  axes.push({r:vnlerp(from.r,to.r,q),u:vnlerp(from.u,to.u,q),f:vnlerp(from.f,to.f,q)});
+ }
+ /** Seen along its axis a bent trunk is round. These sections close it behind the painted cloth. Upright they are hidden. */
+ function drawTrunk(){
+  const parts=[];
+  at.forEach((s,i)=>{if(s>.52)return;const [f0,f1]=rowAt(ROBES[0][4],s),[e0,e1]=rowAt(ROBES[1][4],s),slope=s<.13?mix(.34,1,ramp(s,.02,.13)):1,w=wide[i]*slope;parts.push([way[i],axes[i],29.5*(f1-f0)*w-1.5,21.2*(1-2*e0)*w-1.5,21.2*(2*e1-1)*w-1.5])});
+  if(parts.every(p=>Math.abs(vdot(p[1].u,eye))<.12))return;
+  for(const [more,u,v,wd] of [[.8,.5,.745,0],[0,.5,.34,.12]]){
+   const verts=[],uvs=[],idx=[];
+   for(const [p0,b,x,front,back] of parts){const o=proj(p0),n=verts.length/2;verts.push(o[0],o[1]);uvs.push(u,v);for(let i=0;i<=26;i++){const t=i/13*Math.PI,z=Math.sin(t),p=proj(vadd(p0,vadd(vmul(b.r,Math.cos(t)*(x+more)),vmul(b.f,z*((z>0?front:back)+more)))));verts.push(p[0],p[1]);uvs.push(u+Math.cos(t)*wd,v+z*wd);if(i<26)idx.push(n,n+i+1,n+i+2)}}
+   mesh('sleeve',verts,uvs,idx);
+  }
+ }
  function drawPaintedTorso(){
-  const texKey=bodyUseSide?'torso_side':(bodyFront>=0?'torso_front':'torso_back');
-  const flipU=bodyUseSide?(bodySideDir>0):false;
-  const sp=RIG.size(texKey);
-  const totalH=98;
-  const baseHalfW=(totalH*(sp.w/sp.h))*0.52;
-  const stDefs=[
-   {s:0.00,p:vadd(neckBase,bApply(b3,[0,1.2,0])),b:b3,w:baseHalfW*0.85*(1-.42*slim)},
-   {s:0.15,p:vadd(chest,bApply(b3,[0,4.2,0])),b:b3,w:baseHalfW*0.88*(1-.16*slim)},
-   {s:0.32,p:midBack,b:b2,w:baseHalfW*0.94},
-   {s:0.48,p:lumbar,b:b1,w:baseHalfW*0.97},
-   {s:0.62,p:vadd(pelvis,bApply(b0,[0,2,0])),b:b0,w:baseHalfW*(1-(frontal?0:.17*deep))},
-   {s:0.78,p:hem(16),b:skirtBasis,w:baseHalfW*1.02*(1-.1*deep)},
-   {s:0.93,p:hem(31),b:skirtBasis,w:baseHalfW*1.04*(1-.42*deep)},
-   {s:1.00,p:hem(38),b:skirtBasis,w:baseHalfW*1.05*(1-.46*deep)}
-  ];
-  if(low&&Math.abs(S(view))>.3){
-   const way=[],wide=[],at=[],pick=i=>stDefs[clamp(i,0,stDefs.length-1)];
-   for(let i=0;i<stDefs.length-1;i++)for(let k=0;k<(i===stDefs.length-2?9:8);k++){
-    const q=k/8,[a,b,c,d]=[pick(i-1).p,pick(i).p,pick(i+1).p,pick(i+2).p];
-    way.push(b.map((v,n)=>.5*(2*v+(c[n]-a[n])*q+(2*a[n]-5*v+4*c[n]-d[n])*q*q+(3*v-a[n]-3*c[n]+d[n])*q*q*q)));wide.push(mix(pick(i).w,pick(i+1).w,q));at.push(mix(pick(i).s,pick(i+1).s,q));
-   }
-   const head=proj(way[0]),next=proj(way[1]),down=next[1]>=head[1],r=bentCloth(way,wide,at,down?!flipU:flipU,0);
-   RIG.mesh(texKey,r.verts,r.uvs,r.idx.flat(),1);
-   return;
-  }
-  const pts=stDefs.map(st=>proj(st.p));
-  const verts=[],uvs=[],idx=[];
-  let prevNx=1,prevNy=0;
-  for(let i=0;i<stDefs.length;i++){
-   const st=stDefs[i];
-   const pPrev=pts[Math.max(0,i-1)],pNext=pts[Math.min(stDefs.length-1,i+1)];
-   let dx=pNext[0]-pPrev[0],dy=pNext[1]-pPrev[1],dl=Math.hypot(dx,dy)||1;
-   let nx=dy/dl,ny=-dx/dl;
-   if(i===0){if(nx<0){nx=-nx;ny=-ny}}
-   else if(nx*prevNx+ny*prevNy<0){nx=-nx;ny=-ny}
-   prevNx=nx;prevNy=ny;
-   const hw=st.w*unit;
-   verts.push(pts[i][0]-nx*hw,pts[i][1]-ny*hw,pts[i][0]+nx*hw,pts[i][1]+ny*hw);
-   uvs.push(flipU?1:0,st.s,flipU?0:1,st.s);
-   if(i<stDefs.length-1){const k=i*2;idx.push(k,k+1,k+2,k+1,k+3,k+2)}
-  }
-  RIG.mesh(texKey,verts,uvs,idx,1);
- }
-
- // ---- Multi-Angle Painted Gongbi Head with 5-Row Skinned Neck-to-Collar Mesh ----
- const headInFront=pose.squat?overSleeves:depth(headCenter)>depth(chest)+14;
- function drawPaintedHead(){
-  let hy=((view+pose.yaw+pose.twist+pose.headYaw)%360+540)%360-180;
-  const absH=Math.abs(hy);
-  const flipH=hy>0;
-  let k='head_front';
-  if(absH>=158)k='head_back';
-  else if(absH>=115)k='head_back3q';
-  else if(absH>=63)k='head_side';
-  else if(absH>=20)k='head_3q';
-  const flip=flipH&&k!=='head_front'&&k!=='head_back';
-  const neckU=flip?(1-HEAD_NECK_U[k]):HEAD_NECK_U[k];
-  const sp=RIG.size(k);
-  const origH=220,newH=268,origRatio=origH/newH;
-  const dh=35.5*(newH/origH)*unit,dw=dh*(sp.w/sp.h);
-  const vChin=0.79*origRatio,vRim=0.89*origRatio;
-  const tiltScreen=(pose.squat?pose.headPitch*Math.sign(S(view))*Math.pow(Math.abs(S(view)),.55):pose.lean+pose.bend*S(view+pose.yaw)*0.55+pose.headPitch*S(view+pose.yaw)*0.50)*rad;
-  const cR=Math.cos(tiltScreen),sR=Math.sin(tiltScreen);
-  const pRim3=rim3||vadd(neckBase,bApply(b3,[0,1.4,pose.neckPush*0.25]));
-  const pRim=proj(pRim3);
-  const pCollar=proj(vadd(chest,bApply(b3,[0,0.5,0])));
-  const uL=-neckU*dw,uR=(1-neckU)*dw;
-  const u0=flip?1:0,u1=flip?0:1;
-  const rotPt=(lx,ly)=>[pRim[0]+lx*cR-ly*sR,pRim[1]+lx*sR+ly*cR];
-
-  let pBot=pCollar,vBot=1.0;
-  let dx=pCollar[0]-pRim[0],dy=pCollar[1]-pRim[1],dl=Math.hypot(dx,dy);
-  let nxS=cR,nyS=sR;
-  if(headInFront||dl<1.5*unit){
-   vBot=Math.min(1,vRim+0.03);
-   pBot=rotPt(0,(vBot-vRim)*dh);
-  }else{
-   nxS=dy/dl;nyS=-dx/dl;
-   if(nxS*cR+nyS*sR<0){nxS=-nxS;nyS=-nyS}
-  }
-  const midNx=nxS*0.5+cR*0.5,midNy=nyS*0.5+sR*0.5,ml=Math.hypot(midNx,midNy)||1;
-  const rNx=midNx/ml,rNy=midNy/ml;
-  const pMid=[(pRim[0]+pBot[0])*0.5,(pRim[1]+pBot[1])*0.5];
-  const tuck=pose.squat?5*unit*clamp(pose.headPitch/40,0,1):0;
-  const r0L=rotPt(uL,tuck-vRim*dh),r0R=rotPt(uR,tuck-vRim*dh);
-  const r1L=rotPt(uL,tuck+(vChin-vRim)*dh),r1R=rotPt(uR,tuck+(vChin-vRim)*dh);
-  const r2L=[pRim[0]+rNx*uL,pRim[1]+rNy*uL],r2R=[pRim[0]+rNx*uR,pRim[1]+rNy*uR];
-  const r3L=[pMid[0]+nxS*uL,pMid[1]+nyS*uL],r3R=[pMid[0]+nxS*uR,pMid[1]+nyS*uR];
-  const r4L=[pBot[0]+nxS*uL,pBot[1]+nyS*uL],r4R=[pBot[0]+nxS*uR,pBot[1]+nyS*uR];
-  const verts=[
-   r0L[0],r0L[1],r0R[0],r0R[1],
-   r1L[0],r1L[1],r1R[0],r1R[1],
-   r2L[0],r2L[1],r2R[0],r2R[1],
-   r3L[0],r3L[1],r3R[0],r3R[1],
-   r4L[0],r4L[1],r4R[0],r4R[1]
-  ];
-  const vMid=(vRim+vBot)*0.5;
-  const uvs=[u0,0,u1,0, u0,vChin,u1,vChin, u0,vRim,u1,vRim, u0,vMid,u1,vMid, u0,vBot,u1,vBot];
-  const idx=[0,1,2,1,3,2, 2,3,4,3,5,4, 4,5,6,5,7,6, 6,7,8,7,9,8];
-  const bow=pose.squat?clamp(pose.headPitch*1.2,0,88):0,facing=clamp((Math.abs(C(view+pose.yaw))-.7)/.27,0,1),turn=bow*facing;
-  if(turn>1){
-   if(!overSleeves)RIG.mesh(k,verts.slice(4),uvs.slice(4),idx.slice(0,18),1);
-   const line=k==='head_front'?.222:.235,face=(vChin-line)*dh*Math.max(.1,C(turn)),hair=line*dh*(1+1.05*S(turn));
-   const usual=rotPt(0,tuck+(vChin*.5-vRim)*dh),seen=proj(vadd(headCenter,[0,-1.2*S(turn),0])),w=clamp(turn/24,0,1);
-   const mx=mix(usual[0],seen[0],w),my=mix(usual[1],seen[1],w),half=(face+hair)/2,bend=1+.05*S(turn);
-   const at=(lx,ly)=>[mx+lx*bend*cR-ly*sR,my+lx*bend*sR+ly*cR],end=vChin+.036,rows=[[0,-half,1],[line*.5,-half+hair*.56,1],[line,-half+hair,1],[mix(line,end,.45),-half+hair+face*.5,1],[mix(line,end,.78),-half+hair+face*.84,mix(1,.8,S(turn))],[end,half,mix(1,.34,S(turn))]];
-   const hv=[],hu=[],hi=[];
-   rows.forEach(([v,y,slim],n)=>{const a=at(uL*slim,y),b=at(uR*slim,y);hv.push(a[0],a[1],b[0],b[1]);hu.push(u0,v,u1,v);if(n<rows.length-1){const q=n*2;hi.push(q,q+1,q+2,q+1,q+3,q+2)}});
-   RIG.mesh(k,hv,hu,hi,1);
-   return;
-  }
-  RIG.mesh(k,verts,uvs,idx,1);
- }
-
- // ---- True 3D Painter's Depth Sort (hands emerge FROM INSIDE sleeve cuffs!) ----
- const backLegOrder=depth(legL.ankle3)<depth(legR.ankle3)?[legL,legR]:[legR,legL];
- const kickLegs=backLegOrder.filter(l=>l.ankleLift>18&&depth(l.ankle3)>torsoZ+6);
- const kneeLegs=kneeIn>0?backLegOrder.filter((l,k)=>depth(l.knee3)>depth(pelvis)+3&&(k===1||Math.abs(S(view))<.3)):[];
- const underLegs=backLegOrder.filter(l=>!kickLegs.includes(l)&&!(kneeIn>=1&&kneeLegs.includes(l)));
- const drawKnee=leg=>{
-  drawPaintedShoe(leg);
-  const shin=vnorm(vsub(leg.knee3,leg.ankle3)),thigh=vnorm(vsub(leg.hip3,leg.knee3));
-  const full=vadd(leg.knee3,vadd(vmul(shin,10),vmul(thigh,2))),wide=vadd(leg.knee3,vadd(vmul(shin,-3),vmul(vnorm(vsub(leg.knee3,vmul(vadd(leg.hip3,leg.ankle3),.5))),6*kneeIn)));
-  // Going down, the knee pushes up in front of the skirt from under the hem.
-  const less=(Math.abs(S(view))<.3?.2:.5)*(1-kneeIn),part=(a,b)=>vadd(vmul(a,1-less),vmul(b,less)),bulge=part(wide,leg.ankle3),top=part(part(full,wide),bulge);
-  const round=s=>(12.8-2.6*s*s)*mix(.76,1,kneeIn)*(s<.3?Math.sqrt(Math.max(.001,1-(1-s/.3)**2)):1);
-  const line=buildLimbRibbon(vadd(top,vmul(shin,.8)),bulge,leg.ankle3,s=>s<.24?round(s)*.86+.45-1.6*clamp((s-.07)/.15,0,1):0,false,0,36);
-  RIG.mesh('sleeve',line.verts,line.uvs.map((_,i)=>i%2?.72:.5),line.idx,1);
-  const r=buildLimbRibbon(top,bulge,leg.ankle3,round,leg.side>0,0,36,.13,1);
-  RIG.mesh('leg',r.verts,r.uvs,r.idx,1);
- };
- const drawArm=arm=>{
-  const towardCam=-arm.fW[0]*S(view)+arm.fW[2]*C(view);
-  if(towardCam>(pose.squat?.1:0.58)){drawPaintedSleeve(arm);drawPaintedHand(arm,!pose.squat);if(arm.band)RIG.mesh('sleeve',...arm.band,1)}
-  else{drawPaintedHand(arm,false);drawPaintedSleeve(arm)}
- };
-
- const layers=[
-  ...underLegs.map((lg,k)=>({z:-1000+k,fn:()=>drawPaintedLeg(lg)})),
-  {z:(depth(armL.el3)*0.45+depth(armL.wr3)*0.55),fn:()=>drawArm(armL)},
-  {z:(depth(armR.el3)*0.45+depth(armR.wr3)*0.55),fn:()=>drawArm(armR)},
-  {z:headInFront?torsoZ+0.5:torsoZ-0.5,fn:drawPaintedHead},
-  {z:torsoZ,fn:drawPaintedTorso},
-  ...kickLegs.map((lg,k)=>({z:torsoZ+10+k,fn:()=>drawPaintedLeg(lg)}))
- ];
- if(pose.squat){
-  const arch=pose.bend+pose.curve,ahead=armR.wr3[2]>pelvis[2]+13,bowed=arch>22,behind=bApply(b3,[0,0,-1]),up=b3.u;
-  const drawBack=alpha=>{
-   const grown=clamp((arch-10)/34,0,1),wide=mix(14,26,Math.abs(C(view)));
-   const top=vadd(neckBase,vadd(vmul(up,8*grown-6),vmul(behind,7*grown))),mid=vadd(midBack,vmul(bApply(b2,[0,0,-1]),4+12*grown)),end=frontal?vadd(pelvis,bApply(b0,[0,-2,-3*grown])):vadd(lumbar,bApply(b1,[0,-6,-4*grown]));
-   const r=buildLimbRibbon(top,mid,end,s=>wide*(frontal?mix(.86,.8,s*s)*(Math.abs(S(view))<.2&&s>.8?Math.sqrt(Math.max(0,1-((s-.8)/.2)**2)):1):mix(.86,.5,s*s)),false,0,30,0,.54);
-   RIG.mesh('sleeve',r.verts,r.uvs,r.idx,alpha);
+  const plainly=pose.squat&&sideways<=.3?ramp(low,0,.3):0,eightRows=()=>{
+   // Straight from the front the skirt folds back over the thighs. Eight plain rows show that best.
+   const pts=robe.map(r=>proj(r[1])),verts=[],uvs=[],idx=[];let px=1,py=0;
+   robe.forEach(([s,,wd],i)=>{const a=pts[Math.max(0,i-1)],b=pts[Math.min(7,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],dl=Math.hypot(dx,dy)||1;let nx=dy/dl,ny=-dx/dl;if(i?nx*px+ny*py<0:nx<0){nx=-nx;ny=-ny}px=nx;py=ny;const hw=wd*ROBES[0][3]*unit;verts.push(pts[i][0]-nx*hw,pts[i][1]-ny*hw,pts[i][0]+nx*hw,pts[i][1]+ny*hw);uvs.push(0,s,1,s);if(i<7){const k=i*2;idx.push(k,k+1,k+2,k+1,k+3,k+2)}});
+   mesh('torso_front',verts,uvs,idx,plainly);
   };
-  const arms=[armL,armR].sort((a,b)=>depth(a.wr3)-depth(b.wr3)),near=arm=>{const a=proj(arm.wr3),b=proj(headCenter);return Math.hypot(a[0]-b[0],a[1]-b[1])<34*unit};
-  layers.length=0;
-  layers.push(...underLegs.map((lg,k)=>({z:-1000+k,fn:()=>drawPaintedLeg(lg)})),{z:0,fn:drawPaintedTorso},...kneeLegs.map((lg,k)=>({z:(frontal?2:-1)+k*.1,fn:()=>drawKnee(lg)})));
-  arms.forEach((arm,k)=>layers.push({z:ahead?3+k*.1:depth(arm.wr3)>torsoZ?3+k*.1:-5+k*.1,fn:()=>drawArm(arm)}));
-  layers.push({z:overSleeves?5:headInFront?.5:-.5,fn:drawPaintedHead});
-  const cover=frontal?clamp((deep-.72)/.08,0,1)*clamp((Math.abs(S(view))-.2)/.2,0,1):0;
-  if(arch>10)layers.push({z:-10,fn:()=>drawBack(1)});
-  if(cover)layers.push({z:1,fn:()=>drawBack(cover)});
-  if(bowed){arms.filter(near).forEach((arm,k)=>layers.push({z:6+k*.1,fn:()=>drawPaintedHand(arm,true)}))}
+  if(plainly===1)return eightRows();
+  // The chest may turn and bend away from the skirt, so each of them shows the side that faces the viewer. Seen at an angle, the outline lies between those of the paintings.
+  const facing=b=>Math.atan2(Math.abs(vdot(b.r,eye)),vdot(b.f,eye))/rad,turned=b=>vdot(b.r,eye)<0,skirt=pose.squat?b0:skirtBasis;
+  const outline=(b,s)=>{
+   const angle=facing(b),of=n=>{const [u0,u1]=rowAt(ROBES[n][4],s),h=ROBES[n][3];if(n!==1)return [h*(u1-u0),h*(u1-u0)];const own=[h*(2*u1-1),h*(1-2*u0)];return turned(b)?own.reverse():own},q=angle<90?ramp(angle,34,90):ramp(angle,146,90);
+   const a=of(angle<90?0:2),c=of(1);return [0,1].map(k=>mix(a[k],c[k],q));
+  };
+  const plain=at.map((s,i)=>{const q=ramp(s,.42,.62),a=q<1?outline(b2,s):[0,0],b=q?outline(skirt,s):[0,0];return [0,1].map(k=>wide[i]*mix(a[k],b[k],q))}),sides=plain.map(p=>[...p]);
+  if(!pose.squat){
+   // A wide step pushes the skirt outwards. It lies over the thighs as far as the cloth reaches.
+   const top=proj(pelvis),end=proj(hem(38)),dl=Math.hypot(end[0]-top[0],end[1]-top[1])||1,dx=(end[0]-top[0])/dl,dy=(end[1]-top[1])/dl;
+   at.forEach((s,i)=>{
+    if(s<.58)return;const p=proj(way[i]),more=[0,0];
+    for(const leg of [legL,legR]){
+     const H=proj(leg.hip3),K=proj(leg.knee3),q=clamp(((p[0]-H[0])*dx+(p[1]-H[1])*dy)/Math.max((K[0]-H[0])*dx+(K[1]-H[1])*dy,14*unit),0,1),o=((H[0]+(K[0]-H[0])*q-p[0])*dy-(H[1]+(K[1]-H[1])*q-p[1])*dx)/unit,own=1-ramp(leg.ankleLift,4,26);
+     for(const k of [0,1]){const x=(k?-o:o)+mix(11,10,q)-plain[i][k],soft=.5*(x+Math.sqrt(x*x+5));more[k]=Math.max(more[k],own*16*(1-Math.exp(-soft/16)))}
+    }
+    for(const k of [0,1])sides[i][k]+=more[k]*ramp(s,.58,.76);
+   });
+  }
+  const cloth=bentCloth(way,sides,at,{plain});
+  const part=(from,to,basis,alpha)=>{
+   const angle=facing(basis),faces=turned(basis),k=angle<90?0:1,turns=takingTurns(ramp(angle,...ROBE_TURNS[k])),rows=cloth.idx.filter((_,i)=>cloth.at[i]>=from-1e-6&&cloth.at[i+1]<=to+1e-6).flat();
+   for(const n of [k,k+1]){
+    const a=turns[n-k]*alpha,[key,lo,hi,,table]=ROBES[n],off=clamp(angle-clamp(angle,lo,hi),-42,42)*(n===1||!faces?1:-1),mirror=n===1&&faces?-1:1;if(a<.004)continue;
+    mesh(key,cloth.verts,painted(cloth,s=>{const [u0,u1]=rowAt(table,s),deg=off*rowAt(DEPTH,s)[0];return q=>{const x=off?turning(deg,-q*mirror):clamp(-q*mirror,-1,1);return x>0?.5+(u1-.5)*x:.5+(.5-u0)*x}}),rows,a);
+   }
+  };
+  part(.5,1,skirt,1);part(0,.515,b2,ramp(Math.hypot(vdot(b2.r,eye),vdot(b2.f,eye)),.4,.54));if(plainly)eightRows();
+ }
+
+ // ---- Head and neck. Before the chest it is cut off at the collar, otherwise the neck goes down into it. ----
+ function drawPaintedHead(cut){
+  let hy=((view+pose.yaw+pose.twist+pose.headYaw)%360+540)%360-180;const angle=Math.abs(hy),mirrored=hy>0;
+  let n=0;while(n<3&&angle>HEADS[n+1][1])n++;
+  // The features pass from one painting to the next. Profile and back view are reached a little earlier, because there a half turned painting looks wrong.
+  const between=(angle-HEADS[n][1])/(HEADS[n+1][1]-HEADS[n][1]),features=n===1?mix(between,1,ramp(angle,50,74)):n===2?mix(between,1,ramp(angle,106,128)):between,turn2=ramp(angle,...HEAD_TURNS[n]),[one,two]=n===0?[1-turn2,ramp(angle,1,6)]:n===3?[1-ramp(angle,172,179),turn2]:takingTurns(turn2);
+  const tilt=(pose.squat?pose.headPitch*Math.sign(S(view))*Math.pow(sideways,.55):pose.lean+pose.bend*S(view+pose.yaw)*.55+pose.headPitch*S(view+pose.yaw)*.5)*rad,cR=Math.cos(tilt),sR=Math.sin(tilt);
+  const dh=35.5*(268/220)*unit,vChin=.79*220/268,vRim=.89*220/268,pRim=proj(rim3),pCollar=proj(vadd(chest,bApply(b3,[0,.5,0]))),tuck=pose.squat?5*unit*clamp(pose.headPitch/40,0,1):0,rotPt=(lx,ly)=>[pRim[0]+lx*cR-ly*sR,pRim[1]+lx*sR+ly*cR];
+  let dx=pCollar[0]-pRim[0],dy=pCollar[1]-pRim[1],dl=Math.hypot(dx,dy),pBot=pCollar,vBot=1,nx=cR,ny=sR;
+  if(cut){vBot=vRim+.03;pBot=rotPt(0,.03*dh)}else{const way=ramp(dl/unit,1,5);if(dl>1e-3){let ax=dy/dl,ay=-dx/dl;if(ax*cR+ay*sR<0){ax=-ax;ay=-ay}nx=mix(cR,ax,way);ny=mix(sR,ay,way);const l=Math.hypot(nx,ny)||1;nx/=l;ny/=l}}
+  const mx=(nx+cR)/2,my=(ny+sR)/2,ml=Math.hypot(mx,my)||1,mid=[(pRim[0]+pBot[0])/2,(pRim[1]+pBot[1])/2],vMid=(vRim+vBot)/2;
+  const bow=pose.squat?clamp(pose.headPitch*1.2,0,88):0,facing=clamp((Math.abs(C(view+pose.yaw))-.7)/.27,0,1),turn=bow*facing;
+  const show=(k,alpha)=>{
+   const [key,,neck]=HEADS[k],{w:wide,h:tall}=RIG.size(key),px=dh/tall,dw=wide*px,neckU=mirrored?1-neck/wide:neck/wide,cols=14,verts=[],uvs=[],idx=[];
+   // The face turns with the head, the neck stays where it is.
+   const rows=[0,12,24,35,50,65,80,92,103,118,132,143,153,164,vChin*268,184,vRim*268,vMid*268,vBot*268],rim=rows.length-3,skip=turn>1&&cut?rim+1:turn>1?rim-2:0;
+   rows.forEach((v,r)=>{for(let i=0;i<=cols;i++){
+    const own=wide*i/cols-neck,x=(mirrored?-1:1)*(r<rim?headPoint(k,n,features,own,v):own)*px;
+    const p=r<rim?rotPt(x,tuck+(v/268-vRim)*dh):r===rim?[pRim[0]+mx/ml*x,pRim[1]+my/ml*x]:r===rim+1?[mid[0]+nx*x,mid[1]+ny*x]:[pBot[0]+nx*x,pBot[1]+ny*x];
+    verts.push(p[0],p[1]);uvs.push(i/cols,v/268);if(r<rows.length-1&&r>=skip&&i<cols){const q=r*(cols+1)+i;idx.push(q,q+1,q+cols+1,q+1,q+cols+2,q+cols+1)}
+   }});
+   if(idx.length)mesh(key,verts,uvs,idx,alpha);
+   if(turn>1){
+    // Seen from the front, a bowed head shows more hair and less face, and it sinks towards the chest.
+    const uL=-neckU*dw,uR=(1-neckU)*dw,u0=mirrored?1:0,u1=1-u0,line=k===0?.222:.235,face=(vChin-line)*dh*Math.max(.1,C(turn)),hair=line*dh*(1+1.05*S(turn)),usual=rotPt(0,tuck+(vChin*.5-vRim)*dh),at3=proj(vadd(headCenter,[0,-1.2*S(turn),0])),w2=clamp(turn/24,0,1);
+    const hx=mix(usual[0],at3[0],w2),hy2=mix(usual[1],at3[1],w2),half=(face+hair)/2,wider=1+.05*S(turn),at=(lx,ly)=>[hx+lx*wider*cR-ly*sR,hy2+lx*wider*sR+ly*cR],end=vChin+.036;
+    const lines=[[0,-half,1],[line*.5,-half+hair*.56,1],[line,-half+hair,1],[mix(line,end,.45),-half+hair+face*.5,1],[mix(line,end,.78),-half+hair+face*.84,mix(1,.8,S(turn))],[end,half,mix(1,.34,S(turn))]],hv=[],hu=[],hi=[];
+    lines.forEach(([v,y,slimmer],r)=>{const a=at(uL*slimmer,y),b=at(uR*slimmer,y);hv.push(a[0],a[1],b[0],b[1]);hu.push(u0,v,u1,v);if(r<lines.length-1){const q=r*2;hi.push(q,q+1,q+2,q+1,q+3,q+2)}});
+    mesh(key,hv,hu,hi,alpha);
+   }
+  };
+  const round=cut&&!pose.squat?ramp(-vdot(b3.f,eye),-.4,-.12)*ramp(vdot(b3.u,eye),.2,.37):0;
+  if(round){
+   // Bent forward with the face lifted, the neck comes out of a round collar that faces the viewer.
+   for(const [size,key,v] of [[9.6,'sleeve',.745],[7.7,'leg',.45]]){const o=proj(rim3),verts=[o[0],o[1]],uvs=[.5,v],ring=[];for(let i=0;i<=24;i++){const t=i/12*Math.PI,p=proj(vadd(rim3,vadd(vmul(b3.r,Math.cos(t)*size),vmul(b3.f,Math.sin(t)*size))));verts.push(p[0],p[1]);uvs.push(.5+Math.cos(t)*.1,v);if(i<24)ring.push(0,i+1,i+2)}mesh(key,verts,uvs,ring,round)}
+  }
+  if(n===0){if(two)show(1,two);if(one)show(0,one)}else{if(one)show(n,one);if(two)show(n+1,two)}
+ }
+ /** The rounded back of the full squat, behind the head and seen from the front over the sleeves. */
+ const arch=pose.bend+pose.curve;
+ function drawBack(){
+  const grown=clamp((arch-10)/34,0,1),wide=mix(14,26,Math.abs(C(view))),behind=bApply(b3,[0,0,-1]),top=vadd(neckBase,vadd(vmul(b3.u,8*grown-6),vmul(behind,7*grown))),mid=vadd(midBack,vmul(bApply(b2,[0,0,-1]),4+12*grown)),end=frontal?vadd(pelvis,bApply(b0,[0,-2,-3*grown])):vadd(lumbar,bApply(b1,[0,-6,-4*grown]));
+  const r=buildLimbRibbon(top,mid,end,s=>wide*(frontal?mix(.86,.8,s*s)*(sideways<.2&&s>.8?Math.sqrt(Math.max(0,1-((s-.8)/.2)**2)):1):mix(.86,.5,s*s)),false,30,0,.54);mesh('sleeve',r.verts,r.uvs,r.idx);
+ }
+
+ // ---- From back to front. What passes another part fades over it instead of leaping. ----
+ const layers=[],add=(z,fn,alpha=1)=>{if(alpha>.004)layers.push({z,fn,alpha})};
+ const legs=depth(legL.ankle3)<depth(legR.ankle3)?[legL,legR]:[legR,legL];
+ legs.forEach((leg,k)=>{
+  const kick=ramp(leg.ankleLift,10,24)*ramp(depth(leg.ankle3)-torsoZ,2,14),knee=kneeIn>0&&depth(leg.knee3)>depth(pelvis)+3&&(k===1||sideways<.3);
+  if(kick<1&&!(knee&&kneeIn>=1))add(-1000+k,()=>drawPaintedLeg(leg));
+  add(torsoZ+40+k,()=>drawPaintedLeg(leg),kick);
+  if(knee)add(frontal?torsoZ+.2+k*.01:torsoZ-.1+k*.01,()=>drawKnee(leg),ramp(kneeIn,0,.35));
+ });
+ if(!pose.squat)add(torsoZ-1,drawTrunk);
+ add(torsoZ,drawPaintedTorso);
+ const armDepth=arm=>depth(arm.el3)*.45+depth(arm.wr3)*.55-torsoZ,rightFirst=ramp(armDepth(armR)-armDepth(armL)+3,-2.5,2.5);
+ for(const arm of [armL,armR]){
+  const z=armDepth(arm),over=pose.squat?Math.max(ramp(z,-4,4),ramp(armR.wr3[2]-pelvis[2],8,16)):1,order=(arm===armR)===rightFirst>.5?.5:0;
+  if(pose.squat){if(over<1)add(torsoZ-5+z*.01,()=>drawArm(arm));add(torsoZ+2+order,()=>drawArm(arm),over);continue}
+  const chestLayer=layerOf(arm,'trunk'),headLayer=before&&layerOf(arm,'head');
+  if(!chestLayer.full)add(torsoZ-5+z*.01,()=>drawArm(arm));
+  if(!chestLayer.none)add(torsoZ+2+order,()=>drawArm(arm,chestLayer));
+  // Arms that cross trade places gradually. At the same depth the right one stays in front.
+  if(!chestLayer.none&&!order)add(torsoZ+3,()=>drawArm(arm,chestLayer),arm===armR?rightFirst:1-rightFirst);
+  if(headLayer&&!headLayer.none)add(torsoZ+6+order,()=>drawArm(arm,headLayer));
+ }
+ // The neck always goes down into the robe. Before the chest the head is drawn once more on top.
+ if(before<1||!pose.squat)add(torsoZ-.5,()=>drawPaintedHead(false));
+ add(torsoZ+5,()=>drawPaintedHead(true),before);
+ if(pose.squat){
+  if(arch>10)add(torsoZ-10,drawBack);
+  add(torsoZ+1,drawBack,frontal?clamp((deep-.72)/.08,0,1)*clamp((sideways-.2)/.2,0,1):0);
+  // A hand in front of the bowed face stays visible.
+  for(const arm of [armL,armR]){const a=proj(arm.wr3),b=proj(headCenter);add(torsoZ+6+depth(arm.wr3)*.001,()=>drawPaintedHand(arm,'fingers'),ramp(arch,16,26)*ramp(40-Math.hypot(a[0]-b[0],a[1]-b[1])/unit,0,8))}
  }
  layers.sort((a,b)=>a.z-b.z);
- for(const L of layers)L.fn();
+ for(const layer of layers){
+  if(layer.alpha>.996){layer.fn();continue}
+  // A part that fades is first put together on its own and then shown through as a whole. Otherwise its overlapping pieces would add up.
+  RIG.end(c,w,h);RIG.begin(w,h);layer.fn();c.globalAlpha=layer.alpha;RIG.end(c,w,h);c.globalAlpha=1;RIG.begin(w,h);
+ }
  RIG.end(c,w,h);
 }
 
@@ -1378,8 +1352,8 @@ function drawStudioPlate(el,pose,title){
  };
  const leftW=Math.round(w*0.55),rightW=Math.round(w*0.43),oh=Math.round(h*0.86);
  const c1=makeOff(leftW,oh),c2=makeOff(rightW,oh);
- figure(c1,pose,views[0]);
- figure(c2,pose,views[0]===-90?0:-90);
+ figure(c1,pose,views[0],reachOf(views[0]));
+ const side=views[0]===-90?0:-90;figure(c2,pose,side,reachOf(side));
  c.drawImage(c1,0,h*0.04,leftW,oh);
  c.drawImage(c2,w*0.56,h*0.04,rightW,oh);
  // Clean captions
@@ -1569,7 +1543,40 @@ function drawHandCloseup(el,hid,mirror=false){
 
 // ---------- Player ----------
 const range=$('input'),mode=$('#mode'),fmt=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(Math.floor(n%60)).padStart(2,'0');
-function say(str){if(!voice)return;try{speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(str);u.lang='zh-CN';u.rate=.95;speechSynthesis.speak(u)}catch{}}
+// The cues are recorded: one pack of small sound files for each movement, and one for the sentences all of them share. A pack comes once the voice is switched on.
+// Where a recording is missing, the voice of the device reads the cue.
+const sound=typeof Audio==='function'?new Audio():null,packs={},clips={},recorded=typeof ASSETS!=='undefined'&&ASSETS.voice?.cues.length?ASSETS.voice:null,quiet='data:audio/wav;base64,UklGRkQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSAAAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==';
+let turn=0,cue='';
+function packOf(n){
+ if(!packs[n]){
+  const src=recorded.packs[n];
+  packs[n]=src.endsWith('.bin')?fetch(src).then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()}).then(b=>new Uint8Array(b)):Promise.resolve(Uint8Array.from(atob(src),c=>c.charCodeAt(0)));
+  packs[n].catch(()=>{delete packs[n]});
+ }
+ return packs[n];
+}
+/** The recording of a cue as an address to play and its length, or nothing. */
+async function clipOf(str){
+ const n=recorded?.cues[idx]?.[str]?idx:12,at=recorded?.cues[n]?.[str];if(!at||!sound)return null;
+ if(!clips[str]){const data=await packOf(n);clips[str]=URL.createObjectURL(new Blob([data.subarray(at[0],at[0]+at[1])],{type:'audio/mp4'}))}
+ return {url:clips[str],seconds:at[2]};
+}
+function readAloud(str){try{speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(str);u.lang='zh-CN';u.rate=.95;speechSynthesis.speak(u)}catch{}}
+function hush(){turn++;if(sound){sound.onended=null;sound.pause()}window.speechSynthesis?.cancel()}
+/** Says a cue. room is the time in seconds until the next one: a long cue in a short time, or one that had to wait, is spoken a little faster. */
+function say(str,room=9){
+ if(!voice)return;const mine=++turn,asked=performance.now();
+ clipOf(str).catch(()=>null).then(clip=>{
+  if(mine!==turn||!voice)return;
+  if(!clip){sound?.pause();return readAloud(str)}
+  const start=()=>{
+   if(mine!==turn||!voice)return;const pace=Math.max(1,Number(speed.value)),left=Math.max(.5,room-(performance.now()-asked)/1000+.3);
+   sound.onended=null;sound.src=clip.url;sound.defaultPlaybackRate=sound.playbackRate=clamp(clip.seconds/left,pace,pace*1.25);sound.play().catch(()=>{if(mine===turn)readAloud(str)});
+  };
+  // A sentence that is nearly over may end first.
+  const left=sound.paused||sound.ended?0:(sound.duration-sound.currentTime)/sound.playbackRate;if(left>.05&&left<1.2)sound.onended=start;else start();
+ });
+}
 async function lock(){try{if(run&&!wake){wake=await navigator.wakeLock.request('screen');wake.onrelease=()=>wake=null;if(!run)wake.release()}}catch{}}
 let idx=0,t=0,run=false,voice=false,views=[-34,0,-90],last='',prevTime=0,preview=true,round=1,wake,raf,zoom=0,clipRound=0,stepIndex=1,viewMode='live',curFrame=null,hzMode='auto';
 const v={pause(){},play:async()=>{},style:{}},speed=$('#speed'),part=$('#parts'),clip=52.7666667;
@@ -1700,8 +1707,9 @@ const dragonPose=(()=>{
   // Two bones of fixed length reach for the measured wrist. Close to full stretch they ease, or the elbow would snap.
   const way=vsub(wrist,shoulder),span=vlen(way),far=span>54?54+2.7*Math.tanh((span-54)/2.7):Math.max(8,span),dir=vnorm(way),a=(29.5*29.5-27.5*27.5+far*far)/(2*far),out=Math.sqrt(Math.max(0,29.5*29.5-a*a));
   const side=vnorm(vsub(elbow,vmul(dir,vdot(elbow,dir)))),el=vadd(vmul(dir,a),vmul(side,out));
-  const hs=shapes.filter(k=>k[0]<=t).at(-1)[1];
-  pose.ra={u:vnorm(el),f:vnorm(vsub(vmul(dir,far),el)),hd:aim,hn:orthoPalm(aim,palm),hs,space:'world'};
+  // The hand opens and closes within half a second.
+  const now=shapes.filter(k=>k[0]<=t).at(-1),next=shapes.find(k=>k[0]>t)||now,q=next===now?0:clamp((t-next[0]+.5)/.5,0,1),shape={hs:now[1],hs2:next[1],mix:q*q*(3-2*q)};
+  pose.ra={u:vnorm(el),f:vnorm(vsub(vmul(dir,far),el)),hd:aim,hn:orthoPalm(aim,palm),...shape,space:'world'};
   pose.la=mirrorArm(pose.ra);
   return pose;
  };
@@ -1834,13 +1842,13 @@ function draw(){
  let activeFr=preview?f[previewIdx[idx]]:b;
  curFrame=activeFr;
  {
-  let p=idx===3?dragonPose(preview?16.5:t%clip):preview?activeFr.p:lerpPose(a.p,b.p,x);
+  let p=idx===3?dragonPose(preview?16.5:t%clip):preview?activeFr.p:poseAt(f,t);
   // Subtle natural stepping arc when a grounded foot moves horizontally
   if(!preview&&[1,2,5,6,8,9,11].includes(idx)){
    for(const fk of ['lf','rf']){
     const af=a.p[fk],bf=b.p[fk];
     if(Math.hypot(af[0]-bf[0],af[1]-bf[1])>6&&Math.max(af[2],bf[2])<11&&(af[5]||0)<2&&(bf[5]||0)<2){
-     p[fk][5]=(p[fk][5]||0)+7*Math.sin(Math.PI*u);
+     p[fk][5]=(p[fk][5]||0)+7*Math.sin(Math.PI*u)**2;
     }
    }
   }
@@ -1849,7 +1857,7 @@ function draw(){
    // Select ONLY stage & aside canvases (not handCv/shCv/plateCv)
    [document.querySelector('#stage canvas'),...document.querySelectorAll('aside button canvas')].forEach((el,j)=>{
     if(viewMode==='split'&&j>0)return;
-    figure(el,p,views[j]);
+    figure(el,p,views[j],reachOf(views[j]));
     el.nextElementSibling.textContent=views[j]===0?'正面':views[j]===-90?'侧面':'斜前方';
    });
   }
@@ -1861,7 +1869,7 @@ function draw(){
   $('#step').textContent=meta+names[idx]+' · '+(preview?'预览':end?'完成':(b.group||'')+'第'+b.rep+'遍');
   $('#words').textContent=end?'本式完成':preview?'准备跟练':caption;
   $('#tip').textContent=preview?'点「开始跟练」从预备姿势起练，点人物切换视角，点左下角放大手型':end?'可重练或切换其他动作':detail||('第 '+i+' / '+(f.length-1)+' 段　·　'+(f[i+1]?'接下来 '+f[i+1].msg.split('|')[0]:'本式收尾'));
-  if(run&&!end)say((i===1?names[idx]+'。':'')+caption);
+  cue=(i===1?names[idx]+'。':'')+caption;if(run&&!end)say(cue,(b.time-t)/Number(speed.value));
   $('#play').textContent=run?'暂停':end?'再练一次':t?'继续跟练':'开始跟练';
   part.querySelector('.active')?.classList.remove('active');part.children[i-1]?.classList.add('active');last=key;
  }
@@ -1872,7 +1880,7 @@ function videoStart(){
  v.playbackRate=+speed.value;v.play().catch(e=>{if(idx===3&&run&&e.name!=='AbortError'){pause();$('#status').textContent='浏览器未启动原片，请点击继续跟练，或用支持 H.264 的浏览器打开。'}});
 }
 function syncFilm(){}
-function pause(){run=false;cancelAnimationFrame(raf);v.pause();window.speechSynthesis?.cancel();wake?.release();draw()}
+function pause(){run=false;cancelAnimationFrame(raf);v.pause();hush();wake?.release();draw()}
 function finish(){
  if(mode.selectedIndex===1){round++;load(idx,true,true);return}
  if(mode.selectedIndex===2&&idx<11){load(idx+1,true);return}
@@ -1886,9 +1894,11 @@ function tick(n){
 function play(){$('#status').textContent='';preview=false;run=true;prevTime=performance.now();lock();cancelAnimationFrame(raf);syncFilm();draw();raf=requestAnimationFrame(tick)}
 function toggle(){if(run)return pause();if(t>=session().time-.00001)return load(mode.selectedIndex===2?0:idx,true);play()}
 function load(i,auto=false,loop=false){
- cancelAnimationFrame(raf);v.pause();window.speechSynthesis?.cancel();run=false;idx=(i+12)%12;if(!loop)round=1;t=0;preview=true;last='';clipRound=0;
+ cancelAnimationFrame(raf);v.pause();hush();run=false;idx=(i+12)%12;if(!loop)round=1;t=0;preview=true;last='';clipRound=0;
  views=idx===0?[34,0,-90]:[4,7].includes(idx)?[-90,0,-34]:[-34,0,-90];
  buildParts();if(auto)play();else{syncFilm();draw()}
+ // With the voice on, the cues of this movement and of the next are fetched in time.
+ if(voice&&recorded&&sound)for(const n of [idx,(idx+1)%12])packOf(n).catch(()=>{});
 }
 function seek(n){preview=false;t=clamp(n,0,session().time);if(t>=session().time)pause();syncFilm();draw()}
 
@@ -1898,7 +1908,13 @@ $('#after').onclick=()=>seek(session().frames[stepIndex].time);
 $('#fold').onclick=e=>{part.hidden=!part.hidden;e.target.textContent=part.hidden?'展开分解':'收起分解'};
 range.oninput=()=>seek(+range.value);mode.onchange=()=>{if(mode.selectedIndex===2)load(0,run);else{round=1;draw()}};
 speed.onchange=()=>v.playbackRate=+speed.value;
-$('#voice').onclick=()=>{if(!window.speechSynthesis){$('#voice').textContent='无语音支持';return}voice=!voice;$('#voice').classList.toggle('on',voice);$('#voice').textContent=voice?'语音开':'语音关';if(voice)say(run?$('#words').textContent:'语音已开启');else speechSynthesis.cancel()};
+$('#voice').onclick=()=>{
+ if(!(recorded&&sound)&&!window.speechSynthesis){$('#voice').textContent='无语音支持';return}
+ voice=!voice;$('#voice').classList.toggle('on',voice);$('#voice').textContent=voice?'语音开':'语音关';if(!voice)return hush();
+ // A phone lets a page make sound only after a tap. This one counts for all cues to come.
+ if(recorded&&sound){sound.src=quiet;sound.play().catch(()=>{})}
+ say(run?cue:'语音已开启');if(recorded&&sound)packOf(idx).catch(()=>{});
+};
 $('#full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{document.body.classList.toggle('focus');$('#full').textContent=document.body.classList.contains('focus')?'退出':'全屏'}};
 document.onfullscreenchange=()=>$('#full').textContent=document.fullscreenElement?'退出':'全屏';
 document.querySelectorAll('#stage,aside button').forEach((e,i)=>e.onclick=()=>{if(i)[views[0],views[i]]=[views[i],views[0]];else views.push(views.shift());draw()});
